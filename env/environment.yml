@@ -1,0 +1,38 @@
+# 主环境：desk-yolo（桌面物品识别 + YOLOv8 + 对比页面）
+# 用法：
+#   conda env create -f environment.yml
+#   conda activate desk-yolo
+#   # 关键：torch 必须用 cu128+ 轮子（RTX 5070 = Blackwell sm_120），conda 默认源装不到
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+#   # 验证：python -c "import torch;print(torch.__version__, torch.cuda.is_available())"
+#   pip install -r requirements.txt
+#
+# 说明：torch 刻意不写进 environment.yml，避免 conda 解析到旧 CUDA 11.x 版本。
+name: desk-yolo
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - ultralytics>=8.3
+      - opencv-python>=4.10
+      - numpy<3
+      - pandas>=2.2
+      - matplotlib>=3.9
+      - seaborn>=0.13
+      - pyyaml>=6.0
+      - tqdm>=4.66
+      - pillow>=10.4
+      - requests>=2.32
+      - python-dotenv>=1.0
+      - loguru>=0.7
+      - gradio>=4.44
+      - supervision>=0.22
+      # 可选：下载 Open Images / COCO 子集
+      # - fiftyone>=0.25
+      # 可选：导出部署
+      # - onnx>=1.16
+      # - onnxruntime-gpu>=1.19

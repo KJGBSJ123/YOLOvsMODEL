@@ -1,0 +1,35 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.tmp/
+
+# ---- 数据与训练产物（体积大，不入库；用 scripts/download_data.py 复现）----
+datasets/
+data/
+runs/
+weights/
+*.pt
+*.onnx
+*.engine
+*.pth
+
+# ---- 视频与素材 ----
+*.mp4
+*.avi
+*.mov
+!assets/*.mp4
+
+# ---- 本地配置 / 密钥（调用 VLM API 时用 .env）----
+.env
+.env.*
+!.env.example
+
+# ---- 系统 / IDE ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

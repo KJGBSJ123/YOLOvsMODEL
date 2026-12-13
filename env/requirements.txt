@@ -1,0 +1,38 @@
+# 依赖清单（模板）——装好后请用 `pip freeze > requirements.txt` 覆盖本文件的实际版本号，
+# 考核要求「代码与依赖说明统一入库」，版本必须能复现。
+#
+# 安装顺序（重要）：
+#   1) conda create -n desk-yolo python=3.11 -y
+#   2) pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+#   3) pip install -r requirements.txt
+#
+# 本机实测：RTX 5070 Laptop 8GB / 驱动 616.56 / CUDA UMD 13.4 → 必须 cu128 或更新
+
+# ---- 核心 ----
+ultralytics>=8.3
+torch>=2.7          # 实际版本以 cu128 索引为准；用于 sm_120(Blackwell)
+torchvision>=0.22
+
+# ---- 视觉 / 数据 ----
+opencv-python>=4.10
+numpy<3
+pillow>=10.4
+supervision>=0.22
+
+# ---- 分析 / 可视化 ----
+pandas>=2.2
+matplotlib>=3.9
+seaborn>=0.13
+pyyaml>=6.0
+tqdm>=4.66
+
+# ---- 交互页面与 VLM 调用 ----
+gradio>=4.44
+requests>=2.32
+python-dotenv>=1.0
+
+# ---- 可选 ----
+# fiftyone>=0.25          # Open Images / COCO 子集下载
+# onnx>=1.16              # 模型导出
+# onnxruntime-gpu>=1.19
+# label-studio>=1.16      # 自建标注平台（也可用 X-AnyLabeling 桌面版）
