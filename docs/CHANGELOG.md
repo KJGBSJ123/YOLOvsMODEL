@@ -5,6 +5,26 @@
 
 ---
 
+## [v0.4.0] - 2026-12-14 —— Word 版项目报告与项目介绍（本地提交材料）
+
+### 新增（位于 `Report/`，已加入 `.gitignore`，不上传仓库）
+
+| 文件 | 说明 |
+|---|---|
+| `Report/项目报告.docx` | **详细版项目报告**（27 页）：封面、摘要、目录、11 章正文 + 3 个附录；含 14 张图（流程图、损失/准确率曲线、PR 曲线、混淆矩阵、并排对比案例等）与 20 张表（15 轮训练日志、测试集逐类指标、双方案逐类对比、问题与解决、验收对照等） |
+| `Report/项目介绍.docx` | **简短版项目介绍**（2 页）：一句话定位、做了什么、核心结果表、如何运行、目录 |
+| `Report/make_charts.py`、`Report/figs/` | 生成报告专用图表（总体对比、逐类 F1、总体流程图） |
+| `Report/build_docs.py`、`Report/docx_helpers.py` | 用 python-docx 生成两份 Word 的脚本（可重新生成） |
+| `Report/项目报告.pdf`、`Report/项目介绍.pdf` | 由 docx 转出的 PDF 预览 |
+
+### 其他
+
+- `.gitignore` 增加 `Report/`：Word 报告与介绍只做本地提交材料，不入库
+- `docs/README.md`：目录结构加入 `Report/`，忽略清单同步更新
+- 报告内容全部来自仓库真实数据（`Results/train_log.csv`、`test_metrics.json`、`Compare/summary.json` 等），重新运行 `python Report/build_docs.py` 可再生成
+
+---
+
 ## [v0.3.0] - 2026-12-14 —— 网页版双方案对比页面 + 目录整理 + 上传策略调整
 
 ### 新增
