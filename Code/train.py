@@ -56,14 +56,19 @@ CSV_FIELDS = [
 # 逐轮日志器（挂在 Ultralytics 的回调上，不依赖其内部实现细节）
 # ===========================================================================
 class EpochLogger:
-    """收集「每轮」的耗时、训练损失、验证指标，并实时写 CSV。"""
+    """收集「每轮」的耗时、训练损失、验证指标，并实时写 CSV。
 
-    def __init__(self, csv_path: Path):
+    兼容不同 Ultralytics 版本：8.4 起 trainer.loss_items 是 dict
+    （`{"box_loss": tensor, ...}`），更早的版本是 tensor([box, cls, dfl])。
+    """
+
+    def __init__(self, csv_path: Path, total_epochs: int | None = None):
         self.csv_path = Path(csv_path)
         self.csv_path.parent.mkdir(parents=True, exist_ok=True)
         self.rows: list[dict] = []
+        self.total_epochs = total_epochs
         self._t0: float | None = None
-        self._loss_sum = None
+        self._loss_acc: dict[str, float] = {}
         self._loss_n = 0
         # 每次训练重新写表头（同一次训练中途失败重跑时，Results/train_* 目录里还有
         # Ultralytics 自己的 results.csv 可查）
@@ -73,28 +78,53 @@ class EpochLogger:
     # ---- 回调 1：一轮开始，重置计时与损失累计 ----
     def on_train_epoch_start(self, trainer):
         self._t0 = time.time()
-        self._loss_sum = None
+        self._loss_acc = {}
         self._loss_n = 0
 
-    # ---- 回调 2：每个 batch 累加训练损失（返回 [box, cls, dfl]） ----
+    @staticmethod
+    def _to_float(value) -> float:
+        try:
+            if hasattr(value, "detach"):
+                return float(value.detach().float().cpu())
+            return float(value)
+        except Exception:  # noqa: BLE001
+            return float("nan")
+
+    # ---- 回调 2：每个 batch 累加训练损失 ----
     def on_train_batch_end(self, trainer):
         items = getattr(trainer, "loss_items", None)
-        if items is None:
+        if not items:
             return
-        v = items.detach().float().cpu()
-        self._loss_sum = v.clone() if self._loss_sum is None else self._loss_sum + v
+        if isinstance(items, dict):                     # Ultralytics >= 8.4
+            pairs = list(items.items())
+        else:                                           # 旧版本：tensor([box, cls, dfl])
+            names = tuple(getattr(trainer, "loss_names", ()) or ()) or ("box_loss", "cls_loss", "dfl_loss")
+            values = items.tolist() if hasattr(items, "tolist") else [items]
+            pairs = list(zip(names, values))
+        for name, value in pairs:
+            self._loss_acc[name] = self._loss_acc.get(name, 0.0) + self._to_float(value)
         self._loss_n += 1
+
+    def _mean(self, keyword: str) -> float:
+        """按名称关键字（box/cls/dfl）取该轮平均损失。"""
+        for name, total in self._loss_acc.items():
+            if keyword in name.lower():
+                return total / max(self._loss_n, 1)
+        return float("nan")
 
     # ---- 回调 3：一轮训练+验证结束，汇总指标并写盘 ----
     def on_fit_epoch_end(self, trainer):
+        epoch_no = int(getattr(trainer, "epoch", 0)) + 1
+        # 训练结束后 Ultralytics 还会额外触发一次 on_fit_epoch_end 记录 best 指标，过滤掉
+        if self.total_epochs and epoch_no > self.total_epochs:
+            return
+        if any(r["epoch"] == epoch_no for r in self.rows):
+            return
+
         elapsed = time.time() - (self._t0 or time.time())
 
         # 训练损失（整个 epoch 的 batch 平均）
-        t_box = t_cls = t_dfl = float("nan")
-        if self._loss_sum is not None and self._loss_n:
-            vals = (self._loss_sum / self._loss_n).tolist()
-            vals += [0.0] * (3 - len(vals))
-            t_box, t_cls, t_dfl = vals[0], vals[1], vals[2]
+        t_box, t_cls, t_dfl = self._mean("box"), self._mean("cls"), self._mean("dfl")
         t_total = t_box + t_cls + t_dfl
 
         # 验证指标（Ultralytics 在 on_fit_epoch_end 时已填好 trainer.metrics）
@@ -104,7 +134,7 @@ class EpochLogger:
             return float(m.get(key, default))
 
         row = {
-            "epoch": int(getattr(trainer, "epoch", 0)) + 1,
+            "epoch": epoch_no,
             "time_sec": round(elapsed, 1),
             "train_total_loss": round(t_total, 4),
             "train_box_loss": round(t_box, 4),
@@ -343,7 +373,7 @@ def main() -> int:
         yolo = M.build_model(M.MODEL_DIR / "last.pt")
     else:
         yolo = M.build_model(args.arch)
-    logger = EpochLogger(M.RESULTS_DIR / "train_log.csv")
+    logger = EpochLogger(M.RESULTS_DIR / "train_log.csv", total_epochs=args.epochs)
     yolo.add_callback("on_train_epoch_start", logger.on_train_epoch_start)
     yolo.add_callback("on_train_batch_end", logger.on_train_batch_end)
     yolo.add_callback("on_fit_epoch_end", logger.on_fit_epoch_end)
