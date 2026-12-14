@@ -131,5 +131,7 @@ print(info["counts"])   # {'cup': 2, 'book': 1}
 ## 8. 参考
 
 - 考核要求解读与环境选型：[`docs/01-考核要求解读与环境选型指南.md`](docs/01-考核要求解读与环境选型指南.md)
+- 训练操作手册（含实测结果）：[`docs/02-训练操作手册.md`](docs/02-训练操作手册.md)
+- 更新记录：[`CHANGELOG.md`](CHANGELOG.md)
 - Ultralytics YOLOv8 文档：<https://docs.ultralytics.com/models/yolov8/>
 - COCO 数据集：<https://cocodataset.org>
