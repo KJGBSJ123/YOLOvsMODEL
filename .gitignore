@@ -7,7 +7,10 @@ venv/
 .ipynb_checkpoints/
 .tmp/
 
-# ---- 数据与训练产物（体积大，不入库；用 scripts/download_data.py 复现）----
+# ---- 数据与训练产物（体积大，不入库；用 Code/prepare_dataset.py 复现）----
+Dataset/
+Model/
+Results/
 datasets/
 data/
 runs/
