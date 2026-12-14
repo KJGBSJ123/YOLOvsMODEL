@@ -1,0 +1,36 @@
+{
+  "image": "000000002592.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cup": 1,
+    "knife": 1
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "cup": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 62.5,
+  "yolo_detections": [
+    {
+      "class_name": "cup",
+      "confidence": 0.701,
+      "bbox_xyxy": [
+        221.7,
+        34.2,
+        432.0,
+        237.1
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 1,
+    "knife": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3563.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":1},{\"name\":\"knife\",\"count\":1}],\"total\":2,\"notes\":\"一个带有骷髅图案的杯子和一把刀\"}\n```"
+}

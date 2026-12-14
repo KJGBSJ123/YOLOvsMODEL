@@ -1,0 +1,89 @@
+{
+  "image": "000000409630.jpg",
+  "split": "val",
+  "gt_counts": {
+    "keyboard": 2,
+    "mouse": 1
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "mouse": 2,
+    "keyboard": 2,
+    "laptop": 2
+  },
+  "yolo_total": 6,
+  "yolo_latency_ms": 21.9,
+  "yolo_detections": [
+    {
+      "class_name": "mouse",
+      "confidence": 0.987,
+      "bbox_xyxy": [
+        384.8,
+        150.0,
+        471.4,
+        271.9
+      ]
+    },
+    {
+      "class_name": "keyboard",
+      "confidence": 0.865,
+      "bbox_xyxy": [
+        31.1,
+        144.1,
+        387.0,
+        290.4
+      ]
+    },
+    {
+      "class_name": "keyboard",
+      "confidence": 0.608,
+      "bbox_xyxy": [
+        81.9,
+        3.0,
+        400.6,
+        120.9
+      ]
+    },
+    {
+      "class_name": "mouse",
+      "confidence": 0.418,
+      "bbox_xyxy": [
+        413.7,
+        149.7,
+        440.0,
+        183.9
+      ]
+    },
+    {
+      "class_name": "laptop",
+      "confidence": 0.302,
+      "bbox_xyxy": [
+        48.2,
+        0.0,
+        412.2,
+        113.4
+      ]
+    },
+    {
+      "class_name": "laptop",
+      "confidence": 0.28,
+      "bbox_xyxy": [
+        1.2,
+        0.0,
+        406.3,
+        330.4
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 1,
+    "mouse": 1,
+    "keyboard": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 4216.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"laptop\",\"count\":1},{\"name\":\"mouse\",\"count\":1},{\"name\":\"keyboard\",\"count\":1}],\"total\":3,\"notes\":\"图像中包含一台笔记本电脑、一个鼠标和一个键盘\"}\n```"
+}

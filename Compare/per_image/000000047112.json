@@ -1,0 +1,73 @@
+{
+  "image": "000000047112.jpg",
+  "split": "val",
+  "gt_counts": {
+    "wine glass": 2,
+    "bottle": 9,
+    "knife": 1,
+    "bowl": 1
+  },
+  "gt_total": 13,
+  "yolo_counts": {
+    "wine glass": 2,
+    "bowl": 1,
+    "bottle": 1
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 41.8,
+  "yolo_detections": [
+    {
+      "class_name": "wine glass",
+      "confidence": 0.858,
+      "bbox_xyxy": [
+        295.8,
+        12.2,
+        386.2,
+        207.0
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.743,
+      "bbox_xyxy": [
+        393.4,
+        33.1,
+        483.0,
+        211.4
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.588,
+      "bbox_xyxy": [
+        499.7,
+        162.0,
+        640.0,
+        236.5
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.269,
+      "bbox_xyxy": [
+        506.6,
+        12.0,
+        518.9,
+        44.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "wine glass": 2,
+    "bowl": 1,
+    "fork": 1,
+    "knife": 1
+  },
+  "vlm_total": 7,
+  "vlm_latency_ms": 6289.5,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":2},{\"name\":\"wine glass\",\"count\":2},{\"name\":\"bowl\",\"count\":1},{\"name\":\"fork\",\"count\":1},{\"name\":\"knife\",\"count\":1}],\"total\":5,\"notes\":\"画面中可见的杯、酒杯、碗、叉子、刀子\"}\n```"
+}

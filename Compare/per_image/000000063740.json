@@ -1,0 +1,115 @@
+{
+  "image": "000000063740.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 1,
+    "cup": 2,
+    "laptop": 1,
+    "keyboard": 2
+  },
+  "gt_total": 6,
+  "yolo_counts": {
+    "keyboard": 2,
+    "tv": 2,
+    "laptop": 1,
+    "cup": 2,
+    "cell phone": 1
+  },
+  "yolo_total": 8,
+  "yolo_latency_ms": 39.8,
+  "yolo_detections": [
+    {
+      "class_name": "keyboard",
+      "confidence": 0.93,
+      "bbox_xyxy": [
+        230.3,
+        335.4,
+        586.7,
+        409.8
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.928,
+      "bbox_xyxy": [
+        206.4,
+        31.7,
+        409.0,
+        215.1
+      ]
+    },
+    {
+      "class_name": "laptop",
+      "confidence": 0.834,
+      "bbox_xyxy": [
+        389.2,
+        55.1,
+        614.4,
+        251.9
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.689,
+      "bbox_xyxy": [
+        117.0,
+        289.6,
+        175.8,
+        363.4
+      ]
+    },
+    {
+      "class_name": "keyboard",
+      "confidence": 0.454,
+      "bbox_xyxy": [
+        405.3,
+        195.5,
+        614.1,
+        248.6
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.408,
+      "bbox_xyxy": [
+        15.7,
+        355.7,
+        151.0,
+        431.3
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.33,
+      "bbox_xyxy": [
+        280.0,
+        246.1,
+        328.8,
+        309.4
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.301,
+      "bbox_xyxy": [
+        0.0,
+        115.8,
+        47.2,
+        219.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "laptop": 2,
+    "keyboard": 2,
+    "cell phone": 1,
+    "tv": 1
+  },
+  "vlm_total": 8,
+  "vlm_latency_ms": 11721.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"cup\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"laptop\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"keyboard\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"cell phone\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"tv\",\n      \"count\": 1\n    }\n  ],\n  \"total\": 5,\n  \"notes\": \"画面中可见的物品，包括杯子、笔记本电脑、键盘、手机和电视。\"\n}\n```"
+}

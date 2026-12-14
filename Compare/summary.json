@@ -1,0 +1,255 @@
+{
+  "split": "val",
+  "num_images": 167,
+  "class_names": [
+    "cup",
+    "bottle",
+    "wine glass",
+    "bowl",
+    "fork",
+    "knife",
+    "spoon",
+    "laptop",
+    "mouse",
+    "keyboard",
+    "cell phone",
+    "book",
+    "clock",
+    "scissors",
+    "vase",
+    "potted plant",
+    "remote",
+    "tv",
+    "toothbrush",
+    "hair drier"
+  ],
+  "yolo": {
+    "precision": 0.6034,
+    "recall": 0.4355,
+    "f1": 0.5059,
+    "count_mae": 2.653,
+    "exact_match": 0.1078,
+    "avg_latency_ms": 43.8,
+    "median_latency_ms": 24.2,
+    "p90_latency_ms": 61.0,
+    "per_class": {
+      "cup": {
+        "tp": 52,
+        "fp": 10,
+        "fn": 62
+      },
+      "bottle": {
+        "tp": 47,
+        "fp": 23,
+        "fn": 54
+      },
+      "wine glass": {
+        "tp": 13,
+        "fp": 4,
+        "fn": 24
+      },
+      "bowl": {
+        "tp": 42,
+        "fp": 14,
+        "fn": 33
+      },
+      "fork": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 19
+      },
+      "knife": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 36
+      },
+      "spoon": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 37
+      },
+      "laptop": {
+        "tp": 13,
+        "fp": 5,
+        "fn": 11
+      },
+      "mouse": {
+        "tp": 5,
+        "fp": 5,
+        "fn": 4
+      },
+      "keyboard": {
+        "tp": 13,
+        "fp": 4,
+        "fn": 7
+      },
+      "cell phone": {
+        "tp": 12,
+        "fp": 12,
+        "fn": 16
+      },
+      "book": {
+        "tp": 38,
+        "fp": 66,
+        "fn": 37
+      },
+      "clock": {
+        "tp": 14,
+        "fp": 14,
+        "fn": 19
+      },
+      "scissors": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "vase": {
+        "tp": 12,
+        "fp": 2,
+        "fn": 9
+      },
+      "potted plant": {
+        "tp": 14,
+        "fp": 12,
+        "fn": 24
+      },
+      "remote": {
+        "tp": 8,
+        "fp": 5,
+        "fn": 21
+      },
+      "tv": {
+        "tp": 24,
+        "fp": 30,
+        "fn": 5
+      },
+      "toothbrush": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "hair drier": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "vlm": {
+    "precision": 0.6291,
+    "recall": 0.6223,
+    "f1": 0.6257,
+    "count_mae": 2.228,
+    "exact_match": 0.1078,
+    "avg_latency_ms": 15255.0,
+    "median_latency_ms": 3563.4,
+    "p90_latency_ms": 9057.1,
+    "per_class": {
+      "cup": {
+        "tp": 62,
+        "fp": 29,
+        "fn": 52
+      },
+      "bottle": {
+        "tp": 59,
+        "fp": 55,
+        "fn": 42
+      },
+      "wine glass": {
+        "tp": 21,
+        "fp": 3,
+        "fn": 16
+      },
+      "bowl": {
+        "tp": 52,
+        "fp": 18,
+        "fn": 23
+      },
+      "fork": {
+        "tp": 21,
+        "fp": 18,
+        "fn": 4
+      },
+      "knife": {
+        "tp": 25,
+        "fp": 9,
+        "fn": 19
+      },
+      "spoon": {
+        "tp": 20,
+        "fp": 17,
+        "fn": 19
+      },
+      "laptop": {
+        "tp": 23,
+        "fp": 8,
+        "fn": 1
+      },
+      "mouse": {
+        "tp": 8,
+        "fp": 7,
+        "fn": 1
+      },
+      "keyboard": {
+        "tp": 14,
+        "fp": 12,
+        "fn": 6
+      },
+      "cell phone": {
+        "tp": 23,
+        "fp": 20,
+        "fn": 5
+      },
+      "book": {
+        "tp": 19,
+        "fp": 14,
+        "fn": 56
+      },
+      "clock": {
+        "tp": 22,
+        "fp": 3,
+        "fn": 11
+      },
+      "scissors": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 0
+      },
+      "vase": {
+        "tp": 16,
+        "fp": 21,
+        "fn": 5
+      },
+      "potted plant": {
+        "tp": 29,
+        "fp": 16,
+        "fn": 9
+      },
+      "remote": {
+        "tp": 23,
+        "fp": 6,
+        "fn": 6
+      },
+      "tv": {
+        "tp": 23,
+        "fp": 7,
+        "fn": 6
+      },
+      "toothbrush": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 0
+      },
+      "hair drier": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0
+      }
+    }
+  },
+  "yolo_vlm_same_counts_rate": 0.024,
+  "vlm_json_ok_rate": 0.9701,
+  "vlm_json_retry_count": 0,
+  "vlm_unmapped_items": 0,
+  "gt_instances": 744
+}

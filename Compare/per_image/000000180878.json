@@ -1,0 +1,57 @@
+{
+  "image": "000000180878.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cell phone": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "remote": 1,
+    "cell phone": 1,
+    "cup": 1
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 211.7,
+  "yolo_detections": [
+    {
+      "class_name": "remote",
+      "confidence": 0.788,
+      "bbox_xyxy": [
+        352.9,
+        301.3,
+        528.6,
+        377.2
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.54,
+      "bbox_xyxy": [
+        408.4,
+        202.8,
+        508.0,
+        312.3
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.294,
+      "bbox_xyxy": [
+        154.7,
+        274.8,
+        207.8,
+        320.9
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cell phone": 1,
+    "remote": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 1879.2,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cell phone\",\"count\":1},{\"name\":\"remote\",\"count\":1}],\"total\":2,\"notes\":\"蛋糕上的装饰物品\"}\n```"
+}

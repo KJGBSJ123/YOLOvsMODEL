@@ -1,0 +1,55 @@
+{
+  "image": "000000117908.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 5
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "bottle": 3
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 61.6,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.859,
+      "bbox_xyxy": [
+        319.1,
+        166.8,
+        354.3,
+        238.6
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.707,
+      "bbox_xyxy": [
+        286.0,
+        161.8,
+        319.9,
+        225.6
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.344,
+      "bbox_xyxy": [
+        219.2,
+        280.9,
+        235.4,
+        319.5
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 5,
+    "bowl": 1
+  },
+  "vlm_total": 6,
+  "vlm_latency_ms": 3499.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":5},{\"name\":\"bowl\",\"count\":1}],\"total\":6,\"notes\":\"画面中可见的瓶子和碗\"}\n```"
+}

@@ -95,8 +95,8 @@ def build_model(arch: str | Path = DEFAULT_ARCH):
     """构建一个 YOLOv8 检测模型。
 
     Args:
-        arch: 预训练权重名（如 "yolov8n.pt"，首次运行会自动下载）
-              或本地 .pt / .yaml 路径。用 .yaml 则是随机初始化、从头训练。
+        arch: 预训练权重名（如 "yolov8n.pt"，优先用 Model/ 下的本地文件，
+              没有则自动下载）或本地 .pt / .yaml 路径。用 .yaml 则是随机初始化、从头训练。
 
     Returns:
         ultralytics.YOLO 实例
@@ -111,7 +111,13 @@ def build_model(arch: str | Path = DEFAULT_ARCH):
             "    pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128"
         ) from exc
 
-    return YOLO(str(arch))
+    # 预训练骨干统一放 Model/ 目录：传 "yolov8n.pt" 时自动找 Model/yolov8n.pt
+    arch_path = Path(arch)
+    if not arch_path.exists() and not arch_path.is_absolute():
+        candidate = MODEL_DIR / arch_path.name
+        if candidate.exists():
+            arch_path = candidate
+    return YOLO(str(arch_path if arch_path.exists() else arch))
 
 
 def load_trained_model(weights: str | Path | None = None):

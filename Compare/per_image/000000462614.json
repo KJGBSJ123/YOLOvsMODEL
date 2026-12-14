@@ -1,0 +1,22 @@
+{
+  "image": "000000462614.jpg",
+  "split": "val",
+  "gt_counts": {
+    "potted plant": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {},
+  "yolo_total": 0,
+  "yolo_latency_ms": 20.6,
+  "yolo_detections": [],
+  "vlm_counts": {
+    "potted plant": 1,
+    "toothbrush": 2
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 3510.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"potted plant\",\"count\":1},{\"name\":\"toothbrush\",\"count\":2}],\"total\":2,\"notes\":\"画面中可见的植物和牙刷\"}\n```"
+}

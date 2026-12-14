@@ -1,0 +1,35 @@
+{
+  "image": "000000287649.jpg",
+  "split": "val",
+  "gt_counts": {
+    "keyboard": 1,
+    "book": 1
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "keyboard": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 39.6,
+  "yolo_detections": [
+    {
+      "class_name": "keyboard",
+      "confidence": 0.83,
+      "bbox_xyxy": [
+        0.0,
+        393.1,
+        541.9,
+        480.0
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "keyboard": 1
+  },
+  "vlm_total": 1,
+  "vlm_latency_ms": 1785.6,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"keyboard\",\"count\":1}],\"total\":1,\"notes\":\"键盘\"}\n```"
+}

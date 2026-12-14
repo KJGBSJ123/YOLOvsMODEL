@@ -1,0 +1,61 @@
+{
+  "image": "000000007818.jpg",
+  "split": "val",
+  "gt_counts": {
+    "wine glass": 3,
+    "knife": 3,
+    "vase": 1,
+    "fork": 1
+  },
+  "gt_total": 8,
+  "yolo_counts": {
+    "vase": 1,
+    "bottle": 1,
+    "potted plant": 1
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 18.1,
+  "yolo_detections": [
+    {
+      "class_name": "vase",
+      "confidence": 0.694,
+      "bbox_xyxy": [
+        290.9,
+        211.3,
+        361.1,
+        311.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.498,
+      "bbox_xyxy": [
+        399.8,
+        186.7,
+        444.2,
+        275.1
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.334,
+      "bbox_xyxy": [
+        258.9,
+        78.8,
+        363.3,
+        307.9
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "wine glass": 4,
+    "vase": 1,
+    "potted plant": 1
+  },
+  "vlm_total": 6,
+  "vlm_latency_ms": 4721.0,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"wine glass\",\"count\":4},{\"name\":\"vase\",\"count\":1},{\"name\":\"potted plant\",\"count\":1}],\"total\":5,\"notes\":\"画面中可见的酒杯、花瓶和盆栽植物\"}\n```"
+}

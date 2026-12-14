@@ -1,0 +1,45 @@
+{
+  "image": "000000358923.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cell phone": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "cell phone": 2
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 22.3,
+  "yolo_detections": [
+    {
+      "class_name": "cell phone",
+      "confidence": 0.495,
+      "bbox_xyxy": [
+        443.3,
+        140.1,
+        486.6,
+        185.3
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.448,
+      "bbox_xyxy": [
+        404.4,
+        140.0,
+        485.6,
+        217.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cell phone": 1,
+    "bottle": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3403.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cell phone\",\"count\":1},{\"name\":\"bottle\",\"count\":1}],\"total\":2,\"notes\":\"画面中可见的cell phone和bottle\"}\n```"
+}

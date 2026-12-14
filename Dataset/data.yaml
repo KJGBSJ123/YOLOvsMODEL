@@ -1,0 +1,28 @@
+# 由 Code/prepare_dataset.py 自动生成（COCO 桌面物品子集）
+path: C:/Users/Lenovo/Desktop/YOLOvsMODEL/Dataset
+train: images/train
+val: images/val
+test: images/test
+
+nc: 20
+names:
+  0: cup
+  1: bottle
+  2: wine glass
+  3: bowl
+  4: fork
+  5: knife
+  6: spoon
+  7: laptop
+  8: mouse
+  9: keyboard
+  10: cell phone
+  11: book
+  12: clock
+  13: scissors
+  14: vase
+  15: potted plant
+  16: remote
+  17: tv
+  18: toothbrush
+  19: hair drier

@@ -1,0 +1,60 @@
+{
+  "image": "000000009483.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 3,
+    "mouse": 1,
+    "keyboard": 1
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "tv": 1,
+    "keyboard": 1,
+    "mouse": 1
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 54.5,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.861,
+      "bbox_xyxy": [
+        457.9,
+        213.0,
+        579.2,
+        351.8
+      ]
+    },
+    {
+      "class_name": "keyboard",
+      "confidence": 0.853,
+      "bbox_xyxy": [
+        305.4,
+        317.3,
+        422.6,
+        364.0
+      ]
+    },
+    {
+      "class_name": "mouse",
+      "confidence": 0.683,
+      "bbox_xyxy": [
+        375.2,
+        362.0,
+        408.3,
+        378.9
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "mouse": 1,
+    "keyboard": 1,
+    "tv": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 4157.3,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"mouse\",\"count\":1},{\"name\":\"keyboard\",\"count\":1},{\"name\":\"tv\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的鼠标、键盘和电视\"}\n```"
+}

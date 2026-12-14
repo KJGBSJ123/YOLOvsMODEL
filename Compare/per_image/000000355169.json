@@ -1,0 +1,45 @@
+{
+  "image": "000000355169.jpg",
+  "split": "val",
+  "gt_counts": {
+    "clock": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "clock": 2
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 42.9,
+  "yolo_detections": [
+    {
+      "class_name": "clock",
+      "confidence": 0.966,
+      "bbox_xyxy": [
+        236.1,
+        104.8,
+        315.3,
+        189.4
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.586,
+      "bbox_xyxy": [
+        201.8,
+        257.6,
+        288.2,
+        361.2
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "clock": 1,
+    "tv": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3063.0,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"clock\",\"count\":1},{\"name\":\"tv\",\"count\":1}],\"total\":2,\"notes\":\"显示航班信息的电子显示屏\"}\n```"
+}

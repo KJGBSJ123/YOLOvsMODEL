@@ -1,0 +1,88 @@
+{
+  "image": "000000422998.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 2,
+    "knife": 1
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "bottle": 5,
+    "knife": 1
+  },
+  "yolo_total": 6,
+  "yolo_latency_ms": 43.4,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.9,
+      "bbox_xyxy": [
+        427.5,
+        203.0,
+        507.7,
+        422.0
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.819,
+      "bbox_xyxy": [
+        19.5,
+        193.6,
+        135.7,
+        422.3
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.519,
+      "bbox_xyxy": [
+        0.0,
+        191.9,
+        51.6,
+        420.8
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.506,
+      "bbox_xyxy": [
+        560.8,
+        164.2,
+        640.0,
+        345.7
+      ]
+    },
+    {
+      "class_name": "knife",
+      "confidence": 0.456,
+      "bbox_xyxy": [
+        142.3,
+        341.0,
+        255.7,
+        418.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.298,
+      "bbox_xyxy": [
+        0.0,
+        304.8,
+        53.2,
+        424.2
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 4,
+    "knife": 1,
+    "spoon": 1
+  },
+  "vlm_total": 6,
+  "vlm_latency_ms": 4209.3,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":4},{\"name\":\"knife\",\"count\":1},{\"name\":\"spoon\",\"count\":1}],\"total\":4,\"notes\":\"画面中可见的瓶子、刀具和勺子\"}\n```"
+}

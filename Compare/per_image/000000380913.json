@@ -1,0 +1,77 @@
+{
+  "image": "000000380913.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cell phone": 5
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "cell phone": 3,
+    "laptop": 1,
+    "cup": 1
+  },
+  "yolo_total": 5,
+  "yolo_latency_ms": 20.5,
+  "yolo_detections": [
+    {
+      "class_name": "cell phone",
+      "confidence": 0.753,
+      "bbox_xyxy": [
+        165.4,
+        253.2,
+        186.5,
+        264.7
+      ]
+    },
+    {
+      "class_name": "laptop",
+      "confidence": 0.461,
+      "bbox_xyxy": [
+        261.7,
+        311.9,
+        349.7,
+        339.8
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.412,
+      "bbox_xyxy": [
+        439.4,
+        297.4,
+        471.8,
+        314.5
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.343,
+      "bbox_xyxy": [
+        576.4,
+        286.6,
+        603.9,
+        314.0
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.322,
+      "bbox_xyxy": [
+        65.1,
+        209.8,
+        86.6,
+        224.1
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cell phone": 6,
+    "laptop": 1
+  },
+  "vlm_total": 7,
+  "vlm_latency_ms": 3379.6,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cell phone\",\"count\":6},{\"name\":\"laptop\",\"count\":1}],\"total\":7,\"notes\":\"画面中可见的手机和笔记本电脑\"}\n```"
+}

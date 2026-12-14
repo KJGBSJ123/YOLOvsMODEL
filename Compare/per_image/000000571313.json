@@ -1,0 +1,51 @@
+{
+  "image": "000000571313.jpg",
+  "split": "val",
+  "gt_counts": {
+    "keyboard": 1,
+    "tv": 1,
+    "mouse": 1
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "book": 1,
+    "tv": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 19.2,
+  "yolo_detections": [
+    {
+      "class_name": "book",
+      "confidence": 0.38,
+      "bbox_xyxy": [
+        248.2,
+        447.5,
+        312.6,
+        483.0
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.282,
+      "bbox_xyxy": [
+        0.6,
+        256.6,
+        87.1,
+        352.6
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "keyboard": 1,
+    "mouse": 1,
+    "bottle": 1,
+    "tv": 1,
+    "laptop": 1
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 5702.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"keyboard\",\"count\":1},{\"name\":\"mouse\",\"count\":1},{\"name\":\"bottle\",\"count\":1},{\"name\":\"tv\",\"count\":1},{\"name\":\"laptop\",\"count\":1}],\"total\":4,\"notes\":\"画面中可见的键盘、鼠标、瓶子、电视和笔记本电脑\"}\n```"
+}

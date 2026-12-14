@@ -1,0 +1,22 @@
+{
+  "image": "000000472375.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cup": 2
+  },
+  "gt_total": 2,
+  "yolo_counts": {},
+  "yolo_total": 0,
+  "yolo_latency_ms": 22.0,
+  "yolo_detections": [],
+  "vlm_counts": {
+    "cup": 2,
+    "bottle": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 3479.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":2},{\"name\":\"bottle\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的杯子和瓶子\"}\n```"
+}

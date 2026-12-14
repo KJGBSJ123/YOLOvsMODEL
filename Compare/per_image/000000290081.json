@@ -1,0 +1,55 @@
+{
+  "image": "000000290081.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bowl": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "bowl": 3
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 27.4,
+  "yolo_detections": [
+    {
+      "class_name": "bowl",
+      "confidence": 0.975,
+      "bbox_xyxy": [
+        1.2,
+        18.2,
+        611.5,
+        586.1
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.816,
+      "bbox_xyxy": [
+        0.0,
+        341.6,
+        590.7,
+        609.5
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.301,
+      "bbox_xyxy": [
+        0.0,
+        149.6,
+        287.9,
+        611.0
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bowl": 1,
+    "vase": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3298.5,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bowl\",\"count\":1},{\"name\":\"vase\",\"count\":1}],\"total\":2,\"notes\":\"碗中装有橙子\"}\n```"
+}

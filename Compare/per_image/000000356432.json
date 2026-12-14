@@ -1,0 +1,23 @@
+{
+  "image": "000000356432.jpg",
+  "split": "val",
+  "gt_counts": {
+    "keyboard": 1,
+    "cup": 2
+  },
+  "gt_total": 3,
+  "yolo_counts": {},
+  "yolo_total": 0,
+  "yolo_latency_ms": 21.0,
+  "yolo_detections": [],
+  "vlm_counts": {
+    "remote": 1,
+    "book": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3011.2,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"remote\",\"count\":1},{\"name\":\"book\",\"count\":1}],\"total\":2,\"notes\":\"画面中可见的物品\"}\n```"
+}

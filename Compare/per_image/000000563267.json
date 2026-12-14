@@ -1,0 +1,83 @@
+{
+  "image": "000000563267.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 1,
+    "bottle": 3,
+    "remote": 1,
+    "cup": 1
+  },
+  "gt_total": 6,
+  "yolo_counts": {
+    "bottle": 2,
+    "tv": 2,
+    "cup": 1
+  },
+  "yolo_total": 5,
+  "yolo_latency_ms": 27.9,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.71,
+      "bbox_xyxy": [
+        435.0,
+        211.5,
+        450.9,
+        266.4
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.669,
+      "bbox_xyxy": [
+        456.5,
+        21.5,
+        499.7,
+        197.5
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.656,
+      "bbox_xyxy": [
+        450.8,
+        242.4,
+        467.8,
+        265.0
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.557,
+      "bbox_xyxy": [
+        468.6,
+        88.4,
+        500.0,
+        196.0
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.534,
+      "bbox_xyxy": [
+        396.9,
+        213.4,
+        412.2,
+        266.5
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 2,
+    "cup": 1,
+    "remote": 1,
+    "tv": 1,
+    "laptop": 1
+  },
+  "vlm_total": 6,
+  "vlm_latency_ms": 5007.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":2},{\"name\":\"cup\",\"count\":1},{\"name\":\"remote\",\"count\":1},{\"name\":\"tv\",\"count\":1},{\"name\":\"laptop\",\"count\":1}],\"total\":5,\"notes\":\"画面中可见的物品\"}\n```"
+}

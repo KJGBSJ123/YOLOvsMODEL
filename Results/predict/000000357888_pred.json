@@ -1,0 +1,36 @@
+{
+  "source": "Dataset\\images\\test\\000000357888.jpg",
+  "weights": "C:\\Users\\Lenovo\\Desktop\\YOLOvsMODEL\\Model\\best.pt",
+  "conf_threshold": 0.2,
+  "iou_threshold": 0.45,
+  "imgsz": 640,
+  "total": 2,
+  "counts": {
+    "vase": 1,
+    "cup": 1
+  },
+  "detections": [
+    {
+      "class_id": 14,
+      "class_name": "vase",
+      "confidence": 0.5491,
+      "bbox_xyxy": [
+        212.9,
+        316.8,
+        238.8,
+        359.1
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "cup",
+      "confidence": 0.2663,
+      "bbox_xyxy": [
+        606.0,
+        173.1,
+        626.1,
+        198.1
+      ]
+    }
+  ]
+}

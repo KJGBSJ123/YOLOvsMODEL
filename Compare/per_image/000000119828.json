@@ -1,0 +1,53 @@
+{
+  "image": "000000119828.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cup": 1,
+    "laptop": 1,
+    "remote": 1,
+    "cell phone": 1,
+    "mouse": 1
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "laptop": 1,
+    "keyboard": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 53.7,
+  "yolo_detections": [
+    {
+      "class_name": "laptop",
+      "confidence": 0.898,
+      "bbox_xyxy": [
+        16.5,
+        0.0,
+        237.0,
+        219.7
+      ]
+    },
+    {
+      "class_name": "keyboard",
+      "confidence": 0.544,
+      "bbox_xyxy": [
+        51.1,
+        110.4,
+        221.0,
+        172.9
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 1,
+    "keyboard": 1,
+    "mouse": 1,
+    "cell phone": 1,
+    "cup": 1
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 5074.2,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"laptop\",\"count\":1},{\"name\":\"keyboard\",\"count\":1},{\"name\":\"mouse\",\"count\":1},{\"name\":\"cell phone\",\"count\":1},{\"name\":\"cup\",\"count\":1}],\"total\":4,\"notes\":\"画面中可见的物品\"}\n```"
+}

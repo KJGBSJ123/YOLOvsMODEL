@@ -1,0 +1,35 @@
+{
+  "image": "000000546325.jpg",
+  "split": "val",
+  "gt_counts": {
+    "remote": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "remote": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 19.4,
+  "yolo_detections": [
+    {
+      "class_name": "remote",
+      "confidence": 0.796,
+      "bbox_xyxy": [
+        116.7,
+        549.9,
+        213.1,
+        638.6
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "remote": 1,
+    "potted plant": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3487.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"remote\",\"count\":1},{\"name\":\"potted plant\",\"count\":1}],\"total\":2,\"notes\":\"沙发上的抱枕和茶几上的遥控器\"}\n```"
+}

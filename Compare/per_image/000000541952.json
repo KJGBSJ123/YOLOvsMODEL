@@ -1,0 +1,35 @@
+{
+  "image": "000000541952.jpg",
+  "split": "val",
+  "gt_counts": {
+    "clock": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "clock": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 20.9,
+  "yolo_detections": [
+    {
+      "class_name": "clock",
+      "confidence": 0.975,
+      "bbox_xyxy": [
+        214.2,
+        476.3,
+        290.5,
+        549.1
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "clock": 1,
+    "bottle": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3085.9,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"clock\",\"count\":1},{\"name\":\"bottle\",\"count\":1}],\"total\":2,\"notes\":\"钟表和瓶子\"}\n```"
+}

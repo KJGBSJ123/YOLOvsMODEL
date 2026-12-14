@@ -1,0 +1,68 @@
+{
+  "image": "000000025603.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cup": 2,
+    "book": 1
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "cup": 1,
+    "bowl": 1,
+    "bottle": 2
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 17.2,
+  "yolo_detections": [
+    {
+      "class_name": "cup",
+      "confidence": 0.897,
+      "bbox_xyxy": [
+        311.0,
+        315.6,
+        400.2,
+        480.0
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.605,
+      "bbox_xyxy": [
+        32.4,
+        406.4,
+        154.1,
+        479.9
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.451,
+      "bbox_xyxy": [
+        10.2,
+        404.2,
+        47.8,
+        479.8
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.267,
+      "bbox_xyxy": [
+        0.0,
+        398.1,
+        17.2,
+        479.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "book": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 3561.0,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":2},{\"name\":\"book\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的杯子、书本\"}\n```"
+}

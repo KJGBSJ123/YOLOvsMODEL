@@ -1,0 +1,50 @@
+{
+  "image": "000000292060.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cup": 4,
+    "bottle": 1,
+    "knife": 8
+  },
+  "gt_total": 13,
+  "yolo_counts": {
+    "bottle": 1,
+    "knife": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 20.9,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.439,
+      "bbox_xyxy": [
+        203.4,
+        361.4,
+        215.7,
+        393.0
+      ]
+    },
+    {
+      "class_name": "knife",
+      "confidence": 0.385,
+      "bbox_xyxy": [
+        313.6,
+        342.9,
+        327.3,
+        368.4
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 4,
+    "bottle": 1,
+    "knife": 1,
+    "spoon": 1
+  },
+  "vlm_total": 7,
+  "vlm_latency_ms": 3791.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":4},{\"name\":\"bottle\",\"count\":1},{\"name\":\"knife\",\"count\":1},{\"name\":\"spoon\",\"count\":1}],\"total\":5,\"notes\":\"厨房中可见的杯子、瓶子、刀具和勺子\"}\n```"
+}

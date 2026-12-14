@@ -1,0 +1,35 @@
+{
+  "image": "000000179112.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cell phone": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "cell phone": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 504.4,
+  "yolo_detections": [
+    {
+      "class_name": "cell phone",
+      "confidence": 0.915,
+      "bbox_xyxy": [
+        201.2,
+        133.0,
+        260.0,
+        222.6
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cell phone": 1,
+    "hair drier": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 2446.3,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cell phone\",\"count\":1},{\"name\":\"hair drier\",\"count\":1}],\"total\":2,\"notes\":\"画面中可见的手机和电吹风\"}\n```"
+}

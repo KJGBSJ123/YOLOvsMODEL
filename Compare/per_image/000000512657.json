@@ -1,0 +1,91 @@
+{
+  "image": "000000512657.jpg",
+  "split": "val",
+  "gt_counts": {
+    "clock": 2,
+    "remote": 3
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "bottle": 1,
+    "book": 2,
+    "remote": 1,
+    "clock": 2
+  },
+  "yolo_total": 6,
+  "yolo_latency_ms": 24.4,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.656,
+      "bbox_xyxy": [
+        172.7,
+        246.5,
+        189.5,
+        289.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.314,
+      "bbox_xyxy": [
+        396.2,
+        326.3,
+        414.1,
+        371.9
+      ]
+    },
+    {
+      "class_name": "remote",
+      "confidence": 0.304,
+      "bbox_xyxy": [
+        156.9,
+        86.3,
+        177.2,
+        102.0
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.302,
+      "bbox_xyxy": [
+        88.4,
+        164.1,
+        135.2,
+        212.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.287,
+      "bbox_xyxy": [
+        391.5,
+        326.4,
+        406.6,
+        374.9
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.259,
+      "bbox_xyxy": [
+        599.9,
+        317.2,
+        624.8,
+        342.7
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "remote": 2,
+    "book": 1,
+    "vase": 1,
+    "clock": 1
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 4972.3,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"remote\",\"count\":2},{\"name\":\"book\",\"count\":1},{\"name\":\"vase\",\"count\":1},{\"name\":\"clock\",\"count\":1}],\"total\":4,\"notes\":\"画面中可见的物品\"}\n```"
+}

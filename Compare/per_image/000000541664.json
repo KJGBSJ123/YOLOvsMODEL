@@ -1,0 +1,68 @@
+{
+  "image": "000000541664.jpg",
+  "split": "val",
+  "gt_counts": {
+    "keyboard": 1,
+    "laptop": 1
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "keyboard": 1,
+    "toothbrush": 1,
+    "remote": 2
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 24.6,
+  "yolo_detections": [
+    {
+      "class_name": "keyboard",
+      "confidence": 0.839,
+      "bbox_xyxy": [
+        99.9,
+        101.4,
+        497.3,
+        286.8
+      ]
+    },
+    {
+      "class_name": "toothbrush",
+      "confidence": 0.372,
+      "bbox_xyxy": [
+        310.6,
+        209.9,
+        367.8,
+        307.2
+      ]
+    },
+    {
+      "class_name": "remote",
+      "confidence": 0.323,
+      "bbox_xyxy": [
+        0.2,
+        202.1,
+        123.7,
+        351.8
+      ]
+    },
+    {
+      "class_name": "remote",
+      "confidence": 0.321,
+      "bbox_xyxy": [
+        0.2,
+        0.0,
+        89.2,
+        52.0
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "keyboard": 1,
+    "cell phone": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 4022.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"keyboard\",\"count\":1},{\"name\":\"cell phone\",\"count\":1}],\"total\":2,\"notes\":\"图像中包含一个键盘和一个手机，它们被乐高小人和玩具环绕。\"}\n```"
+}

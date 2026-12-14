@@ -1,0 +1,72 @@
+{
+  "image": "000000472046.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bowl": 1,
+    "potted plant": 1,
+    "vase": 1
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "potted plant": 3,
+    "bowl": 1
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 41.7,
+  "yolo_detections": [
+    {
+      "class_name": "potted plant",
+      "confidence": 0.724,
+      "bbox_xyxy": [
+        210.0,
+        282.6,
+        292.1,
+        386.2
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.422,
+      "bbox_xyxy": [
+        136.2,
+        235.2,
+        168.9,
+        272.2
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.291,
+      "bbox_xyxy": [
+        366.2,
+        173.8,
+        384.2,
+        228.5
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.282,
+      "bbox_xyxy": [
+        382.5,
+        290.2,
+        481.1,
+        354.2
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bowl": 2,
+    "vase": 1,
+    "potted plant": 2,
+    "fork": 2,
+    "knife": 2,
+    "spoon": 2
+  },
+  "vlm_total": 11,
+  "vlm_latency_ms": 6086.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bowl\",\"count\":2},{\"name\":\"vase\",\"count\":1},{\"name\":\"potted plant\",\"count\":2},{\"name\":\"fork\",\"count\":2},{\"name\":\"knife\",\"count\":2},{\"name\":\"spoon\",\"count\":2}],\"total\":6,\"notes\":\"画面中可见的餐具和装饰物\"}\n```"
+}

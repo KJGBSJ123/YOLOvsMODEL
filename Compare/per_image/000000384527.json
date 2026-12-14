@@ -1,0 +1,127 @@
+{
+  "image": "000000384527.jpg",
+  "split": "val",
+  "gt_counts": {
+    "potted plant": 1,
+    "clock": 1,
+    "cup": 5,
+    "book": 13,
+    "vase": 1
+  },
+  "gt_total": 21,
+  "yolo_counts": {
+    "book": 9,
+    "vase": 1
+  },
+  "yolo_total": 10,
+  "yolo_latency_ms": 22.0,
+  "yolo_detections": [
+    {
+      "class_name": "book",
+      "confidence": 0.522,
+      "bbox_xyxy": [
+        623.5,
+        168.3,
+        639.0,
+        207.8
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.505,
+      "bbox_xyxy": [
+        597.5,
+        160.7,
+        608.1,
+        199.5
+      ]
+    },
+    {
+      "class_name": "vase",
+      "confidence": 0.472,
+      "bbox_xyxy": [
+        361.5,
+        140.2,
+        383.4,
+        209.6
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.462,
+      "bbox_xyxy": [
+        614.3,
+        162.4,
+        625.0,
+        203.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.431,
+      "bbox_xyxy": [
+        607.8,
+        161.7,
+        618.3,
+        202.2
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.409,
+      "bbox_xyxy": [
+        592.6,
+        159.3,
+        604.3,
+        198.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.351,
+      "bbox_xyxy": [
+        598.0,
+        208.9,
+        608.8,
+        244.4
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.32,
+      "bbox_xyxy": [
+        592.2,
+        208.0,
+        605.4,
+        244.8
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.254,
+      "bbox_xyxy": [
+        606.6,
+        125.7,
+        614.7,
+        146.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.251,
+      "bbox_xyxy": [
+        610.0,
+        127.2,
+        616.6,
+        146.1
+      ]
+    }
+  ],
+  "vlm_counts": {},
+  "vlm_total": 0,
+  "vlm_latency_ms": 28124.0,
+  "vlm_json_ok": false,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"cup\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"book\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"clock\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"vase\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"potted plant\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"tv\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"bottle\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"bowl\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"cell phone\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"remote\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"fork\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"knife\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"spoon\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"laptop\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"mouse\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"keyboard\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"hair drier\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"wine glass\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"toothbrush\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"cell phone\",\n      \"count\": 1\n    },"
+}

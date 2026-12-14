@@ -1,0 +1,35 @@
+{
+  "image": "000000313783.jpg",
+  "split": "val",
+  "gt_counts": {
+    "fork": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "fork": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 26.3,
+  "yolo_detections": [
+    {
+      "class_name": "fork",
+      "confidence": 0.693,
+      "bbox_xyxy": [
+        360.3,
+        7.0,
+        500.0,
+        357.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "fork": 1,
+    "bottle": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3692.2,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"fork\",\"count\":1},{\"name\":\"bottle\",\"count\":1}],\"total\":2,\"notes\":\"盘子上有一把叉子和一个瓶子\"}\n```"
+}

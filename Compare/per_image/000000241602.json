@@ -1,0 +1,50 @@
+{
+  "image": "000000241602.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 2,
+    "vase": 1,
+    "potted plant": 1
+  },
+  "gt_total": 4,
+  "yolo_counts": {
+    "potted plant": 1,
+    "vase": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 17.0,
+  "yolo_detections": [
+    {
+      "class_name": "potted plant",
+      "confidence": 0.895,
+      "bbox_xyxy": [
+        197.2,
+        179.5,
+        221.8,
+        226.4
+      ]
+    },
+    {
+      "class_name": "vase",
+      "confidence": 0.797,
+      "bbox_xyxy": [
+        205.9,
+        203.2,
+        220.4,
+        227.4
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 2,
+    "vase": 1,
+    "potted plant": 1,
+    "toothbrush": 1
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 3545.0,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":2},{\"name\":\"vase\",\"count\":1},{\"name\":\"potted plant\",\"count\":1},{\"name\":\"toothbrush\",\"count\":1}],\"total\":4,\"notes\":\"画面中可见的物品\"}\n```"
+}

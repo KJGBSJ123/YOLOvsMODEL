@@ -1,0 +1,48 @@
+{
+  "image": "000000066841.jpg",
+  "split": "val",
+  "gt_counts": {
+    "spoon": 5,
+    "bottle": 1
+  },
+  "gt_total": 6,
+  "yolo_counts": {
+    "mouse": 1,
+    "potted plant": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 41.5,
+  "yolo_detections": [
+    {
+      "class_name": "mouse",
+      "confidence": 0.475,
+      "bbox_xyxy": [
+        225.3,
+        421.7,
+        269.1,
+        479.1
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.354,
+      "bbox_xyxy": [
+        0.7,
+        43.2,
+        97.3,
+        212.7
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 1,
+    "spoon": 4,
+    "bowl": 1
+  },
+  "vlm_total": 6,
+  "vlm_latency_ms": 4670.1,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":1},{\"name\":\"spoon\",\"count\":4},{\"name\":\"bowl\",\"count\":1}],\"total\":5,\"notes\":\"图像中包含一个瓶子、四个勺子和一个碗。\"}\n```"
+}

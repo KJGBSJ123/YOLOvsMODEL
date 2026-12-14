@@ -1,0 +1,80 @@
+{
+  "image": "000000139684.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 1,
+    "book": 4,
+    "vase": 2
+  },
+  "gt_total": 7,
+  "yolo_counts": {
+    "tv": 1,
+    "clock": 2,
+    "book": 2
+  },
+  "yolo_total": 5,
+  "yolo_latency_ms": 24.8,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.974,
+      "bbox_xyxy": [
+        156.1,
+        94.0,
+        226.2,
+        139.4
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.631,
+      "bbox_xyxy": [
+        292.7,
+        98.0,
+        309.3,
+        113.9
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.566,
+      "bbox_xyxy": [
+        32.3,
+        13.7,
+        75.6,
+        62.2
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.278,
+      "bbox_xyxy": [
+        186.3,
+        196.0,
+        209.3,
+        206.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.254,
+      "bbox_xyxy": [
+        187.5,
+        197.3,
+        225.9,
+        208.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "book": 2,
+    "tv": 1,
+    "vase": 1
+  },
+  "vlm_total": 4,
+  "vlm_latency_ms": 4377.5,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"book\",\"count\":2},{\"name\":\"tv\",\"count\":1},{\"name\":\"vase\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的书、电视和花瓶\"}\n```"
+}

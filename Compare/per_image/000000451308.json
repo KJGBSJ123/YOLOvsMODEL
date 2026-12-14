@@ -1,0 +1,74 @@
+{
+  "image": "000000451308.jpg",
+  "split": "val",
+  "gt_counts": {
+    "book": 9
+  },
+  "gt_total": 9,
+  "yolo_counts": {
+    "book": 5
+  },
+  "yolo_total": 5,
+  "yolo_latency_ms": 22.9,
+  "yolo_detections": [
+    {
+      "class_name": "book",
+      "confidence": 0.526,
+      "bbox_xyxy": [
+        161.9,
+        579.1,
+        181.9,
+        639.8
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.523,
+      "bbox_xyxy": [
+        142.4,
+        578.1,
+        164.5,
+        639.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.4,
+      "bbox_xyxy": [
+        92.9,
+        576.9,
+        133.7,
+        640.0
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.318,
+      "bbox_xyxy": [
+        112.4,
+        577.5,
+        138.0,
+        640.0
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.252,
+      "bbox_xyxy": [
+        175.9,
+        567.9,
+        199.1,
+        640.0
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "book": 1
+  },
+  "vlm_total": 1,
+  "vlm_latency_ms": 2324.6,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"book\",\"count\":1}],\"total\":1,\"notes\":\"画面中可见的书籍\"}\n```"
+}

@@ -1,0 +1,45 @@
+{
+  "image": "000000075612.jpg",
+  "split": "val",
+  "gt_counts": {
+    "remote": 3
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "tv": 2
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 48.1,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.787,
+      "bbox_xyxy": [
+        457.8,
+        285.3,
+        640.0,
+        480.0
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.357,
+      "bbox_xyxy": [
+        0.0,
+        212.4,
+        22.1,
+        251.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "remote": 4,
+    "tv": 1
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 3371.3,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"remote\",\"count\":4},{\"name\":\"tv\",\"count\":1}],\"total\":5,\"notes\":\"画面中可见的遥控器和电视\"}\n```"
+}

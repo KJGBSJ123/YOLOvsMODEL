@@ -1,0 +1,15 @@
+{
+  "arch": "yolov8n.pt",
+  "epochs": 15,
+  "imgsz": 640,
+  "batch": 16,
+  "device": "auto",
+  "seed": 0,
+  "train_time_sec": 247.5,
+  "train_time_min": 4.1,
+  "avg_epoch_sec": 16.5,
+  "best_val_map50": 0.41279,
+  "best_val_map50_95": 0.28081,
+  "weights": "C:\\Users\\Lenovo\\Desktop\\YOLOvsMODEL\\Model\\best.pt",
+  "log_csv": "C:\\Users\\Lenovo\\Desktop\\YOLOvsMODEL\\Results\\train_log.csv"
+}

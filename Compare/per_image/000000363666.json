@@ -1,0 +1,112 @@
+{
+  "image": "000000363666.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cup": 7,
+    "fork": 2,
+    "knife": 2
+  },
+  "gt_total": 11,
+  "yolo_counts": {
+    "cup": 7,
+    "bowl": 1
+  },
+  "yolo_total": 8,
+  "yolo_latency_ms": 23.8,
+  "yolo_detections": [
+    {
+      "class_name": "cup",
+      "confidence": 0.771,
+      "bbox_xyxy": [
+        414.5,
+        174.4,
+        446.2,
+        209.2
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.596,
+      "bbox_xyxy": [
+        264.0,
+        171.4,
+        293.6,
+        204.3
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.439,
+      "bbox_xyxy": [
+        339.4,
+        171.0,
+        365.3,
+        221.7
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.408,
+      "bbox_xyxy": [
+        196.2,
+        219.4,
+        230.3,
+        252.6
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.328,
+      "bbox_xyxy": [
+        156.4,
+        49.3,
+        173.8,
+        72.3
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.288,
+      "bbox_xyxy": [
+        406.6,
+        293.7,
+        435.1,
+        336.4
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.26,
+      "bbox_xyxy": [
+        75.1,
+        12.9,
+        86.4,
+        27.3
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.25,
+      "bbox_xyxy": [
+        209.3,
+        290.3,
+        299.2,
+        366.9
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 5,
+    "bowl": 1,
+    "fork": 3,
+    "knife": 2,
+    "spoon": 2,
+    "clock": 1
+  },
+  "vlm_total": 14,
+  "vlm_latency_ms": 7309.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":5},{\"name\":\"bowl\",\"count\":1},{\"name\":\"fork\",\"count\":3},{\"name\":\"knife\",\"count\":2},{\"name\":\"spoon\",\"count\":2},{\"name\":\"clock\",\"count\":1}],\"total\":6,\"notes\":\"画面中可见的杯、碗、叉、刀、勺、时钟等物品\"}\n```"
+}

@@ -1,0 +1,49 @@
+{
+  "image": "000000033638.jpg",
+  "split": "val",
+  "gt_counts": {
+    "spoon": 3,
+    "bowl": 2
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "potted plant": 2
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 74.3,
+  "yolo_detections": [
+    {
+      "class_name": "potted plant",
+      "confidence": 0.599,
+      "bbox_xyxy": [
+        23.4,
+        111.9,
+        65.2,
+        143.6
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.547,
+      "bbox_xyxy": [
+        143.6,
+        206.6,
+        176.8,
+        258.0
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bowl": 2,
+    "bottle": 2,
+    "cup": 2,
+    "spoon": 1,
+    "fork": 1
+  },
+  "vlm_total": 8,
+  "vlm_latency_ms": 6251.1,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bowl\",\"count\":2},{\"name\":\"bottle\",\"count\":2},{\"name\":\"cup\",\"count\":2},{\"name\":\"spoon\",\"count\":1},{\"name\":\"fork\",\"count\":1}],\"total\":5,\"notes\":\"画面中可见的碗、杯子、瓶子、勺子和叉子\"}\n```"
+}

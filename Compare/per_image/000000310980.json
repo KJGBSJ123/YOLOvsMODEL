@@ -1,0 +1,58 @@
+{
+  "image": "000000310980.jpg",
+  "split": "val",
+  "gt_counts": {
+    "laptop": 1,
+    "keyboard": 1
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "laptop": 1,
+    "bottle": 1,
+    "tv": 1
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 18.8,
+  "yolo_detections": [
+    {
+      "class_name": "laptop",
+      "confidence": 0.823,
+      "bbox_xyxy": [
+        2.5,
+        73.0,
+        490.8,
+        424.9
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.367,
+      "bbox_xyxy": [
+        0.0,
+        133.7,
+        31.2,
+        301.4
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.297,
+      "bbox_xyxy": [
+        78.1,
+        34.2,
+        608.9,
+        356.1
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 1,
+    "keyboard": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3060.9,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"laptop\",\"count\":1},{\"name\":\"keyboard\",\"count\":1}],\"total\":2,\"notes\":\"笔记本电脑和键盘\"}\n```"
+}

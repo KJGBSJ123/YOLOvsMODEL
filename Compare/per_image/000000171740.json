@@ -1,0 +1,36 @@
+{
+  "image": "000000171740.jpg",
+  "split": "val",
+  "gt_counts": {
+    "clock": 1,
+    "cup": 1
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "cup": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 296.9,
+  "yolo_detections": [
+    {
+      "class_name": "cup",
+      "confidence": 0.351,
+      "bbox_xyxy": [
+        198.1,
+        134.3,
+        228.8,
+        172.6
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "book": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 9209.0,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"cup\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"book\",\n      \"count\": 1\n    }\n  ],\n  \"total\": 3,\n  \"notes\": \"画面中可见的杯子、书本。\"\n}\n```"
+}

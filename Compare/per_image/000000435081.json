@@ -1,0 +1,197 @@
+{
+  "image": "000000435081.jpg",
+  "split": "val",
+  "gt_counts": {
+    "fork": 4,
+    "knife": 3,
+    "spoon": 4,
+    "bowl": 8,
+    "vase": 1,
+    "cup": 2
+  },
+  "gt_total": 22,
+  "yolo_counts": {
+    "bowl": 10,
+    "knife": 1,
+    "cup": 3,
+    "bottle": 2
+  },
+  "yolo_total": 16,
+  "yolo_latency_ms": 25.1,
+  "yolo_detections": [
+    {
+      "class_name": "bowl",
+      "confidence": 0.627,
+      "bbox_xyxy": [
+        425.3,
+        135.6,
+        457.5,
+        161.5
+      ]
+    },
+    {
+      "class_name": "knife",
+      "confidence": 0.593,
+      "bbox_xyxy": [
+        264.6,
+        459.5,
+        309.4,
+        492.5
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.582,
+      "bbox_xyxy": [
+        251.6,
+        216.7,
+        289.6,
+        249.2
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.54,
+      "bbox_xyxy": [
+        81.7,
+        151.0,
+        125.8,
+        189.0
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.461,
+      "bbox_xyxy": [
+        34.4,
+        403.5,
+        68.3,
+        429.4
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.399,
+      "bbox_xyxy": [
+        355.9,
+        384.6,
+        375.1,
+        428.1
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.374,
+      "bbox_xyxy": [
+        293.4,
+        18.8,
+        331.4,
+        56.4
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.31,
+      "bbox_xyxy": [
+        81.4,
+        56.3,
+        117.7,
+        87.0
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.306,
+      "bbox_xyxy": [
+        355.6,
+        384.6,
+        374.9,
+        428.3
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.287,
+      "bbox_xyxy": [
+        261.4,
+        136.9,
+        295.6,
+        183.9
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.279,
+      "bbox_xyxy": [
+        273.8,
+        72.0,
+        310.6,
+        106.1
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.278,
+      "bbox_xyxy": [
+        445.1,
+        7.1,
+        498.4,
+        65.5
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.266,
+      "bbox_xyxy": [
+        30.4,
+        252.0,
+        62.6,
+        305.5
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.255,
+      "bbox_xyxy": [
+        30.5,
+        252.2,
+        62.6,
+        307.2
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.252,
+      "bbox_xyxy": [
+        328.6,
+        139.3,
+        369.8,
+        173.4
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.25,
+      "bbox_xyxy": [
+        260.4,
+        134.2,
+        295.7,
+        184.0
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "bottle": 1,
+    "bowl": 2,
+    "fork": 2,
+    "knife": 2,
+    "spoon": 2
+  },
+  "vlm_total": 11,
+  "vlm_latency_ms": 6453.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":2},{\"name\":\"bottle\",\"count\":1},{\"name\":\"bowl\",\"count\":2},{\"name\":\"fork\",\"count\":2},{\"name\":\"knife\",\"count\":2},{\"name\":\"spoon\",\"count\":2}],\"total\":6,\"notes\":\"画面中可见的杯、瓶、碗、叉、刀、勺等物品\"}\n```"
+}

@@ -1,0 +1,115 @@
+{
+  "image": "000000435003.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 2,
+    "laptop": 1,
+    "mouse": 1,
+    "keyboard": 2
+  },
+  "gt_total": 6,
+  "yolo_counts": {
+    "keyboard": 2,
+    "laptop": 1,
+    "tv": 2,
+    "cell phone": 2,
+    "mouse": 1
+  },
+  "yolo_total": 8,
+  "yolo_latency_ms": 19.2,
+  "yolo_detections": [
+    {
+      "class_name": "keyboard",
+      "confidence": 0.91,
+      "bbox_xyxy": [
+        249.5,
+        246.2,
+        405.1,
+        288.6
+      ]
+    },
+    {
+      "class_name": "laptop",
+      "confidence": 0.836,
+      "bbox_xyxy": [
+        0.0,
+        193.8,
+        239.8,
+        361.7
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.757,
+      "bbox_xyxy": [
+        334.5,
+        134.9,
+        418.4,
+        216.4
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.469,
+      "bbox_xyxy": [
+        177.6,
+        115.5,
+        335.8,
+        230.6
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.339,
+      "bbox_xyxy": [
+        455.5,
+        196.2,
+        474.5,
+        235.5
+      ]
+    },
+    {
+      "class_name": "mouse",
+      "confidence": 0.298,
+      "bbox_xyxy": [
+        437.5,
+        251.5,
+        465.7,
+        264.7
+      ]
+    },
+    {
+      "class_name": "keyboard",
+      "confidence": 0.294,
+      "bbox_xyxy": [
+        50.2,
+        267.1,
+        203.5,
+        330.6
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.265,
+      "bbox_xyxy": [
+        503.4,
+        219.1,
+        521.1,
+        246.6
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 1,
+    "keyboard": 2,
+    "mouse": 1,
+    "cell phone": 2,
+    "tv": 2
+  },
+  "vlm_total": 8,
+  "vlm_latency_ms": 5974.6,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"laptop\",\"count\":1},{\"name\":\"keyboard\",\"count\":2},{\"name\":\"mouse\",\"count\":1},{\"name\":\"cell phone\",\"count\":2},{\"name\":\"tv\",\"count\":2}],\"total\":5,\"notes\":\"画面中可见的笔记本电脑、键盘、鼠标、手机和电视。\"}\n```"
+}

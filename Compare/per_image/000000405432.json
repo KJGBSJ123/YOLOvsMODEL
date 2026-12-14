@@ -1,0 +1,34 @@
+{
+  "image": "000000405432.jpg",
+  "split": "val",
+  "gt_counts": {
+    "remote": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "book": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 26.9,
+  "yolo_detections": [
+    {
+      "class_name": "book",
+      "confidence": 0.293,
+      "bbox_xyxy": [
+        323.9,
+        77.3,
+        500.0,
+        232.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "remote": 1
+  },
+  "vlm_total": 1,
+  "vlm_latency_ms": 2367.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"remote\",\"count\":1}],\"total\":1,\"notes\":\"一个遥控器\"}\n```"
+}

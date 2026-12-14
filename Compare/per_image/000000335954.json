@@ -1,0 +1,56 @@
+{
+  "image": "000000335954.jpg",
+  "split": "val",
+  "gt_counts": {
+    "knife": 1,
+    "bowl": 2
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "bowl": 3
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 23.5,
+  "yolo_detections": [
+    {
+      "class_name": "bowl",
+      "confidence": 0.727,
+      "bbox_xyxy": [
+        0.0,
+        104.1,
+        277.5,
+        527.0
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.383,
+      "bbox_xyxy": [
+        275.3,
+        149.6,
+        612.0,
+        538.9
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.303,
+      "bbox_xyxy": [
+        2.6,
+        0.6,
+        612.0,
+        571.4
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bowl": 2,
+    "knife": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 3280.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bowl\",\"count\":2},{\"name\":\"knife\",\"count\":1}],\"total\":2,\"notes\":\"两个碗和一把刀\"}\n```"
+}

@@ -1,0 +1,127 @@
+{
+  "image": "000000554838.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 2
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "bottle": 4,
+    "tv": 2,
+    "book": 3,
+    "bowl": 1
+  },
+  "yolo_total": 10,
+  "yolo_latency_ms": 19.5,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.818,
+      "bbox_xyxy": [
+        76.1,
+        302.4,
+        134.4,
+        387.9
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.712,
+      "bbox_xyxy": [
+        305.3,
+        299.7,
+        362.6,
+        383.1
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.368,
+      "bbox_xyxy": [
+        0.1,
+        498.0,
+        52.5,
+        640.0
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.333,
+      "bbox_xyxy": [
+        226.3,
+        307.4,
+        262.1,
+        356.1
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.332,
+      "bbox_xyxy": [
+        175.7,
+        603.0,
+        304.3,
+        639.8
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.286,
+      "bbox_xyxy": [
+        143.5,
+        171.6,
+        217.9,
+        284.5
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.284,
+      "bbox_xyxy": [
+        436.5,
+        110.7,
+        468.1,
+        173.4
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.282,
+      "bbox_xyxy": [
+        61.8,
+        384.9,
+        440.1,
+        639.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.282,
+      "bbox_xyxy": [
+        194.9,
+        307.7,
+        210.1,
+        357.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.273,
+      "bbox_xyxy": [
+        467.1,
+        94.1,
+        479.8,
+        173.4
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 6
+  },
+  "vlm_total": 6,
+  "vlm_latency_ms": 4277.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":2},{\"name\":\"bottle\",\"count\":2},{\"name\":\"bottle\",\"count\":2}],\"total\":4,\"notes\":\"two orange juice bottles and two cereal boxes on top of a refrigerator\"}\n```"
+}

@@ -1,0 +1,22 @@
+{
+  "image": "000000464358.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {},
+  "yolo_total": 0,
+  "yolo_latency_ms": 15.9,
+  "yolo_detections": [],
+  "vlm_counts": {
+    "tv": 1,
+    "book": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3429.2,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"tv\",\"count\":1},{\"name\":\"book\",\"count\":1}],\"total\":2,\"notes\":\"床头柜上有一本书，床边有一台电视\"}\n```"
+}

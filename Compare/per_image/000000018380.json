@@ -1,0 +1,177 @@
+{
+  "image": "000000018380.jpg",
+  "split": "val",
+  "gt_counts": {
+    "fork": 3,
+    "knife": 4,
+    "spoon": 3,
+    "bowl": 6,
+    "wine glass": 6,
+    "cup": 12,
+    "vase": 1
+  },
+  "gt_total": 35,
+  "yolo_counts": {
+    "cup": 10,
+    "wine glass": 2,
+    "bowl": 2
+  },
+  "yolo_total": 14,
+  "yolo_latency_ms": 28.2,
+  "yolo_detections": [
+    {
+      "class_name": "cup",
+      "confidence": 0.87,
+      "bbox_xyxy": [
+        238.7,
+        314.2,
+        275.0,
+        374.3
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.822,
+      "bbox_xyxy": [
+        406.1,
+        305.5,
+        442.5,
+        359.4
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.817,
+      "bbox_xyxy": [
+        394.1,
+        257.6,
+        420.9,
+        330.8
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.802,
+      "bbox_xyxy": [
+        242.2,
+        373.9,
+        288.4,
+        425.7
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.795,
+      "bbox_xyxy": [
+        275.8,
+        320.5,
+        321.0,
+        421.7
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.759,
+      "bbox_xyxy": [
+        314.6,
+        351.4,
+        415.6,
+        425.1
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.748,
+      "bbox_xyxy": [
+        278.8,
+        208.5,
+        306.1,
+        244.3
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.499,
+      "bbox_xyxy": [
+        357.4,
+        243.1,
+        384.4,
+        282.4
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.486,
+      "bbox_xyxy": [
+        333.6,
+        239.5,
+        360.6,
+        270.7
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.414,
+      "bbox_xyxy": [
+        290.1,
+        165.9,
+        305.8,
+        183.7
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.407,
+      "bbox_xyxy": [
+        259.0,
+        244.0,
+        330.1,
+        291.2
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.302,
+      "bbox_xyxy": [
+        363.9,
+        228.8,
+        387.3,
+        248.7
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.3,
+      "bbox_xyxy": [
+        291.0,
+        181.2,
+        310.9,
+        215.4
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.29,
+      "bbox_xyxy": [
+        305.4,
+        133.1,
+        318.3,
+        157.0
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 10,
+    "bowl": 4,
+    "fork": 4,
+    "knife": 4,
+    "spoon": 2,
+    "wine glass": 5
+  },
+  "vlm_total": 29,
+  "vlm_latency_ms": 7078.5,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":10},{\"name\":\"bowl\",\"count\":4},{\"name\":\"fork\",\"count\":4},{\"name\":\"knife\",\"count\":4},{\"name\":\"spoon\",\"count\":2},{\"name\":\"wine glass\",\"count\":5}],\"total\":11,\"notes\":\"画面中可见的杯、碗、叉子、刀、勺子和酒杯\"}\n```"
+}

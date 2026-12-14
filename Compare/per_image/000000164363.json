@@ -1,0 +1,45 @@
+{
+  "image": "000000164363.jpg",
+  "split": "val",
+  "gt_counts": {
+    "clock": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "clock": 2
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 87.7,
+  "yolo_detections": [
+    {
+      "class_name": "clock",
+      "confidence": 0.895,
+      "bbox_xyxy": [
+        65.4,
+        12.9,
+        593.3,
+        517.8
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.273,
+      "bbox_xyxy": [
+        251.2,
+        111.2,
+        386.0,
+        242.9
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "clock": 1,
+    "bottle": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3366.9,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"clock\",\"count\":1},{\"name\":\"bottle\",\"count\":1}],\"total\":2,\"notes\":\"画面中可见的钟和瓶子\"}\n```"
+}

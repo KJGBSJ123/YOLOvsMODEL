@@ -1,0 +1,146 @@
+{
+  "image": "000000189475.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 3,
+    "cup": 6,
+    "knife": 3,
+    "potted plant": 2,
+    "vase": 2,
+    "fork": 1
+  },
+  "gt_total": 17,
+  "yolo_counts": {
+    "bottle": 4,
+    "cup": 7
+  },
+  "yolo_total": 11,
+  "yolo_latency_ms": 19.1,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.903,
+      "bbox_xyxy": [
+        118.8,
+        239.6,
+        159.8,
+        372.9
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.864,
+      "bbox_xyxy": [
+        454.8,
+        245.9,
+        500.0,
+        375.0
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.784,
+      "bbox_xyxy": [
+        157.6,
+        309.1,
+        192.0,
+        374.9
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.663,
+      "bbox_xyxy": [
+        374.2,
+        198.2,
+        415.9,
+        246.5
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.641,
+      "bbox_xyxy": [
+        405.9,
+        220.1,
+        444.4,
+        289.9
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.606,
+      "bbox_xyxy": [
+        61.7,
+        294.7,
+        106.5,
+        352.0
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.497,
+      "bbox_xyxy": [
+        24.1,
+        334.1,
+        63.0,
+        374.9
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.476,
+      "bbox_xyxy": [
+        111.8,
+        350.8,
+        154.4,
+        375.0
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.457,
+      "bbox_xyxy": [
+        165.6,
+        253.1,
+        204.5,
+        362.3
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.451,
+      "bbox_xyxy": [
+        358.4,
+        244.0,
+        402.6,
+        300.6
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.43,
+      "bbox_xyxy": [
+        482.3,
+        212.3,
+        499.8,
+        239.5
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "bottle": 2,
+    "fork": 2,
+    "knife": 1,
+    "spoon": 1,
+    "vase": 1,
+    "potted plant": 1
+  },
+  "vlm_total": 10,
+  "vlm_latency_ms": 9706.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"cup\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"bottle\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"fork\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"knife\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"spoon\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"vase\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"potted plant\",\n      \"count\": 1\n    }\n  ],\n  \"total\": 7,\n  \"notes\": \"杯子、瓶子、叉子、刀、勺子、花瓶、盆栽植物\"\n}\n```"
+}

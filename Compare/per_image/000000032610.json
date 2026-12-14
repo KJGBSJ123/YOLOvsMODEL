@@ -1,0 +1,58 @@
+{
+  "image": "000000032610.jpg",
+  "split": "val",
+  "gt_counts": {
+    "laptop": 6
+  },
+  "gt_total": 6,
+  "yolo_counts": {
+    "laptop": 1,
+    "tv": 1,
+    "keyboard": 1
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 24.4,
+  "yolo_detections": [
+    {
+      "class_name": "laptop",
+      "confidence": 0.914,
+      "bbox_xyxy": [
+        57.4,
+        82.5,
+        243.6,
+        259.7
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.755,
+      "bbox_xyxy": [
+        304.3,
+        114.0,
+        425.7,
+        194.7
+      ]
+    },
+    {
+      "class_name": "keyboard",
+      "confidence": 0.379,
+      "bbox_xyxy": [
+        303.1,
+        200.5,
+        424.5,
+        235.1
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 6,
+    "keyboard": 6,
+    "mouse": 1
+  },
+  "vlm_total": 13,
+  "vlm_latency_ms": 4162.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"laptop\",\"count\":6},{\"name\":\"keyboard\",\"count\":6},{\"name\":\"mouse\",\"count\":1}],\"total\":7,\"notes\":\"画面中可见的笔记本电脑、键盘和鼠标\"}\n```"
+}

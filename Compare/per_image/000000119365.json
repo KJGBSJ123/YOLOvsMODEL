@@ -1,0 +1,71 @@
+{
+  "image": "000000119365.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cell phone": 1,
+    "laptop": 1,
+    "keyboard": 1
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "laptop": 1,
+    "cell phone": 1,
+    "tv": 1,
+    "keyboard": 1
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 39.7,
+  "yolo_detections": [
+    {
+      "class_name": "laptop",
+      "confidence": 0.895,
+      "bbox_xyxy": [
+        119.2,
+        141.9,
+        418.5,
+        485.7
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.386,
+      "bbox_xyxy": [
+        327.2,
+        288.0,
+        385.4,
+        372.2
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.337,
+      "bbox_xyxy": [
+        398.0,
+        2.1,
+        480.0,
+        320.8
+      ]
+    },
+    {
+      "class_name": "keyboard",
+      "confidence": 0.31,
+      "bbox_xyxy": [
+        132.3,
+        298.2,
+        350.4,
+        481.4
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 1,
+    "keyboard": 1,
+    "cell phone": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 4536.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"laptop\",\"count\":1},{\"name\":\"keyboard\",\"count\":1},{\"name\":\"cell phone\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的笔记本电脑、键盘和手机\"}\n```"
+}

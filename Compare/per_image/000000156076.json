@@ -1,0 +1,104 @@
+{
+  "image": "000000156076.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 3,
+    "cup": 1,
+    "knife": 1,
+    "spoon": 1,
+    "bowl": 1,
+    "cell phone": 1,
+    "fork": 1
+  },
+  "gt_total": 9,
+  "yolo_counts": {
+    "cup": 4,
+    "bottle": 2
+  },
+  "yolo_total": 6,
+  "yolo_latency_ms": 17.7,
+  "yolo_detections": [
+    {
+      "class_name": "cup",
+      "confidence": 0.611,
+      "bbox_xyxy": [
+        471.7,
+        160.1,
+        504.0,
+        208.6
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.606,
+      "bbox_xyxy": [
+        458.6,
+        125.7,
+        490.3,
+        159.3
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.558,
+      "bbox_xyxy": [
+        335.6,
+        127.2,
+        361.9,
+        191.5
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.48,
+      "bbox_xyxy": [
+        402.3,
+        139.1,
+        429.4,
+        185.6
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.346,
+      "bbox_xyxy": [
+        439.6,
+        174.9,
+        473.3,
+        197.4
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.299,
+      "bbox_xyxy": [
+        258.4,
+        180.5,
+        292.3,
+        243.7
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "bottle": 2,
+    "cell phone": 1,
+    "fork": 1,
+    "knife": 1,
+    "spoon": 1,
+    "bowl": 1,
+    "laptop": 0,
+    "mouse": 0,
+    "keyboard": 0,
+    "remote": 0,
+    "tv": 0,
+    "toothbrush": 0,
+    "hair drier": 0
+  },
+  "vlm_total": 9,
+  "vlm_latency_ms": 24474.0,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"cup\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"bottle\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"cell phone\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"fork\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"knife\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"spoon\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"bowl\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"laptop\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"mouse\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"keyboard\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"remote\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"tv\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"toothbrush\",\n      \"count\": 0\n    },\n    {\n      \"name\": \"hair drier\",\n      \"count\": 0\n    }\n  ],\n  \"total\": 14,\n  \"notes\": \"画面中可见的杯、瓶、手机、餐具等物品\"\n}\n```"
+}

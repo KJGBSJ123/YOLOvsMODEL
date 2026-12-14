@@ -1,0 +1,34 @@
+{
+  "image": "000000125850.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bowl": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "laptop": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 58.8,
+  "yolo_detections": [
+    {
+      "class_name": "laptop",
+      "confidence": 0.404,
+      "bbox_xyxy": [
+        63.5,
+        7.7,
+        610.8,
+        459.9
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bowl": 1
+  },
+  "vlm_total": 1,
+  "vlm_latency_ms": 2791.6,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bowl\",\"count\":1}],\"total\":1,\"notes\":\"一个圆形的碗，里面有一只猫\"}\n```"
+}

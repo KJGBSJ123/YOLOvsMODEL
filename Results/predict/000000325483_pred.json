@@ -1,0 +1,115 @@
+{
+  "source": "Dataset\\images\\test\\000000325483.jpg",
+  "weights": "C:\\Users\\Lenovo\\Desktop\\YOLOvsMODEL\\Model\\best.pt",
+  "conf_threshold": 0.2,
+  "iou_threshold": 0.45,
+  "imgsz": 640,
+  "total": 9,
+  "counts": {
+    "bottle": 3,
+    "cup": 1,
+    "remote": 4,
+    "book": 1
+  },
+  "detections": [
+    {
+      "class_id": 1,
+      "class_name": "bottle",
+      "confidence": 0.747,
+      "bbox_xyxy": [
+        568.5,
+        299.5,
+        587.5,
+        342.7
+      ]
+    },
+    {
+      "class_id": 1,
+      "class_name": "bottle",
+      "confidence": 0.6675,
+      "bbox_xyxy": [
+        110.4,
+        393.7,
+        128.2,
+        438.9
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "cup",
+      "confidence": 0.4762,
+      "bbox_xyxy": [
+        568.8,
+        317.7,
+        587.7,
+        344.1
+      ]
+    },
+    {
+      "class_id": 16,
+      "class_name": "remote",
+      "confidence": 0.4393,
+      "bbox_xyxy": [
+        239.2,
+        175.3,
+        273.1,
+        238.2
+      ]
+    },
+    {
+      "class_id": 1,
+      "class_name": "bottle",
+      "confidence": 0.4296,
+      "bbox_xyxy": [
+        186.4,
+        167.1,
+        211.5,
+        255.3
+      ]
+    },
+    {
+      "class_id": 16,
+      "class_name": "remote",
+      "confidence": 0.3909,
+      "bbox_xyxy": [
+        238.7,
+        175.4,
+        256.0,
+        193.5
+      ]
+    },
+    {
+      "class_id": 16,
+      "class_name": "remote",
+      "confidence": 0.3562,
+      "bbox_xyxy": [
+        490.8,
+        189.4,
+        511.9,
+        221.2
+      ]
+    },
+    {
+      "class_id": 11,
+      "class_name": "book",
+      "confidence": 0.2879,
+      "bbox_xyxy": [
+        332.3,
+        336.1,
+        344.0,
+        364.6
+      ]
+    },
+    {
+      "class_id": 16,
+      "class_name": "remote",
+      "confidence": 0.2385,
+      "bbox_xyxy": [
+        186.6,
+        167.9,
+        211.4,
+        254.3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "image": "000000290163.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bowl": 5
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "cup": 1,
+    "bowl": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 20.1,
+  "yolo_detections": [
+    {
+      "class_name": "cup",
+      "confidence": 0.361,
+      "bbox_xyxy": [
+        406.9,
+        7.5,
+        425.8,
+        34.7
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.343,
+      "bbox_xyxy": [
+        432.0,
+        411.6,
+        504.4,
+        462.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bowl": 2,
+    "spoon": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 2984.1,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bowl\",\"count\":2},{\"name\":\"spoon\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的碗和勺子\"}\n```"
+}

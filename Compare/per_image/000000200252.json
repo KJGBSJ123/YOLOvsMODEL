@@ -1,0 +1,22 @@
+{
+  "image": "000000200252.jpg",
+  "split": "val",
+  "gt_counts": {
+    "book": 2
+  },
+  "gt_total": 2,
+  "yolo_counts": {},
+  "yolo_total": 0,
+  "yolo_latency_ms": 12.7,
+  "yolo_detections": [],
+  "vlm_counts": {
+    "bottle": 1,
+    "book": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 2351.0,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":1},{\"name\":\"book\",\"count\":1}],\"total\":2,\"notes\":\"床头柜上有一个瓶子和一本书\"}\n```"
+}

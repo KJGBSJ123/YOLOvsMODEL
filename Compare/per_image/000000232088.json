@@ -1,0 +1,71 @@
+{
+  "image": "000000232088.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 1,
+    "laptop": 1,
+    "mouse": 1,
+    "keyboard": 1,
+    "remote": 1
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "tv": 3,
+    "book": 1
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 15.9,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.642,
+      "bbox_xyxy": [
+        59.3,
+        151.5,
+        209.8,
+        255.6
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.436,
+      "bbox_xyxy": [
+        445.0,
+        199.4,
+        504.5,
+        274.2
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.352,
+      "bbox_xyxy": [
+        424.2,
+        233.7,
+        455.5,
+        271.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.269,
+      "bbox_xyxy": [
+        479.5,
+        386.6,
+        528.4,
+        420.5
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "tv": 1,
+    "laptop": 1,
+    "remote": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 3000.5,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"tv\",\"count\":1},{\"name\":\"laptop\",\"count\":1},{\"name\":\"remote\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的电视、笔记本电脑和遥控器\"}\n```"
+}

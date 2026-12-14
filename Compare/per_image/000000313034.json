@@ -1,0 +1,26 @@
+{
+  "image": "000000313034.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 3,
+    "clock": 1,
+    "fork": 1,
+    "vase": 1,
+    "cup": 1
+  },
+  "gt_total": 7,
+  "yolo_counts": {},
+  "yolo_total": 0,
+  "yolo_latency_ms": 20.5,
+  "yolo_detections": [],
+  "vlm_counts": {
+    "fork": 2,
+    "vase": 2
+  },
+  "vlm_total": 4,
+  "vlm_latency_ms": 3567.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"fork\",\"count\":2},{\"name\":\"vase\",\"count\":2}],\"total\":2,\"notes\":\"画面中可见的叉子和花瓶\"}\n```"
+}

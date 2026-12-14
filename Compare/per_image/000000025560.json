@@ -1,0 +1,69 @@
+{
+  "image": "000000025560.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 1,
+    "cup": 1
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "tv": 2,
+    "cup": 1,
+    "remote": 1
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 28.5,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.864,
+      "bbox_xyxy": [
+        161.1,
+        0.0,
+        554.8,
+        286.7
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.818,
+      "bbox_xyxy": [
+        0.0,
+        423.2,
+        78.4,
+        479.8
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.567,
+      "bbox_xyxy": [
+        154.6,
+        0.9,
+        385.2,
+        253.0
+      ]
+    },
+    {
+      "class_name": "remote",
+      "confidence": 0.424,
+      "bbox_xyxy": [
+        309.0,
+        41.2,
+        335.4,
+        72.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 1,
+    "tv": 1,
+    "book": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 4477.3,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":1},{\"name\":\"tv\",\"count\":1},{\"name\":\"book\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的杯子、电视和书\"}\n```"
+}

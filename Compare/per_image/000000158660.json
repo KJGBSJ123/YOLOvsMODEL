@@ -1,0 +1,57 @@
+{
+  "image": "000000158660.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bowl": 2
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "bowl": 3
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 27.6,
+  "yolo_detections": [
+    {
+      "class_name": "bowl",
+      "confidence": 0.918,
+      "bbox_xyxy": [
+        68.1,
+        252.8,
+        331.9,
+        365.9
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.886,
+      "bbox_xyxy": [
+        329.5,
+        263.1,
+        612.0,
+        427.9
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.679,
+      "bbox_xyxy": [
+        79.2,
+        187.3,
+        324.6,
+        295.2
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bowl": 2,
+    "fork": 1,
+    "knife": 1,
+    "spoon": 1
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 5135.3,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bowl\",\"count\":2},{\"name\":\"fork\",\"count\":1},{\"name\":\"knife\",\"count\":1},{\"name\":\"spoon\",\"count\":1}],\"total\":4,\"notes\":\"画面中可见的碗、叉子、刀、勺子\"}\n```"
+}

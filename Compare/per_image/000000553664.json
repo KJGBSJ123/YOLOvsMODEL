@@ -1,0 +1,535 @@
+{
+  "image": "000000553664.jpg",
+  "split": "val",
+  "gt_counts": {
+    "laptop": 1,
+    "mouse": 1,
+    "book": 13,
+    "keyboard": 1,
+    "cell phone": 1
+  },
+  "gt_total": 17,
+  "yolo_counts": {
+    "laptop": 1,
+    "book": 47,
+    "keyboard": 1,
+    "remote": 1
+  },
+  "yolo_total": 50,
+  "yolo_latency_ms": 53.4,
+  "yolo_detections": [
+    {
+      "class_name": "laptop",
+      "confidence": 0.904,
+      "bbox_xyxy": [
+        273.5,
+        140.8,
+        554.7,
+        322.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.505,
+      "bbox_xyxy": [
+        249.1,
+        0.0,
+        259.4,
+        52.4
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.445,
+      "bbox_xyxy": [
+        230.6,
+        0.0,
+        249.0,
+        54.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.434,
+      "bbox_xyxy": [
+        276.5,
+        64.4,
+        291.5,
+        134.4
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.432,
+      "bbox_xyxy": [
+        516.1,
+        146.0,
+        531.4,
+        208.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.425,
+      "bbox_xyxy": [
+        264.9,
+        69.8,
+        277.1,
+        132.6
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.416,
+      "bbox_xyxy": [
+        429.7,
+        68.9,
+        442.3,
+        129.6
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.412,
+      "bbox_xyxy": [
+        403.0,
+        153.7,
+        416.2,
+        205.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.405,
+      "bbox_xyxy": [
+        417.9,
+        83.0,
+        428.9,
+        129.3
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.398,
+      "bbox_xyxy": [
+        237.9,
+        75.2,
+        252.9,
+        117.2
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.396,
+      "bbox_xyxy": [
+        560.4,
+        227.2,
+        572.9,
+        285.3
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.391,
+      "bbox_xyxy": [
+        274.6,
+        0.0,
+        289.1,
+        53.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.388,
+      "bbox_xyxy": [
+        578.3,
+        66.1,
+        598.8,
+        131.0
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.382,
+      "bbox_xyxy": [
+        238.8,
+        144.5,
+        250.8,
+        179.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.381,
+      "bbox_xyxy": [
+        530.9,
+        146.4,
+        546.7,
+        207.8
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.373,
+      "bbox_xyxy": [
+        288.3,
+        0.0,
+        302.9,
+        53.0
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.36,
+      "bbox_xyxy": [
+        563.3,
+        226.6,
+        579.0,
+        286.8
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.357,
+      "bbox_xyxy": [
+        253.0,
+        63.1,
+        267.1,
+        134.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.357,
+      "bbox_xyxy": [
+        544.8,
+        146.1,
+        557.1,
+        207.4
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.354,
+      "bbox_xyxy": [
+        416.6,
+        155.4,
+        427.2,
+        205.6
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.349,
+      "bbox_xyxy": [
+        262.7,
+        1.4,
+        272.6,
+        52.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.347,
+      "bbox_xyxy": [
+        504.3,
+        146.4,
+        515.4,
+        207.4
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.344,
+      "bbox_xyxy": [
+        229.5,
+        144.9,
+        239.1,
+        180.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.343,
+      "bbox_xyxy": [
+        394.5,
+        75.5,
+        410.4,
+        131.0
+      ]
+    },
+    {
+      "class_name": "keyboard",
+      "confidence": 0.335,
+      "bbox_xyxy": [
+        407.2,
+        274.9,
+        488.3,
+        307.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.331,
+      "bbox_xyxy": [
+        495.7,
+        0.0,
+        508.6,
+        50.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.331,
+      "bbox_xyxy": [
+        502.5,
+        69.3,
+        514.2,
+        128.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.328,
+      "bbox_xyxy": [
+        477.8,
+        76.1,
+        491.7,
+        130.2
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.323,
+      "bbox_xyxy": [
+        391.2,
+        75.1,
+        404.2,
+        130.0
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.322,
+      "bbox_xyxy": [
+        225.3,
+        144.8,
+        234.7,
+        181.4
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.316,
+      "bbox_xyxy": [
+        577.1,
+        227.5,
+        588.5,
+        287.6
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.314,
+      "bbox_xyxy": [
+        486.3,
+        0.0,
+        498.4,
+        50.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.311,
+      "bbox_xyxy": [
+        463.9,
+        86.4,
+        474.7,
+        130.8
+      ]
+    },
+    {
+      "class_name": "remote",
+      "confidence": 0.308,
+      "bbox_xyxy": [
+        488.6,
+        324.5,
+        593.7,
+        356.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.308,
+      "bbox_xyxy": [
+        232.6,
+        144.9,
+        243.3,
+        180.3
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.306,
+      "bbox_xyxy": [
+        427.9,
+        154.2,
+        442.6,
+        207.0
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.294,
+      "bbox_xyxy": [
+        622.2,
+        54.7,
+        639.3,
+        126.2
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.293,
+      "bbox_xyxy": [
+        490.8,
+        73.5,
+        502.4,
+        130.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.293,
+      "bbox_xyxy": [
+        221.3,
+        0.0,
+        231.8,
+        53.3
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.292,
+      "bbox_xyxy": [
+        482.8,
+        146.1,
+        504.3,
+        207.6
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.288,
+      "bbox_xyxy": [
+        552.0,
+        73.5,
+        563.4,
+        128.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.283,
+      "bbox_xyxy": [
+        270.5,
+        0.0,
+        282.8,
+        52.8
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.282,
+      "bbox_xyxy": [
+        272.5,
+        75.9,
+        282.2,
+        132.6
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.275,
+      "bbox_xyxy": [
+        565.7,
+        74.3,
+        575.3,
+        129.2
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.265,
+      "bbox_xyxy": [
+        493.7,
+        146.5,
+        507.3,
+        207.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.264,
+      "bbox_xyxy": [
+        516.6,
+        62.6,
+        527.9,
+        129.0
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.261,
+      "bbox_xyxy": [
+        470.5,
+        80.2,
+        482.5,
+        130.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.26,
+      "bbox_xyxy": [
+        244.9,
+        145.1,
+        255.0,
+        178.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.254,
+      "bbox_xyxy": [
+        216.7,
+        0.0,
+        228.4,
+        53.2
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.251,
+      "bbox_xyxy": [
+        409.4,
+        80.7,
+        418.8,
+        129.5
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 1,
+    "mouse": 1,
+    "keyboard": 1,
+    "book": 1,
+    "cell phone": 1
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 11049.5,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"laptop\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"mouse\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"keyboard\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"book\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"cell phone\",\n      \"count\": 1\n    }\n  ],\n  \"total\": 5,\n  \"notes\": \"画面中可见的笔记本电脑、鼠标、键盘、书本和手机。\"\n}\n```"
+}

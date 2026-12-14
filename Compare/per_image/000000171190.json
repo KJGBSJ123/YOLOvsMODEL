@@ -1,0 +1,116 @@
+{
+  "image": "000000171190.jpg",
+  "split": "val",
+  "gt_counts": {
+    "wine glass": 13,
+    "cup": 2,
+    "bottle": 9,
+    "knife": 1
+  },
+  "gt_total": 25,
+  "yolo_counts": {
+    "wine glass": 2,
+    "bottle": 7
+  },
+  "yolo_total": 9,
+  "yolo_latency_ms": 19.4,
+  "yolo_detections": [
+    {
+      "class_name": "wine glass",
+      "confidence": 0.872,
+      "bbox_xyxy": [
+        445.8,
+        328.7,
+        474.5,
+        390.0
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.851,
+      "bbox_xyxy": [
+        310.8,
+        264.7,
+        336.6,
+        345.2
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.781,
+      "bbox_xyxy": [
+        415.7,
+        238.8,
+        450.7,
+        368.1
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.68,
+      "bbox_xyxy": [
+        450.0,
+        263.9,
+        478.4,
+        348.4
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.618,
+      "bbox_xyxy": [
+        172.5,
+        201.0,
+        189.3,
+        272.3
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.537,
+      "bbox_xyxy": [
+        198.5,
+        212.6,
+        220.4,
+        289.3
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.478,
+      "bbox_xyxy": [
+        358.5,
+        226.8,
+        382.0,
+        292.3
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.427,
+      "bbox_xyxy": [
+        343.6,
+        270.1,
+        392.6,
+        367.8
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.404,
+      "bbox_xyxy": [
+        269.4,
+        207.9,
+        284.6,
+        262.0
+      ]
+    }
+  ],
+  "vlm_counts": {},
+  "vlm_total": 0,
+  "vlm_latency_ms": 1682480.2,
+  "vlm_json_ok": false,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"bottle\",\n      \"count\": 7\n    },\n    {\n      \"name\": \"wine glass\",\n      \"count\": 5\n    },\n    {\n      \"name\": \"bowl\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"fork\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"knife\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"spoon\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"cell phone\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"laptop\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"mouse\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"keyboard\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"vase\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"potted plant\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"remote\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"tv\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"toothbrush\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"hair drier\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"book\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"clock\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"scissors\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"cup\",\n      \"count\": 2\n    },"
+}

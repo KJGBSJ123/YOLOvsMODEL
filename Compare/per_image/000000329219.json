@@ -1,0 +1,41 @@
+{
+  "image": "000000329219.jpg",
+  "split": "val",
+  "gt_counts": {
+    "knife": 1,
+    "cup": 13,
+    "fork": 1,
+    "spoon": 3
+  },
+  "gt_total": 18,
+  "yolo_counts": {
+    "cup": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 23.5,
+  "yolo_detections": [
+    {
+      "class_name": "cup",
+      "confidence": 0.317,
+      "bbox_xyxy": [
+        160.6,
+        128.5,
+        177.3,
+        145.6
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 2,
+    "cup": 2,
+    "fork": 1,
+    "knife": 1,
+    "spoon": 1
+  },
+  "vlm_total": 7,
+  "vlm_latency_ms": 4847.9,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":2},{\"name\":\"cup\",\"count\":2},{\"name\":\"fork\",\"count\":1},{\"name\":\"knife\",\"count\":1},{\"name\":\"spoon\",\"count\":1}],\"total\":4,\"notes\":\"厨房台面上的物品\"}\n```"
+}

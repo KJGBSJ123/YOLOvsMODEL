@@ -1,0 +1,36 @@
+{
+  "image": "000000231237.jpg",
+  "split": "val",
+  "gt_counts": {
+    "potted plant": 1,
+    "vase": 1
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "vase": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 15.1,
+  "yolo_detections": [
+    {
+      "class_name": "vase",
+      "confidence": 0.901,
+      "bbox_xyxy": [
+        93.3,
+        256.4,
+        258.5,
+        454.1
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "vase": 1,
+    "potted plant": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 2566.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"vase\",\"count\":1},{\"name\":\"potted plant\",\"count\":1}],\"total\":2,\"notes\":\"包含一个花瓶和一株插在其中的植物\"}\n```"
+}

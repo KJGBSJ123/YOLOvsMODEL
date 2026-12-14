@@ -1,0 +1,77 @@
+{
+  "image": "000000398652.jpg",
+  "split": "val",
+  "gt_counts": {
+    "potted plant": 12
+  },
+  "gt_total": 12,
+  "yolo_counts": {
+    "potted plant": 4,
+    "vase": 1
+  },
+  "yolo_total": 5,
+  "yolo_latency_ms": 22.6,
+  "yolo_detections": [
+    {
+      "class_name": "potted plant",
+      "confidence": 0.774,
+      "bbox_xyxy": [
+        317.5,
+        173.3,
+        450.1,
+        266.0
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.724,
+      "bbox_xyxy": [
+        359.5,
+        28.0,
+        424.7,
+        185.3
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.571,
+      "bbox_xyxy": [
+        319.8,
+        84.1,
+        365.1,
+        168.7
+      ]
+    },
+    {
+      "class_name": "vase",
+      "confidence": 0.378,
+      "bbox_xyxy": [
+        138.7,
+        146.4,
+        187.1,
+        269.0
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.278,
+      "bbox_xyxy": [
+        0.0,
+        0.0,
+        98.1,
+        72.1
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "vase": 10,
+    "potted plant": 11,
+    "bottle": 1
+  },
+  "vlm_total": 22,
+  "vlm_latency_ms": 4338.2,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"vase\",\"count\":10},{\"name\":\"potted plant\",\"count\":11},{\"name\":\"bottle\",\"count\":1}],\"total\":12,\"notes\":\"画面中可见的植物和容器\"}\n```"
+}

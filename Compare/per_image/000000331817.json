@@ -1,0 +1,110 @@
+{
+  "image": "000000331817.jpg",
+  "split": "val",
+  "gt_counts": {
+    "wine glass": 2,
+    "fork": 1,
+    "bowl": 5,
+    "knife": 1,
+    "potted plant": 1,
+    "tv": 1
+  },
+  "gt_total": 11,
+  "yolo_counts": {
+    "bowl": 4,
+    "wine glass": 1,
+    "knife": 1,
+    "cup": 1
+  },
+  "yolo_total": 7,
+  "yolo_latency_ms": 27.1,
+  "yolo_detections": [
+    {
+      "class_name": "bowl",
+      "confidence": 0.935,
+      "bbox_xyxy": [
+        277.7,
+        338.9,
+        436.8,
+        467.0
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.837,
+      "bbox_xyxy": [
+        422.9,
+        209.7,
+        545.2,
+        478.5
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.819,
+      "bbox_xyxy": [
+        53.9,
+        139.0,
+        260.8,
+        243.6
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.782,
+      "bbox_xyxy": [
+        310.3,
+        184.6,
+        475.3,
+        301.4
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.679,
+      "bbox_xyxy": [
+        254.0,
+        191.8,
+        327.1,
+        261.0
+      ]
+    },
+    {
+      "class_name": "knife",
+      "confidence": 0.657,
+      "bbox_xyxy": [
+        74.5,
+        179.5,
+        225.6,
+        336.3
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.284,
+      "bbox_xyxy": [
+        470.9,
+        175.3,
+        555.6,
+        327.2
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "bowl": 6,
+    "fork": 1,
+    "knife": 1,
+    "spoon": 1,
+    "wine glass": 2,
+    "vase": 1,
+    "potted plant": 1,
+    "tv": 1
+  },
+  "vlm_total": 16,
+  "vlm_latency_ms": 7959.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":2},{\"name\":\"bowl\",\"count\":6},{\"name\":\"fork\",\"count\":1},{\"name\":\"knife\",\"count\":1},{\"name\":\"spoon\",\"count\":1},{\"name\":\"wine glass\",\"count\":2},{\"name\":\"vase\",\"count\":1},{\"name\":\"potted plant\",\"count\":1},{\"name\":\"tv\",\"count\":1}],\"total\":7,\"notes\":\"画面中可见的物体实例\"}\n```"
+}

@@ -1,0 +1,45 @@
+{
+  "image": "000000550471.jpg",
+  "split": "val",
+  "gt_counts": {
+    "fork": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "bowl": 1,
+    "fork": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 18.3,
+  "yolo_detections": [
+    {
+      "class_name": "bowl",
+      "confidence": 0.803,
+      "bbox_xyxy": [
+        1.3,
+        17.8,
+        640.0,
+        425.0
+      ]
+    },
+    {
+      "class_name": "fork",
+      "confidence": 0.355,
+      "bbox_xyxy": [
+        222.0,
+        11.5,
+        341.8,
+        205.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "fork": 1
+  },
+  "vlm_total": 1,
+  "vlm_latency_ms": 3298.9,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"fork\",\"count\":1}],\"total\":1,\"notes\":\"一个叉子放在盘子上，旁边有橙子和微绿芽菜\"}\n```"
+}

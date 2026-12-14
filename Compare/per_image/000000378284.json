@@ -1,0 +1,46 @@
+{
+  "image": "000000378284.jpg",
+  "split": "val",
+  "gt_counts": {
+    "fork": 1,
+    "knife": 2
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "knife": 2
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 25.3,
+  "yolo_detections": [
+    {
+      "class_name": "knife",
+      "confidence": 0.477,
+      "bbox_xyxy": [
+        476.6,
+        58.4,
+        610.0,
+        161.3
+      ]
+    },
+    {
+      "class_name": "knife",
+      "confidence": 0.266,
+      "bbox_xyxy": [
+        548.8,
+        270.7,
+        640.0,
+        358.5
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "fork": 2,
+    "knife": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 3305.9,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"fork\",\"count\":2},{\"name\":\"knife\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的叉子和刀具\"}\n```"
+}

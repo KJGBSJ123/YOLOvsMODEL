@@ -1,0 +1,77 @@
+{
+  "image": "000000203629.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cell phone": 1,
+    "cup": 2
+  },
+  "gt_total": 3,
+  "yolo_counts": {
+    "wine glass": 2,
+    "cell phone": 3
+  },
+  "yolo_total": 5,
+  "yolo_latency_ms": 14.5,
+  "yolo_detections": [
+    {
+      "class_name": "wine glass",
+      "confidence": 0.701,
+      "bbox_xyxy": [
+        577.1,
+        345.5,
+        639.1,
+        424.9
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.398,
+      "bbox_xyxy": [
+        325.8,
+        228.1,
+        341.5,
+        265.5
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.32,
+      "bbox_xyxy": [
+        271.6,
+        175.4,
+        285.8,
+        215.9
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.289,
+      "bbox_xyxy": [
+        485.0,
+        356.3,
+        553.1,
+        425.4
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.253,
+      "bbox_xyxy": [
+        273.2,
+        196.6,
+        286.0,
+        217.2
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "book": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 2068.1,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cup\",\"count\":2},{\"name\":\"book\",\"count\":1}],\"total\":3,\"notes\":\"简短说明\"}\n```"
+}

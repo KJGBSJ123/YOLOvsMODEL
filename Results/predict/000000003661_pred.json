@@ -1,0 +1,47 @@
+{
+  "source": "Dataset\\images\\test\\000000003661.jpg",
+  "weights": "C:\\Users\\Lenovo\\Desktop\\YOLOvsMODEL\\Model\\best.pt",
+  "conf_threshold": 0.2,
+  "iou_threshold": 0.45,
+  "imgsz": 640,
+  "total": 3,
+  "counts": {
+    "bowl": 2,
+    "cup": 1
+  },
+  "detections": [
+    {
+      "class_id": 3,
+      "class_name": "bowl",
+      "confidence": 0.5036,
+      "bbox_xyxy": [
+        0.1,
+        0.0,
+        549.4,
+        360.5
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "cup",
+      "confidence": 0.3584,
+      "bbox_xyxy": [
+        564.6,
+        18.4,
+        639.8,
+        247.7
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "bowl",
+      "confidence": 0.2637,
+      "bbox_xyxy": [
+        87.3,
+        172.0,
+        523.1,
+        358.1
+      ]
+    }
+  ]
+}

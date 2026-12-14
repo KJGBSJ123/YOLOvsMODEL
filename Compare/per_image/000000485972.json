@@ -1,0 +1,35 @@
+{
+  "image": "000000485972.jpg",
+  "split": "val",
+  "gt_counts": {
+    "fork": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "fork": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 26.3,
+  "yolo_detections": [
+    {
+      "class_name": "fork",
+      "confidence": 0.763,
+      "bbox_xyxy": [
+        316.5,
+        428.3,
+        391.3,
+        640.0
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "fork": 1,
+    "bowl": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3412.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"fork\",\"count\":1},{\"name\":\"bowl\",\"count\":1}],\"total\":2,\"notes\":\"画面中只有一个叉子和一个碗\"}\n```"
+}

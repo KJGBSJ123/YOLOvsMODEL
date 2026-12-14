@@ -1,0 +1,74 @@
+{
+  "image": "000000484760.jpg",
+  "split": "val",
+  "gt_counts": {
+    "clock": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "clock": 5
+  },
+  "yolo_total": 5,
+  "yolo_latency_ms": 20.8,
+  "yolo_detections": [
+    {
+      "class_name": "clock",
+      "confidence": 0.835,
+      "bbox_xyxy": [
+        533.3,
+        329.2,
+        639.3,
+        424.5
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.772,
+      "bbox_xyxy": [
+        491.9,
+        269.5,
+        524.6,
+        301.5
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.609,
+      "bbox_xyxy": [
+        65.6,
+        58.5,
+        343.1,
+        420.4
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.44,
+      "bbox_xyxy": [
+        67.8,
+        50.7,
+        620.2,
+        420.2
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.306,
+      "bbox_xyxy": [
+        168.3,
+        160.9,
+        196.5,
+        190.1
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "clock": 1
+  },
+  "vlm_total": 1,
+  "vlm_latency_ms": 2202.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"clock\",\"count\":1}],\"total\":1,\"notes\":\"教堂钟表\"}\n```"
+}

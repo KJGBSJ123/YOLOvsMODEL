@@ -1,0 +1,133 @@
+{
+  "image": "000000182611.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 4,
+    "bowl": 11,
+    "spoon": 1,
+    "cup": 1
+  },
+  "gt_total": 17,
+  "yolo_counts": {
+    "bowl": 6,
+    "bottle": 3,
+    "cup": 1
+  },
+  "yolo_total": 10,
+  "yolo_latency_ms": 121.4,
+  "yolo_detections": [
+    {
+      "class_name": "bowl",
+      "confidence": 0.9,
+      "bbox_xyxy": [
+        322.4,
+        557.1,
+        414.6,
+        639.6
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.896,
+      "bbox_xyxy": [
+        189.6,
+        494.8,
+        344.8,
+        619.7
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.499,
+      "bbox_xyxy": [
+        0.0,
+        0.2,
+        24.6,
+        108.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.419,
+      "bbox_xyxy": [
+        208.8,
+        243.1,
+        233.8,
+        298.5
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.35,
+      "bbox_xyxy": [
+        116.5,
+        570.2,
+        180.5,
+        611.9
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.334,
+      "bbox_xyxy": [
+        81.5,
+        552.6,
+        134.1,
+        603.6
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.292,
+      "bbox_xyxy": [
+        209.7,
+        614.8,
+        279.1,
+        639.9
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.29,
+      "bbox_xyxy": [
+        39.6,
+        552.8,
+        84.3,
+        618.4
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.263,
+      "bbox_xyxy": [
+        100.4,
+        453.7,
+        155.9,
+        492.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.262,
+      "bbox_xyxy": [
+        232.5,
+        247.1,
+        257.5,
+        294.9
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bowl": 7,
+    "cup": 2,
+    "bottle": 2,
+    "spoon": 2,
+    "fork": 1
+  },
+  "vlm_total": 14,
+  "vlm_latency_ms": 3475.5,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bowl\",\"count\":7},{\"name\":\"cup\",\"count\":2},{\"name\":\"bottle\",\"count\":2},{\"name\":\"spoon\",\"count\":2},{\"name\":\"fork\",\"count\":1}],\"total\":7,\"notes\":\"画面中可见的碗、杯子、瓶子、勺子、叉子等物品\"}\n```"
+}

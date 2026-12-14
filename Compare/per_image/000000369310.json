@@ -1,0 +1,35 @@
+{
+  "image": "000000369310.jpg",
+  "split": "val",
+  "gt_counts": {
+    "remote": 2
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "remote": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 31.1,
+  "yolo_detections": [
+    {
+      "class_name": "remote",
+      "confidence": 0.37,
+      "bbox_xyxy": [
+        189.9,
+        264.0,
+        252.7,
+        348.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "remote": 2,
+    "tv": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 3702.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"remote\",\"count\":2},{\"name\":\"tv\",\"count\":1}],\"total\":2,\"notes\":\"一个遥控器和一个电视\"}\n```"
+}

@@ -1,0 +1,82 @@
+{
+  "image": "000000182417.jpg",
+  "split": "val",
+  "gt_counts": {
+    "spoon": 2,
+    "bowl": 2,
+    "cup": 1
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "spoon": 1,
+    "cup": 1,
+    "bowl": 1,
+    "bottle": 1,
+    "knife": 1
+  },
+  "yolo_total": 5,
+  "yolo_latency_ms": 176.0,
+  "yolo_detections": [
+    {
+      "class_name": "spoon",
+      "confidence": 0.613,
+      "bbox_xyxy": [
+        337.7,
+        204.6,
+        529.3,
+        392.1
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.456,
+      "bbox_xyxy": [
+        514.8,
+        0.2,
+        639.9,
+        167.7
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.451,
+      "bbox_xyxy": [
+        534.5,
+        401.6,
+        640.0,
+        480.0
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.367,
+      "bbox_xyxy": [
+        617.3,
+        63.2,
+        639.8,
+        221.7
+      ]
+    },
+    {
+      "class_name": "knife",
+      "confidence": 0.258,
+      "bbox_xyxy": [
+        342.9,
+        257.6,
+        467.4,
+        385.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 2,
+    "spoon": 2,
+    "cup": 2
+  },
+  "vlm_total": 6,
+  "vlm_latency_ms": 3076.5,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":2},{\"name\":\"spoon\",\"count\":2},{\"name\":\"cup\",\"count\":2}],\"total\":4,\"notes\":\"画面中可见的杯状物体，包括一个玻璃杯和一个水杯，以及两个勺子。\"}\n```"
+}

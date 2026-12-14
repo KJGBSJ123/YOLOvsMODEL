@@ -1,0 +1,276 @@
+{
+  "image": "000000455937.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 1,
+    "laptop": 1,
+    "book": 2,
+    "cup": 1,
+    "remote": 1,
+    "clock": 1
+  },
+  "gt_total": 7,
+  "yolo_counts": {
+    "tv": 3,
+    "laptop": 1,
+    "book": 19,
+    "potted plant": 1
+  },
+  "yolo_total": 24,
+  "yolo_latency_ms": 23.2,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.753,
+      "bbox_xyxy": [
+        334.8,
+        104.3,
+        462.1,
+        195.3
+      ]
+    },
+    {
+      "class_name": "laptop",
+      "confidence": 0.64,
+      "bbox_xyxy": [
+        103.8,
+        178.2,
+        150.8,
+        213.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.537,
+      "bbox_xyxy": [
+        268.5,
+        201.9,
+        287.7,
+        240.6
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.532,
+      "bbox_xyxy": [
+        534.8,
+        150.4,
+        571.1,
+        210.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.53,
+      "bbox_xyxy": [
+        518.5,
+        238.4,
+        529.1,
+        275.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.495,
+      "bbox_xyxy": [
+        527.1,
+        233.5,
+        539.6,
+        276.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.422,
+      "bbox_xyxy": [
+        258.0,
+        201.4,
+        265.3,
+        238.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.42,
+      "bbox_xyxy": [
+        277.3,
+        202.4,
+        293.3,
+        241.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.404,
+      "bbox_xyxy": [
+        494.9,
+        232.7,
+        505.0,
+        271.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.389,
+      "bbox_xyxy": [
+        253.6,
+        200.5,
+        261.4,
+        237.2
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.386,
+      "bbox_xyxy": [
+        241.2,
+        201.3,
+        251.1,
+        229.1
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.374,
+      "bbox_xyxy": [
+        103.9,
+        178.7,
+        148.8,
+        210.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.374,
+      "bbox_xyxy": [
+        238.0,
+        200.6,
+        247.9,
+        228.8
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.367,
+      "bbox_xyxy": [
+        513.8,
+        241.2,
+        521.1,
+        275.1
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.364,
+      "bbox_xyxy": [
+        506.6,
+        238.3,
+        515.3,
+        274.5
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.357,
+      "bbox_xyxy": [
+        251.0,
+        201.1,
+        259.3,
+        233.3
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.351,
+      "bbox_xyxy": [
+        509.7,
+        243.4,
+        518.4,
+        274.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.342,
+      "bbox_xyxy": [
+        264.7,
+        202.5,
+        276.4,
+        240.2
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.337,
+      "bbox_xyxy": [
+        503.9,
+        236.1,
+        510.8,
+        274.1
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.327,
+      "bbox_xyxy": [
+        336.2,
+        106.9,
+        389.6,
+        183.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.304,
+      "bbox_xyxy": [
+        233.6,
+        198.5,
+        239.5,
+        226.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.29,
+      "bbox_xyxy": [
+        286.4,
+        203.2,
+        296.0,
+        241.9
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.281,
+      "bbox_xyxy": [
+        439.8,
+        221.2,
+        470.9,
+        268.7
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.274,
+      "bbox_xyxy": [
+        249.0,
+        200.6,
+        255.7,
+        231.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 1,
+    "book": 1,
+    "clock": 1,
+    "tv": 1,
+    "remote": 1
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 10801.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"laptop\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"book\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"clock\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"tv\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"remote\",\n      \"count\": 1\n    }\n  ],\n  \"total\": 5,\n  \"notes\": \"画面中可见的物品，包括笔记本电脑、书籍、时钟、电视和遥控器。\"\n}\n```"
+}

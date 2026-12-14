@@ -1,0 +1,24 @@
+{
+  "image": "000000249129.jpg",
+  "split": "val",
+  "gt_counts": {
+    "knife": 1,
+    "cup": 1,
+    "clock": 1
+  },
+  "gt_total": 3,
+  "yolo_counts": {},
+  "yolo_total": 0,
+  "yolo_latency_ms": 14.1,
+  "yolo_detections": [],
+  "vlm_counts": {
+    "bottle": 1,
+    "clock": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 2499.1,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":1},{\"name\":\"clock\",\"count\":1}],\"total\":2,\"notes\":\"画面中可见的杯、瓶、时钟\"}\n```"
+}

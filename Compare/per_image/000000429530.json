@@ -1,0 +1,76 @@
+{
+  "image": "000000429530.jpg",
+  "split": "val",
+  "gt_counts": {
+    "vase": 4
+  },
+  "gt_total": 4,
+  "yolo_counts": {
+    "vase": 5
+  },
+  "yolo_total": 5,
+  "yolo_latency_ms": 44.6,
+  "yolo_detections": [
+    {
+      "class_name": "vase",
+      "confidence": 0.959,
+      "bbox_xyxy": [
+        418.1,
+        150.4,
+        615.6,
+        415.1
+      ]
+    },
+    {
+      "class_name": "vase",
+      "confidence": 0.929,
+      "bbox_xyxy": [
+        114.6,
+        155.0,
+        333.6,
+        450.1
+      ]
+    },
+    {
+      "class_name": "vase",
+      "confidence": 0.89,
+      "bbox_xyxy": [
+        251.0,
+        50.8,
+        400.5,
+        405.9
+      ]
+    },
+    {
+      "class_name": "vase",
+      "confidence": 0.636,
+      "bbox_xyxy": [
+        27.5,
+        49.2,
+        184.9,
+        416.9
+      ]
+    },
+    {
+      "class_name": "vase",
+      "confidence": 0.431,
+      "bbox_xyxy": [
+        32.7,
+        219.1,
+        129.1,
+        405.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 4,
+    "vase": 4,
+    "potted plant": 1
+  },
+  "vlm_total": 9,
+  "vlm_latency_ms": 4919.9,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":4},{\"name\":\"vase\",\"count\":4},{\"name\":\"potted plant\",\"count\":1}],\"total\":5,\"notes\":\"画面中包含4个瓶子，4个花瓶，以及1个盆栽植物\"}\n```"
+}

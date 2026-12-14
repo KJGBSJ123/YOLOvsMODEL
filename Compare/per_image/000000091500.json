@@ -1,0 +1,67 @@
+{
+  "image": "000000091500.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 3,
+    "remote": 2,
+    "bowl": 1,
+    "cup": 2
+  },
+  "gt_total": 8,
+  "yolo_counts": {
+    "bottle": 2,
+    "remote": 1,
+    "book": 1
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 47.0,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.785,
+      "bbox_xyxy": [
+        508.2,
+        126.4,
+        528.0,
+        180.9
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.65,
+      "bbox_xyxy": [
+        469.5,
+        130.3,
+        492.2,
+        180.5
+      ]
+    },
+    {
+      "class_name": "remote",
+      "confidence": 0.409,
+      "bbox_xyxy": [
+        74.0,
+        334.6,
+        114.1,
+        354.4
+      ]
+    },
+    {
+      "class_name": "book",
+      "confidence": 0.29,
+      "bbox_xyxy": [
+        39.5,
+        175.5,
+        68.4,
+        231.9
+      ]
+    }
+  ],
+  "vlm_counts": {},
+  "vlm_total": 0,
+  "vlm_latency_ms": 32044.4,
+  "vlm_json_ok": false,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"remote\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"bottle\",\n      \"count\": 3\n    },\n    {\n      \"name\": \"book\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"cup\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"bowl\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"laptop\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"cell phone\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"mouse\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"keyboard\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"fork\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"knife\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"spoon\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"hair drier\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"vase\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"potted plant\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"wine glass\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"laptop\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"book\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"clock\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"scissors\",\n      \"count\": 1\n    },\n    {"
+}

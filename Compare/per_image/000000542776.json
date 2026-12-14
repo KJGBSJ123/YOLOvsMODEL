@@ -1,0 +1,34 @@
+{
+  "image": "000000542776.jpg",
+  "split": "val",
+  "gt_counts": {
+    "book": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "tv": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 19.9,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.289,
+      "bbox_xyxy": [
+        388.0,
+        1.8,
+        639.6,
+        290.7
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "book": 1
+  },
+  "vlm_total": 1,
+  "vlm_latency_ms": 2567.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"book\",\"count\":1}],\"total\":1,\"notes\":\"一只小鸟停在打开的书上\"}\n```"
+}

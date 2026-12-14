@@ -1,0 +1,73 @@
+{
+  "image": "000000108253.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 2,
+    "cup": 1,
+    "fork": 1,
+    "spoon": 1,
+    "knife": 1
+  },
+  "gt_total": 6,
+  "yolo_counts": {
+    "bottle": 3,
+    "cup": 1
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 43.2,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.874,
+      "bbox_xyxy": [
+        239.7,
+        0.7,
+        354.6,
+        298.1
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.684,
+      "bbox_xyxy": [
+        328.4,
+        233.2,
+        395.5,
+        348.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.507,
+      "bbox_xyxy": [
+        420.6,
+        241.5,
+        479.9,
+        343.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.379,
+      "bbox_xyxy": [
+        2.7,
+        0.0,
+        80.5,
+        114.4
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 1,
+    "wine glass": 1,
+    "fork": 1,
+    "knife": 1,
+    "spoon": 1
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 11104.2,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"bottle\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"wine glass\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"fork\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"knife\",\n      \"count\": 1\n    },\n    {\n      \"name\": \"spoon\",\n      \"count\": 1\n    }\n  ],\n  \"total\": 5,\n  \"notes\": \"画面中可见的杯、瓶、叉、刀、勺等物品\"\n}\n```"
+}

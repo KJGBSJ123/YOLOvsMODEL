@@ -1,0 +1,45 @@
+{
+  "image": "000000001268.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cell phone": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "cell phone": 2
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 923.4,
+  "yolo_detections": [
+    {
+      "class_name": "cell phone",
+      "confidence": 0.557,
+      "bbox_xyxy": [
+        524.2,
+        178.4,
+        533.8,
+        198.0
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.461,
+      "bbox_xyxy": [
+        533.7,
+        180.5,
+        554.7,
+        197.7
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cell phone": 2,
+    "book": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 3925.1,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cell phone\",\"count\":2},{\"name\":\"book\",\"count\":1}],\"total\":3,\"notes\":\"简短说明\"}\n```"
+}

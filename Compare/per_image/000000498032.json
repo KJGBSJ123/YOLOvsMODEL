@@ -1,0 +1,55 @@
+{
+  "image": "000000498032.jpg",
+  "split": "val",
+  "gt_counts": {
+    "remote": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "cell phone": 2,
+    "remote": 1
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 24.0,
+  "yolo_detections": [
+    {
+      "class_name": "cell phone",
+      "confidence": 0.56,
+      "bbox_xyxy": [
+        393.7,
+        95.6,
+        426.8,
+        143.9
+      ]
+    },
+    {
+      "class_name": "remote",
+      "confidence": 0.335,
+      "bbox_xyxy": [
+        391.9,
+        96.4,
+        427.9,
+        218.4
+      ]
+    },
+    {
+      "class_name": "cell phone",
+      "confidence": 0.268,
+      "bbox_xyxy": [
+        392.8,
+        96.5,
+        426.7,
+        208.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "remote": 1
+  },
+  "vlm_total": 1,
+  "vlm_latency_ms": 2580.6,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"remote\",\"count\":1}],\"total\":1,\"notes\":\"人手持的遥控器\"}\n```"
+}

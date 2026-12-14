@@ -1,0 +1,99 @@
+{
+  "image": "000000419974.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 3,
+    "potted plant": 6,
+    "fork": 2,
+    "knife": 4,
+    "wine glass": 1,
+    "cup": 1
+  },
+  "gt_total": 17,
+  "yolo_counts": {
+    "potted plant": 2,
+    "bottle": 1,
+    "wine glass": 2,
+    "knife": 1
+  },
+  "yolo_total": 6,
+  "yolo_latency_ms": 29.3,
+  "yolo_detections": [
+    {
+      "class_name": "potted plant",
+      "confidence": 0.687,
+      "bbox_xyxy": [
+        156.5,
+        186.4,
+        186.1,
+        260.9
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.615,
+      "bbox_xyxy": [
+        334.4,
+        375.6,
+        418.2,
+        528.9
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.345,
+      "bbox_xyxy": [
+        296.5,
+        529.1,
+        367.7,
+        634.2
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.318,
+      "bbox_xyxy": [
+        281.8,
+        539.6,
+        312.7,
+        614.7
+      ]
+    },
+    {
+      "class_name": "potted plant",
+      "confidence": 0.29,
+      "bbox_xyxy": [
+        189.4,
+        135.5,
+        217.0,
+        176.0
+      ]
+    },
+    {
+      "class_name": "knife",
+      "confidence": 0.262,
+      "bbox_xyxy": [
+        248.9,
+        475.1,
+        331.4,
+        526.2
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 2,
+    "wine glass": 2,
+    "cup": 2,
+    "fork": 1,
+    "knife": 2,
+    "spoon": 1,
+    "potted plant": 2,
+    "vase": 1
+  },
+  "vlm_total": 13,
+  "vlm_latency_ms": 8951.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":2},{\"name\":\"wine glass\",\"count\":2},{\"name\":\"cup\",\"count\":2},{\"name\":\"fork\",\"count\":1},{\"name\":\"knife\",\"count\":2},{\"name\":\"spoon\",\"count\":1},{\"name\":\"potted plant\",\"count\":2},{\"name\":\"vase\",\"count\":1}],\"total\":7,\"notes\":\"画面中可见的杯、瓶、玻璃杯、叉子、刀、勺子、盆栽、花瓶等物品\"}\n```"
+}

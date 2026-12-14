@@ -1,40 +1,42 @@
+# ============================================================================
+# .gitignore —— 项目只上传「重要内容」：
+#   Code/（源码）、Dataset/（训练数据）、Model/（权重）、Results/（训练日志与曲线）、
+#   Compare/（双方案对比结果）、docs/（文档）、env/（环境）、prompts/（提示词）
+# 下面只忽略「可再生的缓存 / 临时文件 / 大中间产物 / 个人环境」。
+# ============================================================================
+
+# ---- 缓存与临时文件（4.3GB 的 VLM 权重在 .cache/，不可入库）----
+.cache/
+.tmp/
+.ipynb_checkpoints/
+
 # ---- Python ----
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
-.ipynb_checkpoints/
-.tmp/
 
-# ---- 数据与训练产物（体积大，不入库；用 Code/prepare_dataset.py 复现）----
-Dataset/
-Model/
-Results/
-Compare/
-.cache/
-datasets/
-data/
-runs/
-weights/
-*.pt
-*.onnx
-*.engine
-*.pth
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
 
-# ---- 视频与素材 ----
+# ---- 图片/视频演示素材（体积大，按需放）----
 *.mp4
 *.avi
 *.mov
-!assets/*.mp4
 
-# ---- 本地配置 / 密钥（调用 VLM API 时用 .env）----
+# ---- 本地密钥（调用免费 API 时用 .env）----
 .env
 .env.*
 !.env.example
 
-# ---- 系统 / IDE ----
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
+# ---- 可再生的中间产物（不用上传）----
+# Ultralytics 标注缓存，运行时会自动重建
+Dataset/labels/*.cache
+# 与 Model/best.pt、last.pt 重复的权重副本
+Results/**/weights/
+# Gradio 页面运行时生成的临时对比图
+Compare/app/

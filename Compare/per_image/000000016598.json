@@ -1,0 +1,35 @@
+{
+  "image": "000000016598.jpg",
+  "split": "val",
+  "gt_counts": {
+    "cell phone": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "cell phone": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 55.4,
+  "yolo_detections": [
+    {
+      "class_name": "cell phone",
+      "confidence": 0.904,
+      "bbox_xyxy": [
+        340.5,
+        152.2,
+        412.7,
+        269.7
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cell phone": 1,
+    "hair drier": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 4027.8,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"cell phone\",\"count\":1},{\"name\":\"hair drier\",\"count\":1}],\"total\":2,\"notes\":\"画面中可见的手机和发胶喷雾器\"}\n```"
+}

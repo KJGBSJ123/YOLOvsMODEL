@@ -1,0 +1,46 @@
+{
+  "image": "000000051610.jpg",
+  "split": "val",
+  "gt_counts": {
+    "laptop": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "laptop": 1,
+    "bottle": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 42.5,
+  "yolo_detections": [
+    {
+      "class_name": "laptop",
+      "confidence": 0.613,
+      "bbox_xyxy": [
+        43.8,
+        218.8,
+        291.0,
+        398.4
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.295,
+      "bbox_xyxy": [
+        555.3,
+        307.1,
+        590.8,
+        366.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 1,
+    "keyboard": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3458.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"laptop\",\"count\":1},{\"name\":\"keyboard\",\"count\":1}],\"total\":2,\"notes\":\"画面中有一个打开的笔记本电脑和一个键盘\"}\n```"
+}

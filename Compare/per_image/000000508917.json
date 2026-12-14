@@ -1,0 +1,35 @@
+{
+  "image": "000000508917.jpg",
+  "split": "val",
+  "gt_counts": {
+    "clock": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "tv": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 24.4,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.437,
+      "bbox_xyxy": [
+        1.9,
+        169.8,
+        33.8,
+        212.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "clock": 1,
+    "book": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3536.3,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"clock\",\"count\":1},{\"name\":\"book\",\"count\":1}],\"total\":2,\"notes\":\"画面中可见的时钟和书本\"}\n```"
+}

@@ -1,0 +1,57 @@
+{
+  "image": "000000569700.jpg",
+  "split": "val",
+  "gt_counts": {
+    "vase": 1,
+    "potted plant": 1
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "vase": 1,
+    "bottle": 2
+  },
+  "yolo_total": 3,
+  "yolo_latency_ms": 21.6,
+  "yolo_detections": [
+    {
+      "class_name": "vase",
+      "confidence": 0.663,
+      "bbox_xyxy": [
+        194.7,
+        224.7,
+        278.9,
+        336.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.453,
+      "bbox_xyxy": [
+        429.2,
+        171.1,
+        482.1,
+        332.4
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.275,
+      "bbox_xyxy": [
+        356.3,
+        167.6,
+        456.0,
+        334.8
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "vase": 1,
+    "potted plant": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3382.1,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"vase\",\"count\":1},{\"name\":\"potted plant\",\"count\":1}],\"total\":2,\"notes\":\"花瓶和插在其中的植物\"}\n```"
+}

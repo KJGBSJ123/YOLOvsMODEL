@@ -1,0 +1,46 @@
+{
+  "image": "000000350054.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {
+    "clock": 1,
+    "tv": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 17.0,
+  "yolo_detections": [
+    {
+      "class_name": "clock",
+      "confidence": 0.506,
+      "bbox_xyxy": [
+        260.8,
+        235.0,
+        317.0,
+        285.9
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.255,
+      "bbox_xyxy": [
+        138.9,
+        31.3,
+        362.2,
+        174.4
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "tv": 1,
+    "laptop": 1
+  },
+  "vlm_total": 2,
+  "vlm_latency_ms": 3085.0,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"tv\",\"count\":1},{\"name\":\"laptop\",\"count\":1}],\"total\":2,\"notes\":\"电视和笔记本电脑\"}\n```"
+}

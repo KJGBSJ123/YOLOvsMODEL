@@ -1,0 +1,37 @@
+{
+  "image": "000000428280.jpg",
+  "split": "val",
+  "gt_counts": {
+    "laptop": 1,
+    "keyboard": 1
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "tv": 1
+  },
+  "yolo_total": 1,
+  "yolo_latency_ms": 22.6,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.748,
+      "bbox_xyxy": [
+        121.3,
+        138.0,
+        162.9,
+        172.4
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "laptop": 1,
+    "bottle": 1,
+    "potted plant": 2
+  },
+  "vlm_total": 4,
+  "vlm_latency_ms": 4219.7,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"laptop\",\"count\":1},{\"name\":\"bottle\",\"count\":1},{\"name\":\"potted plant\",\"count\":2}],\"total\":3,\"notes\":\"画面中可见的物品\"}\n```"
+}

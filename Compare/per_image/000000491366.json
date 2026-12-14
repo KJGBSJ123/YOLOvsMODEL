@@ -1,0 +1,70 @@
+{
+  "image": "000000491366.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 1,
+    "remote": 3,
+    "clock": 2,
+    "keyboard": 1
+  },
+  "gt_total": 7,
+  "yolo_counts": {
+    "tv": 3,
+    "remote": 1
+  },
+  "yolo_total": 4,
+  "yolo_latency_ms": 18.6,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.893,
+      "bbox_xyxy": [
+        414.0,
+        125.9,
+        500.0,
+        274.6
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.629,
+      "bbox_xyxy": [
+        154.6,
+        159.4,
+        199.0,
+        205.4
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.586,
+      "bbox_xyxy": [
+        190.7,
+        150.5,
+        229.3,
+        185.7
+      ]
+    },
+    {
+      "class_name": "remote",
+      "confidence": 0.252,
+      "bbox_xyxy": [
+        158.3,
+        244.9,
+        180.2,
+        263.9
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "tv": 1,
+    "remote": 2,
+    "potted plant": 1
+  },
+  "vlm_total": 4,
+  "vlm_latency_ms": 4638.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"tv\",\"count\":1},{\"name\":\"remote\",\"count\":2},{\"name\":\"potted plant\",\"count\":1}],\"total\":3,\"notes\":\"画面中可见的电视、遥控器和盆栽植物\"}\n```"
+}

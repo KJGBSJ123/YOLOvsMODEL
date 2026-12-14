@@ -1,0 +1,45 @@
+{
+  "image": "000000173057.jpg",
+  "split": "val",
+  "gt_counts": {
+    "clock": 2
+  },
+  "gt_total": 2,
+  "yolo_counts": {
+    "clock": 2
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 172.8,
+  "yolo_detections": [
+    {
+      "class_name": "clock",
+      "confidence": 0.964,
+      "bbox_xyxy": [
+        203.3,
+        124.8,
+        250.9,
+        180.1
+      ]
+    },
+    {
+      "class_name": "clock",
+      "confidence": 0.407,
+      "bbox_xyxy": [
+        270.3,
+        124.0,
+        298.9,
+        190.2
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "clock": 2,
+    "book": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 2844.2,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"clock\",\"count\":2},{\"name\":\"book\",\"count\":1}],\"total\":3,\"notes\":\"钟表和书本\"}\n```"
+}

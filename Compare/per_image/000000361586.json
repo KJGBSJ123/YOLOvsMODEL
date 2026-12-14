@@ -1,0 +1,125 @@
+{
+  "image": "000000361586.jpg",
+  "split": "val",
+  "gt_counts": {
+    "tv": 5
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "tv": 10
+  },
+  "yolo_total": 10,
+  "yolo_latency_ms": 22.0,
+  "yolo_detections": [
+    {
+      "class_name": "tv",
+      "confidence": 0.909,
+      "bbox_xyxy": [
+        179.9,
+        95.7,
+        260.4,
+        160.9
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.462,
+      "bbox_xyxy": [
+        305.8,
+        145.6,
+        375.4,
+        213.6
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.426,
+      "bbox_xyxy": [
+        54.0,
+        227.4,
+        70.0,
+        240.6
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.425,
+      "bbox_xyxy": [
+        558.0,
+        209.7,
+        640.0,
+        267.9
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.346,
+      "bbox_xyxy": [
+        463.1,
+        73.8,
+        489.3,
+        125.1
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.344,
+      "bbox_xyxy": [
+        23.1,
+        130.8,
+        86.1,
+        211.4
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.272,
+      "bbox_xyxy": [
+        415.2,
+        198.5,
+        438.5,
+        224.0
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.271,
+      "bbox_xyxy": [
+        408.1,
+        198.4,
+        438.8,
+        237.7
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.26,
+      "bbox_xyxy": [
+        169.0,
+        231.3,
+        186.0,
+        255.6
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.254,
+      "bbox_xyxy": [
+        561.3,
+        77.0,
+        633.3,
+        105.6
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "tv": 3,
+    "cell phone": 2
+  },
+  "vlm_total": 5,
+  "vlm_latency_ms": 3358.1,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"tv\",\"count\":3},{\"name\":\"cell phone\",\"count\":2}],\"total\":5,\"notes\":\"画面中可见的电视和手机\"}\n```"
+}

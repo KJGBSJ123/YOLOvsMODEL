@@ -1,0 +1,22 @@
+{
+  "image": "000000468332.jpg",
+  "split": "val",
+  "gt_counts": {
+    "clock": 1
+  },
+  "gt_total": 1,
+  "yolo_counts": {},
+  "yolo_total": 0,
+  "yolo_latency_ms": 25.7,
+  "yolo_detections": [],
+  "vlm_counts": {
+    "knife": 2,
+    "scissors": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 3021.1,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"knife\",\"count\":2},{\"name\":\"scissors\",\"count\":1}],\"total\":3,\"notes\":\"刀具和剪刀\"}\n```"
+}

@@ -1,0 +1,48 @@
+{
+  "image": "000000543047.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bowl": 1,
+    "book": 1,
+    "cup": 3
+  },
+  "gt_total": 5,
+  "yolo_counts": {
+    "clock": 1,
+    "tv": 1
+  },
+  "yolo_total": 2,
+  "yolo_latency_ms": 26.0,
+  "yolo_detections": [
+    {
+      "class_name": "clock",
+      "confidence": 0.827,
+      "bbox_xyxy": [
+        609.0,
+        61.0,
+        640.0,
+        130.9
+      ]
+    },
+    {
+      "class_name": "tv",
+      "confidence": 0.293,
+      "bbox_xyxy": [
+        490.7,
+        214.8,
+        533.9,
+        271.5
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "cup": 2,
+    "book": 1
+  },
+  "vlm_total": 3,
+  "vlm_latency_ms": 6078.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\n  \"items\": [\n    {\n      \"name\": \"cup\",\n      \"count\": 2\n    },\n    {\n      \"name\": \"book\",\n      \"count\": 1\n    }\n  ],\n  \"total\": 3,\n  \"notes\": \"在客厅的茶几上和餐桌旁有杯子和书\"\n}\n```"
+}

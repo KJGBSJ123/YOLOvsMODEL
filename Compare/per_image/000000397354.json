@@ -1,0 +1,144 @@
+{
+  "image": "000000397354.jpg",
+  "split": "val",
+  "gt_counts": {
+    "bottle": 8,
+    "cup": 7,
+    "wine glass": 5,
+    "bowl": 2
+  },
+  "gt_total": 22,
+  "yolo_counts": {
+    "bottle": 6,
+    "cup": 2,
+    "wine glass": 2,
+    "bowl": 1
+  },
+  "yolo_total": 11,
+  "yolo_latency_ms": 20.8,
+  "yolo_detections": [
+    {
+      "class_name": "bottle",
+      "confidence": 0.811,
+      "bbox_xyxy": [
+        46.3,
+        277.8,
+        77.0,
+        350.4
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.741,
+      "bbox_xyxy": [
+        295.5,
+        280.6,
+        317.5,
+        366.4
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.518,
+      "bbox_xyxy": [
+        330.7,
+        330.9,
+        356.4,
+        377.6
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.48,
+      "bbox_xyxy": [
+        433.7,
+        121.7,
+        448.3,
+        151.9
+      ]
+    },
+    {
+      "class_name": "wine glass",
+      "confidence": 0.357,
+      "bbox_xyxy": [
+        418.7,
+        123.5,
+        433.3,
+        151.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.347,
+      "bbox_xyxy": [
+        416.9,
+        80.1,
+        436.8,
+        113.7
+      ]
+    },
+    {
+      "class_name": "bowl",
+      "confidence": 0.343,
+      "bbox_xyxy": [
+        187.5,
+        350.7,
+        220.7,
+        372.2
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.318,
+      "bbox_xyxy": [
+        234.3,
+        240.3,
+        244.5,
+        273.1
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.318,
+      "bbox_xyxy": [
+        92.1,
+        436.4,
+        120.4,
+        479.6
+      ]
+    },
+    {
+      "class_name": "cup",
+      "confidence": 0.287,
+      "bbox_xyxy": [
+        205.2,
+        324.9,
+        226.8,
+        353.6
+      ]
+    },
+    {
+      "class_name": "bottle",
+      "confidence": 0.277,
+      "bbox_xyxy": [
+        222.8,
+        243.5,
+        234.0,
+        274.3
+      ]
+    }
+  ],
+  "vlm_counts": {
+    "bottle": 5,
+    "wine glass": 4,
+    "bowl": 2,
+    "cup": 2,
+    "cell phone": 1
+  },
+  "vlm_total": 14,
+  "vlm_latency_ms": 6342.4,
+  "vlm_json_ok": true,
+  "vlm_json_retry": false,
+  "vlm_unmapped_items": 0,
+  "vlm_raw": "```json\n{\"items\":[{\"name\":\"bottle\",\"count\":5},{\"name\":\"wine glass\",\"count\":4},{\"name\":\"bowl\",\"count\":2},{\"name\":\"cup\",\"count\":2},{\"name\":\"cell phone\",\"count\":1}],\"total\":7,\"notes\":\"画面中可见的杯、瓶、碗、杯子、手机等物品\"}\n```"
+}
