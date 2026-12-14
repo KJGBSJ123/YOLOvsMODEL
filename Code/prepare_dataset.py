@@ -228,7 +228,9 @@ def write_split(
             continue
 
         shutil.move(str(src), str(img_out / info["file_name"]))
-        (lbl_out / f"{iid}.txt").write_text("".join(lines), encoding="utf-8")
+        # 关键：标签文件名必须与图片文件名（去掉后缀）完全一致，
+        # 否则 Ultralytics 按 stem 找不到标签，会把所有图当成无标注背景图。
+        (lbl_out / f"{Path(info['file_name']).stem}.txt").write_text("".join(lines), encoding="utf-8")
         written += 1
 
     print(f"[写出] {split:5s} 图片 {written} 张，标签 {written} 个，缺失源图 {missing} 张")

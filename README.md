@@ -64,12 +64,22 @@ python Code/test.py --source D:\photos\desk.jpg
 
 ## 4. 数据集
 
-- 来源：**COCO 2017 val2017**（官方下载，约 778MB 图片 + 253MB 标注），筛选出
+- 来源：**COCO 2017 val2017**（官方下载，约 778MB 图片 + 241MB 标注），筛选出
   **COCO 桌面 20 类子集**，再按 `8:1:1` 划分 train / val / test（随机种子 42，可复现）。
+- 实际规模（已生成，共 243MB）：**1677 张图 / 7104 个标注实例**
+  - train 1341 张（5667 实例）· val 167 张（744 实例）· test 169 张（693 实例）
 - 类别：`cup, bottle, wine glass, bowl, fork, knife, spoon, laptop, mouse, keyboard,
   cell phone, book, clock, scissors, vase, potted plant, remote, tv, toothbrush, hair drier`
-- 只保留「含目标类别」的图片，标注转成 YOLO 归一化格式（`class cx cy w h`）。
-- 想换类别或比例：`python Code/prepare_dataset.py --classes cup,bottle,book --ratio 0.7 0.15 0.15`
+- 只保留「含目标类别」的图片，标注转成 YOLO 归一化格式（`class cx cy w h`），
+  标签文件名与图片名严格一致。
+- ⚠️ **长尾提示**：`book 1129 / bottle 1013 / cup 895` 实例最多，而
+  `toothbrush 57 / scissors 36 / hair drier 11` 实例极少，这几类的 mAP 会接近 0，
+  写报告时当作「长尾类别分析」即可。想更均衡可精简类别后重跑：
+  `python Code/prepare_dataset.py --classes cup,bottle,bowl,book,laptop,mouse,keyboard,"cell phone",remote,scissors,vase,"potted plant",tv --ratio 0.7 0.15 0.15`
+- 想换划分比例：`python Code/prepare_dataset.py --ratio 0.7 0.15 0.15`
+- 下载走系统代理很慢时脚本已默认**强制直连**；需要代理请加 `--proxy http://127.0.0.1:7890`
+- 数据量偏小（只有 val2017），想涨点可把 COCO train2017 也纳入（18GB，较慢），
+  或在此基础上补拍桌面照片做增量训练。
 
 ## 5. 训练日志说明
 
