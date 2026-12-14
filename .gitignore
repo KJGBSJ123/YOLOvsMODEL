@@ -11,6 +11,7 @@ venv/
 Dataset/
 Model/
 Results/
+Compare/
 .cache/
 datasets/
 data/

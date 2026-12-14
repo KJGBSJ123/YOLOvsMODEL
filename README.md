@@ -1,9 +1,10 @@
 # YOLOvsMODEL —— 桌面物品识别：YOLO 方案 vs 视觉大模型方案
 
-> 灵境后端二阶段（AI 方向）考核项目。同一组输入、同一批桌面图片，用两种方案解决
+> 灵境后端二阶段（AI 方向）考核项目。同一组输入、同一批图片，用两种方案解决
 > 「桌面物品清点」问题并对比：
-> - **方案一（本仓库已实现）**：YOLOv8 目标检测 —— 定位 + 计数
-> - **方案二（后续实现）**：视觉大模型（Qwen3-VL 等）—— 生成物品清单 + 描述，与方案一逐图对比
+> - **方案一**：YOLOv8 目标检测 —— 定位 + 计数（快、稳定、需训练）
+> - **方案二**：视觉大模型 Qwen3-VL-2B —— 零样本生成物品清单（开放类别、能描述）
+> - **对比**：在验证集 167 张图上逐图比较两种输出，结果见 `Compare/report.md`
 
 ## 1. 项目结构
 
@@ -13,7 +14,8 @@ YOLOvsMODEL/
 │   ├── prepare_dataset.py   # 制备数据集：COCO → YOLO 格式，划分 train/val/test
 │   ├── model.py             # 模型定义：构建/加载 YOLOv8、路径与类别表
 │   ├── train.py             # 训练：15 轮，逐轮记录耗时/损失/准确率，画曲线，存权重
-│   └── test.py              # 推理：传图片路径 → 返回一张画好检测框的图片
+│   ├── test.py              # 推理：传图片路径 → 返回一张画好检测框的图片
+│   └── compare.py           # 方案二 + 对比：VLM 清点 vs YOLO 计数，输出到 Compare/
 ├── Dataset/                 # 数据集（脚本自动生成，不入库）
 │   ├── images/{train,val,test}/
 │   ├── labels/{train,val,test}/
@@ -29,9 +31,15 @@ YOLOvsMODEL/
 │   ├── test_metrics.json    # 测试集独立评估结果
 │   ├── test_per_class.csv   # 测试集逐类指标
 │   └── predict/             # test.py 输出的框图 + json
+├── Compare/                 # 双方案对比结果（不入库）
+│   ├── per_image/<图名>.json # 单图记录：GT / YOLO / VLM 三方计数 + VLM 原始输出
+│   ├── per_image/<图名>.jpg  # 左右并排对比图（左 YOLO 框图，右 VLM 结果面板）
+│   ├── summary.csv          # 每图一行指标（可直接用 Excel 画图）
+│   ├── summary.json         # 总体指标
+│   └── report.md            # 对比报告（Markdown 表格 + 结论）
 ├── env/                     # environment.yml / requirements.txt
-├── docs/                    # 考核要求解读与环境选型
-└── prompts/                 # 视觉大模型用的结构化提示词
+├── docs/                    # 考核解读、训练手册、对比实验说明
+└── prompts/                 # VLM 提示词（评测版 / 真实桌面版）
 ```
 
 ## 2. 环境
@@ -60,6 +68,11 @@ python Code/train.py
 # ③ 推理：传图片路径，得到画好框的图片
 python Code/test.py --source D:\photos\desk.jpg
 #   → Results/predict/desk_pred.jpg
+
+# ④ 方案二 + 对比：先下载视觉大模型（4.3GB，只需一次），再跑整个验证集
+python Code/compare.py --download-only
+python Code/compare.py --split val
+#   → Compare/report.md、Compare/per_image/*.jpg
 ```
 
 ## 4. 数据集
@@ -122,16 +135,34 @@ print(info["image"])    # 画好框的图片路径
 print(info["counts"])   # {'cup': 2, 'book': 1}
 ```
 
-## 7. 后续（方案二：视觉大模型）
+## 7. 方案二：视觉大模型对比（Code/compare.py）
 
-- 用 Ollama 本地跑 Qwen3-VL，按 `prompts/count_items.txt` 约束输出 JSON 清单；
-- 与 `Results/predict/*.json` 的 YOLO 计数逐图对比：计数 MAE、按类 P/R/F1、耗时、稳定性；
-- 在 Gradio 页面上并排展示两套结果。
+```powershell
+python Code/compare.py --download-only          # 下载 Qwen3-VL-2B（4.3GB，走 hf-mirror，只需一次）
+python Code/compare.py --source 图片路径        # 单图对比
+python Code/compare.py --split val              # 整个验证集（167 张，约 8 分钟）
+python Code/compare.py --split test --limit 20  # 先跑 20 张试水
+```
+
+每张图依次走两条链路再对比：
+
+1. **YOLO**：`Model/best.pt` 检测 → 按类计数（毫秒级）
+2. **VLM**：Qwen3-VL-2B 本地推理 → 按提示词输出 JSON 物品清单 → 按类计数（约 2~3 秒）
+3. **对比**：两边各自与人工标注（GT）比较 + 互相比较，输出 F1 / 计数 MAE / 逐图完全答对率 / 耗时
+
+产物：`Compare/report.md`（Markdown 对比报告）、`Compare/summary.csv`、
+`Compare/summary.json`、`Compare/per_image/<图名>.jpg`（左右并排对比图）。
+实测结论见 [`docs/03-方案二对比实验.md`](docs/03-方案二对比实验.md)。
+
+> 提示：默认用评测版提示词 `prompts/count_items_coco.txt`（场景无关，适配 COCO 验证集）；
+> 拍真实桌面照片时换成 `prompts/count_items.txt`（限定桌面场景）。
 
 ## 8. 参考
 
 - 考核要求解读与环境选型：[`docs/01-考核要求解读与环境选型指南.md`](docs/01-考核要求解读与环境选型指南.md)
 - 训练操作手册（含实测结果）：[`docs/02-训练操作手册.md`](docs/02-训练操作手册.md)
+- 方案二对比实验（含结论）：[`docs/03-方案二对比实验.md`](docs/03-方案二对比实验.md)
 - 更新记录：[`CHANGELOG.md`](CHANGELOG.md)
 - Ultralytics YOLOv8 文档：<https://docs.ultralytics.com/models/yolov8/>
 - COCO 数据集：<https://cocodataset.org>
+- Qwen3-VL：<https://github.com/QwenLM/Qwen3-VL>
