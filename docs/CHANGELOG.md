@@ -18,10 +18,8 @@
 - **根目录只保留文件夹**：`README.md`、`CHANGELOG.md` 移入 `docs/`；`yolov8n.pt` 预训练骨干移入 `Model/`；
   `Model/Results/` 里被误移走的训练产物合并回根目录 `Results/`（代码路径恢复一致）
 - `Code/model.py` 的 `build_model("yolov8n.pt")` 会优先使用 `Model/yolov8n.pt`，训练无需重新下载
-- `.gitignore` 改为「白名单思路」：不再忽略 `Dataset/ Model/ Results/ Compare/`，
-  **入库**源码、数据、权重、训练日志与曲线、对比结果；只忽略 `.cache/`（4.3GB VLM 权重）、
-  `.tmp/`、`.idea/`、`__pycache__/`、`.venv/`、`*.mp4`、`.env`、`Dataset/labels/*.cache`、
-  `Results/**/weights/`、`Compare/app/`
+- **入库**：源码、数据、权重、训练日志与曲线、对比结果（含 `Results/**/weights/`、`Compare/app/`、`Dataset/labels/*.cache`）；
+  **仅忽略**：`.cache/`（4.3GB VLM 权重等运行时缓存）、`.tmp/`、`.idea/`、`__pycache__/`、`.venv/`、`*.mp4`、`.env`
 
 ### 修复 / 兼容
 

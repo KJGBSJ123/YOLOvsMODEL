@@ -1,11 +1,17 @@
 # ============================================================================
-# .gitignore —— 项目只上传「重要内容」：
-#   Code/（源码）、Dataset/（训练数据）、Model/（权重）、Results/（训练日志与曲线）、
-#   Compare/（双方案对比结果）、docs/（文档）、env/（环境）、prompts/（提示词）
-# 下面只忽略「可再生的缓存 / 临时文件 / 大中间产物 / 个人环境」。
+# 只屏蔽「不是项目成果」的东西：运行时缓存、虚拟环境、IDE、密钥、视频素材。
+# 其余内容全部入库，不做任何屏蔽：
+#   Code/     程序源码
+#   Dataset/  训练数据（图片 + 标签 + data.yaml + stats.json）
+#   Model/    模型权重（best.pt / last.pt / yolov8n.pt）
+#   Results/  训练日志、曲线、测试集评估、推理结果（含 train_yolov8n/weights 等）
+#   Compare/  双方案对比报告、汇总、每张图的并排对比图与 json
+#   docs/     文档（README / CHANGELOG / 01~03）
+#   env/      环境配置
+#   prompts/  提示词
 # ============================================================================
 
-# ---- 缓存与临时文件（4.3GB 的 VLM 权重在 .cache/，不可入库）----
+# ---- 运行时缓存（.cache/ 里是 4.3GB 的 Qwen3-VL 权重，GitHub 单文件限 100MB，传不了）----
 .cache/
 .tmp/
 .ipynb_checkpoints/
@@ -14,6 +20,8 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
+
+# ---- 虚拟环境 ----
 .venv/
 venv/
 
@@ -23,7 +31,7 @@ venv/
 .DS_Store
 Thumbs.db
 
-# ---- 图片/视频演示素材（体积大，按需放）----
+# ---- 视频素材（体积大，按需传网盘）----
 *.mp4
 *.avi
 *.mov
@@ -32,11 +40,3 @@ Thumbs.db
 .env
 .env.*
 !.env.example
-
-# ---- 可再生的中间产物（不用上传）----
-# Ultralytics 标注缓存，运行时会自动重建
-Dataset/labels/*.cache
-# 与 Model/best.pt、last.pt 重复的权重副本
-Results/**/weights/
-# Gradio 页面运行时生成的临时对比图
-Compare/app/

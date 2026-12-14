@@ -193,8 +193,9 @@ python Code/app.py --no-vlm           # 只跑 YOLO，不加载 VLM
 **入库**：`Code/` 源码、`Dataset/` 数据、`Model/` 权重、`Results/` 训练产物与曲线、
 `Compare/` 对比结果、`docs/` 文档、`env/` 环境、`prompts/` 提示词。
 
-**忽略**：`.cache/`（4.3GB 的 VLM 权重等缓存）、`.tmp/`、`.idea/`、`__pycache__/`、
-`.venv/`、`*.mp4`、`.env`、`Dataset/labels/*.cache`、`Results/**/weights/`、`Compare/app/`。
+**忽略**：`.cache/`（4.3GB 的 VLM 权重等运行时缓存）、`.tmp/`、`.idea/`、`__pycache__/`、
+`.venv/`、`*.mp4`（视频素材）、`.env`（密钥）。
+**不屏蔽任何项目成果文件夹**：`Results/` 下权重副本、`Compare/app/` 临时对比图、`Dataset/labels/*.cache` 也一并入库。
 
 > `.gitignore` 是根目录唯一的文件——git 规则要求它必须在仓库根（不能放进子文件夹）。
 
