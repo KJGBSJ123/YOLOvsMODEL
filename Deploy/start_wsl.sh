@@ -80,7 +80,9 @@ else
 fi
 
 # 3) 等健康检查
-echo "== 等后端健康检查 =="
+echo "== 刷新 nginx 并等后端健康检查 =="
+# nginx 启动时会缓存上游解析结果；api 容器被重建换 IP 后需要 reload 才生效（nginx.conf 里也配了动态 resolver 双保险）
+dc restart nginx >/dev/null 2>&1 || true
 OK=0
 for i in $(seq 1 90); do
   if curl -fsS http://127.0.0.1:8080/api/health >/dev/null 2>&1 || curl -fsS http://127.0.0.1:8000/api/health >/dev/null 2>&1; then
