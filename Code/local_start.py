@@ -86,6 +86,7 @@ def main() -> int:
         "YOLO_CONFIG_DIR": str(ROOT / ".cache" / "ultralytics"),
         "MPLCONFIGDIR": str(ROOT / ".cache" / "matplotlib"),
         "API_BASE": f"http://127.0.0.1:{args.api_port}",
+        "MEDIA_BASE": f"http://127.0.0.1:{args.api_port}",   # 结果图由 FastAPI 的 /media 提供（本机无 nginx）
         "PORT": str(args.web_port),
         "HOST": "127.0.0.1",
     })

@@ -5,6 +5,19 @@
 
 ---
 
+## [v0.5.3] - 2026-12-17 —— 修复本机直跑时结果图不显示
+
+- 原因：`Code/web/app.py` 把结果图写成相对地址 `/media/<文件>`，只有 Docker+nginx 部署时 nginx 才提供 `/media/`；
+  本机直跑时页面在 `:7860`，没有 `/media` 路由 → 图 404（Docker 版不受影响）。
+- 修复：`_render_html` 改用 `_media_base()` —— 显式 `MEDIA_BASE` 优先；本机直跑（API_BASE 为 `http://127.0.0.1:...`）时
+  自动指向 API 的 `/media/`；Docker/nginx 模式仍返回相对 `/media/`。
+- `Code/local_start.py`：给前端注入 `MEDIA_BASE=http://127.0.0.1:<api-port>`。
+- 验证（`Report/_stage3_test/test_image_fix.py`，6/6 通过）：HTML `<img src>` 为 `http://127.0.0.1:8000/media/<id>_side.jpg`，
+  该 URL 200 且 `image/jpeg`；Docker 模式下 `_media_base()` 仍为 `''`。
+- 使用注意：改完要 **Ctrl+C 重启 `python Code/local_start.py`** 再点「开始对比」才会显示图。
+
+---
+
 ## [v0.5.2] - 2026-12-17 —— 第三阶段：本机一键直跑 Web 版（无 Docker / 无云服务器 / 无 API Key）
 
 Codespaces 创建/连接不稳定时的兜底路线：一条命令在本机起「本地 Qwen3-VL-2B（GPU）+ FastAPI + Gradio」，

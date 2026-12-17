@@ -92,13 +92,27 @@ def _history_md(token: str) -> str:
 # ---------------------------------------------------------------------------
 # 结果渲染
 # ---------------------------------------------------------------------------
+def _media_base() -> str:
+    """结果图 URL 前缀。
+
+    - 显式设置了 MEDIA_BASE 就用它（本地直跑时 local_start.py 会设为 API 地址）；
+    - 否则如果 API_BASE 是本机地址（没有 nginx 反向代理），就用 API_BASE 的 /media；
+    - 否则返回空串：走同源相对路径 /media/（Docker 部署时由 nginx 提供静态文件）。
+    """
+    if MEDIA_BASE:
+        return MEDIA_BASE
+    if API_BASE.startswith("http://127.0.0.1") or API_BASE.startswith("http://localhost"):
+        return API_BASE
+    return ""
+
+
 def _render_html(result: dict) -> str:
     side = result.get("side_image")
     yolo = result.get("yolo_image")
     if side:
-        src = f"{MEDIA_BASE}/media/{side}"
+        src = f"{_media_base()}/media/{side}"
     elif yolo:
-        src = f"{MEDIA_BASE}/media/{yolo}"
+        src = f"{_media_base()}/media/{yolo}"
     else:
         return "<p style='color:#b33'>（没有生成结果图）</p>"
     return (
