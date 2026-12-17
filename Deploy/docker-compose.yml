@@ -22,6 +22,7 @@ services:
 
   # 2) API：FastAPI + SQLAlchemy + JWT，负责鉴权、任务入库与查询（不跑模型）
   api:
+    image: yolovsmodel-api:1.0
     build:
       context: ..
       dockerfile: Deploy/Dockerfile.api
@@ -53,6 +54,7 @@ services:
 
   # 3) Worker：RQ 消费者，真正跑 YOLO（CPU）+ 调 VLM API
   worker:
+    image: yolovsmodel-api:1.0
     build:
       context: ..
       dockerfile: Deploy/Dockerfile.api
@@ -77,6 +79,7 @@ services:
 
   # 4) Web：Gradio 前端，调 API（JWT），经 nginx 对外
   web:
+    image: yolovsmodel-web:1.0
     build:
       context: ..
       dockerfile: Deploy/Dockerfile.web

@@ -14,7 +14,11 @@ ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
 WORKDIR /srv
 
 # opencv-python 需要 libGL / libglib（ultralytics 会带 opencv-python）
-RUN apt-get update \
+# apt 源换清华镜像（Debian 官方源在国内很慢，apt update 可能要好几分钟）
+RUN for f in /etc/apt/sources.list.d/debian.sources /etc/apt/sources.list; do \
+      [ -f "$f" ] && sed -i 's|http://deb.debian.org|https://mirrors.tuna.tsinghua.edu.cn|g; s|http://security.debian.org|https://mirrors.tuna.tsinghua.edu.cn|g' "$f" || true; \
+    done \
+    && apt-get update \
     && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 curl \
     && rm -rf /var/lib/apt/lists/*
 
@@ -22,8 +26,8 @@ COPY Deploy/requirements-api.txt /tmp/requirements-api.txt
 
 # 顺序很重要：先装 CPU 版 torch，再装 requirements（否则 ultralytics 会把 CUDA 版 torch 一起拉进来，镜像会大很多）
 RUN pip install -i ${PIP_INDEX} --upgrade pip \
-    && pip install --index-url ${TORCH_INDEX} torch torchvision \
-    && pip install -i ${PIP_INDEX} -r /tmp/requirements-api.txt \
+    && pip install --index-url ${TORCH_INDEX} --retries 5 --timeout 120 torch torchvision \
+    && pip install -i ${PIP_INDEX} --retries 5 --timeout 120 -r /tmp/requirements-api.txt \
     && python -c "import torch, ultralytics; print('torch', torch.__version__, 'ultralytics', ultralytics.__version__)"
 
 # 只复制运行需要的源码与提示词；Dataset / Model 在 compose 里以只读卷挂载（不烤进镜像）
