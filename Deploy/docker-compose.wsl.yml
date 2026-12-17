@@ -1,16 +1,21 @@
 # ============================================================================
-# WSL2 专用覆盖文件（方案 A：本机 WSL2 Ubuntu + Docker Engine + WSL 里的 Ollama）
+# WSL2 专用覆盖文件（方案 A：本机 WSL2 Ubuntu + Docker Engine + Windows 侧本地 Qwen3-VL）
 #
 # 用法（在 WSL Ubuntu 里、仓库 Deploy 目录下）：
-#   docker compose -f docker-compose.yml -f docker-compose.wsl.yml up -d --build
-# 或一键：  bash start_wsl.sh --build
+#   cd ~/YOLOvsMODEL/Deploy && bash start_wsl.sh --build     （自动算 WINDOWS_HOST_IP 并检查 VLM）
+# 或手动：
+#   WINDOWS_HOST_IP=<Windows 主机 IP> docker compose -f docker-compose.yml -f docker-compose.wsl.yml up -d --build
+#
+# 为什么 VLM 不放进容器：WSL 里 github.com 不通（Ollama 官网安装脚本跳 GitHub 会失败）；
+#   Docker Hub 大镜像（ollama/ollama）经加速源拉取会卡在 fs layer。→ 直接复用 Windows 上已跑通的
+#   Code/local_vlm_server.py（Qwen3-VL-2B + RTX 5070 GPU，OpenAI 兼容接口，端口 18080）。
 #
 # 与主 compose（5 服务）的差异：
-#   1) VLM 走 WSL 宿主机上的 Ollama（http://host.docker.internal:11434/v1）—— 不再起 ollama 容器
-#   2) api/worker 加 extra_hosts: host.docker.internal -> host-gateway（Linux/WSL 下要手动映射）
-#   3) 构建时 pip 用清华源（国内），torch CPU 仍从 download.pytorch.org 装（实测可达）
-#   4) nginx 额外映射 8080（80 万一被 Windows 占用可换 http://localhost:8080/）
-#   5) 页面轮询等待放宽到 300 秒（本地模型第一次加载要十几秒）
+#   1) api/worker 的 VLM_* 指向 http://${WINDOWS_HOST_IP}:18080/v1（WINDOWS_HOST_IP = WSL 默认网关 = Windows 主机 IP）
+#      —— 需要 Windows 防火墙放行 18080（管理员 PowerShell 一条命令，见 docs/07 第 2 步）
+#   2) 构建时 pip 用清华源（国内），torch CPU 从 download.pytorch.org 装（WSL 里实测可达）
+#   3) nginx 额外映射 8080（80 万一被 Windows 占用可换 http://localhost:8080/）
+#   4) 页面轮询等待放宽到 300 秒
 # ============================================================================
 services:
   api:
@@ -18,26 +23,24 @@ services:
       args:
         PIP_INDEX: ${PIP_INDEX:-https://pypi.tuna.tsinghua.edu.cn/simple}
     environment:
-      VLM_BASE_URL: http://host.docker.internal:11434/v1
-      VLM_MODEL: ${VLM_MODEL:-qwen3-vl:2b-instruct}
-      VLM_API_KEY: ollama
+      VLM_BASE_URL: http://${WINDOWS_HOST_IP:-127.0.0.1}:18080/v1
+      VLM_MODEL: qwen3-vl-2b-local
+      VLM_API_KEY: local
+      VLM_IMAGE_FORMAT: data_url
       VLM_TIMEOUT: "240"
-      VLM_MAX_TOKENS: "1024"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      VLM_MAX_TOKENS: "512"
 
   worker:
     build:
       args:
         PIP_INDEX: ${PIP_INDEX:-https://pypi.tuna.tsinghua.edu.cn/simple}
     environment:
-      VLM_BASE_URL: http://host.docker.internal:11434/v1
-      VLM_MODEL: ${VLM_MODEL:-qwen3-vl:2b-instruct}
-      VLM_API_KEY: ollama
+      VLM_BASE_URL: http://${WINDOWS_HOST_IP:-127.0.0.1}:18080/v1
+      VLM_MODEL: qwen3-vl-2b-local
+      VLM_API_KEY: local
+      VLM_IMAGE_FORMAT: data_url
       VLM_TIMEOUT: "240"
-      VLM_MAX_TOKENS: "1024"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      VLM_MAX_TOKENS: "512"
     depends_on:
       redis:
         condition: service_healthy

@@ -5,6 +5,34 @@
 
 ---
 
+## [v0.6.1] - 2026-12-17 —— 方案 A 修正：VLM 改用 Windows 本地 Qwen3-VL（GitHub / 大镜像不可用）
+
+**问题**：WSL 里 `github.com` 不通 → Ollama 官网 `install.sh`（会跳 GitHub 下载安装包）失败；Docker Hub 大镜像 `ollama/ollama`
+经加速源拉取卡在 `Pulling fs layer`；Ollama 安装包还缺 `zstd`（已加进 apt 列表）。
+
+**改法**：WSL 里只跑 5 个容器（nginx / web / api / worker / redis，镜像都是小体积，加速源 4 秒可拉）；
+**VLM 复用 Windows 上已跑通的 `Code/local_vlm_server.py`**（Qwen3-VL-2B + RTX 5070 GPU，OpenAI 兼容，端口 18080），
+容器通过 `http://<Windows主机IP>:18080/v1` 调用（Windows 主机 IP = WSL 默认网关，`start_wsl.sh` 自动计算并注入 compose）。
+
+### 改动
+
+| 文件 | 说明 |
+|---|---|
+| `Deploy/docker-compose.wsl.yml` | 去掉 ollama 服务；api/worker `VLM_BASE_URL=http://${WINDOWS_HOST_IP:-127.0.0.1}:18080/v1`、`VLM_MODEL=qwen3-vl-2b-local`、`VLM_API_KEY=local`、`VLM_TIMEOUT=240`、`VLM_MAX_TOKENS=512`；build 用清华源；nginx 加 8080；web `POLL_TIMEOUT=300` |
+| `Deploy/wsl.env.example` | 默认值改为本地 VLM（`VLM_MODEL=qwen3-vl-2b-local`） |
+| `Deploy/start_wsl.sh` | 启动前：算 `WINDOWS_HOST_IP`（WSL 默认网关）→ `curl http://$IP:18080/health` 检查 Windows VLM，连不上就打印防火墙命令 + 启动命令并退出；compose up；等 `/api/health`；校验 `worker → Windows VLM` 连通；打印地址与提醒 |
+| `Deploy/setup_wsl.sh` | 去掉 Ollama 安装/拉模型；改为：同步 Code/Deploy（含覆盖文件与脚本）→ apt（含 zstd）→ 镜像加速 + **重启 docker 让镜像源生效** → 生成 `.env` → 调 `start_wsl.sh --build` |
+| `Deploy/start_vlm_windows.ps1` | Windows 侧启动本地 VLM 的小脚本（`python Code\local_vlm_server.py --host 0.0.0.0 --port 18080`） |
+| `docs/07-第三阶段-WSL2-Docker部署.md` | 重写：前置（管理员 PowerShell 放行 18080 防火墙 + Windows 启动 VLM）→ WSL 跑 setup → `http://localhost/`；架构（5 容器 + Windows 上的 VLM GPU）；视频分镜、排错、验收 |
+
+### 在用户 WSL 里的排查/验证
+
+- WSL 已装好：Ubuntu 24.04.5、Docker 29.1.3（docker.io + compose 插件）、用户在 docker 组；`~/YOLOvsMODEL` 已复制
+- 发现并修复：Docker 启动早于 `daemon.json` 写入 → 镜像源未生效；`systemctl restart docker` 后 `docker info` 显示 3 个 Registry Mirrors，`hello-world` 4 秒拉下
+- 验证：WSL → Windows 主机（172.30.160.1）默认被 Windows 防火墙拦截（6 秒超时）→ 需要一次管理员规则（已写入操作步骤）
+
+---
+
 ## [v0.6.0] - 2026-12-17 —— 第三阶段方案 A：本机 WSL2 + Docker 部署（Linux + Docker + 本地 Ollama）
 
 补齐第三阶段「用 Linux + Docker 部署服务器」：WSL2 Ubuntu + Docker Engine 跑 5 个容器，VLM 用 WSL 里的 Ollama。

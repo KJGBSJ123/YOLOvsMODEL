@@ -62,9 +62,9 @@ YOLOvsMODEL/
 ├── Deploy/                     # 第三阶段部署（Docker Compose）
 │   ├── docker-compose.yml      # nginx + web + api + worker + redis 五服务
 │   ├── docker-compose.codespace.yml  # Z3 覆盖文件：加 ollama 本地 VLM 服务（无需 API Key）
-│   ├── docker-compose.wsl.yml  # 方案 A 覆盖文件：VLM 指向 WSL 里的 Ollama + host-gateway + 清华源 + 8080
-│   ├── setup_wsl.sh / start_wsl.sh  # 方案 A：WSL2 一键准备 / 一键启动
-│   ├── wsl.env.example         # 方案 A 环境模板（VLM=host.docker.internal:11434，无 Key）
+│   ├── docker-compose.wsl.yml  # 方案 A 覆盖文件：VLM 指向 Windows 本地 Qwen3-VL（18080）+ 清华源 + 8080
+│   ├── setup_wsl.sh / start_wsl.sh / start_vlm_windows.ps1  # 方案 A：一键准备 / 一键启动 / Windows 侧 VLM 启动
+│   ├── wsl.env.example         # 方案 A 环境模板（VLM=qwen3-vl-2b-local，无 Key）
 │   ├── Dockerfile.api          # API/Worker 镜像（torch CPU + ultralytics + fastapi…）
 │   ├── Dockerfile.web          # Gradio 前端镜像
 │   ├── nginx.conf              # 反向代理 + 静态资源（/media、/samples）
@@ -258,9 +258,9 @@ cd Deploy && docker compose up -d --build     # 5 个服务：nginx / web / api 
 > [`06-第三阶段-本机Windows直跑.md`](06-第三阶段-本机Windows直跑.md)。
 >
 > **要把它真正部署到 Linux + Docker（考核「部署服务器」那条）**：走 **方案 A：本机 WSL2 + Docker**（0 元、不申请）——
-> 管理员 PowerShell `wsl --install -d Ubuntu-24.04` → 重启 → Ubuntu 里 `cd /mnt/c/Users/Lenovo/Desktop/YOLOvsMODEL && bash Deploy/setup_wsl.sh`
-> → 浏览器 `http://localhost/`（登录 `demo / demo123456`）。脚本自动装 Docker/Compose、配镜像加速、装 Ollama 并拉 `qwen3-vl:2b-instruct`、
-> 构建并启动 5 个容器（nginx/web/api/worker/redis）。详见 [`07-第三阶段-WSL2-Docker部署.md`](07-第三阶段-WSL2-Docker部署.md)。
+> ① 管理员 PowerShell 放行 18080 防火墙；② Windows 的 Anaconda Prompt 里 `python Code\local_vlm_server.py --host 0.0.0.0 --port 18080`（保持开着）；
+> ③ WSL Ubuntu 里 `cd /mnt/c/Users/Lenovo/Desktop/YOLOvsMODEL && bash Deploy/setup_wsl.sh` → 浏览器 `http://localhost/`（登录 `demo / demo123456`）。
+> 5 个容器（nginx/web/api/worker/redis）跑在 WSL 的 Docker 里，VLM 用 Windows 上本地 Qwen3-VL（GPU）。详见 [`07-第三阶段-WSL2-Docker部署.md`](07-第三阶段-WSL2-Docker部署.md)。
 
 ## 11. 参考
 
@@ -270,7 +270,7 @@ cd Deploy && docker compose up -d --build     # 5 个服务：nginx / web / api 
 - 第三阶段部署（云服务器 + 免费 API 的 Z1 零成本路线）：[`04-第三阶段方案与部署说明.md`](04-第三阶段方案与部署说明.md)
 - 第三阶段零申请部署（GitHub Codespaces + 本地 Ollama，Z3）：[`05-第三阶段-Codespaces零申请部署.md`](05-第三阶段-Codespaces零申请部署.md)
 - 第三阶段本机直跑（无 Docker，`python Code/local_start.py`）：[`06-第三阶段-本机Windows直跑.md`](06-第三阶段-本机Windows直跑.md)
-- 第三阶段方案 A：本机 WSL2 + Docker + 本地 Ollama 部署：[`07-第三阶段-WSL2-Docker部署.md`](07-第三阶段-WSL2-Docker部署.md)
+- 第三阶段方案 A：本机 WSL2 + Docker 部署（VLM 用 Windows 本地 Qwen3-VL）：[`07-第三阶段-WSL2-Docker部署.md`](07-第三阶段-WSL2-Docker部署.md)
 - 更新记录：[`CHANGELOG.md`](CHANGELOG.md)
 - Ultralytics YOLOv8 文档：<https://docs.ultralytics.com/models/yolov8/>
 - COCO 数据集：<https://cocodataset.org>

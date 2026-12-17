@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # ============================================================================
-# WSL2 一键启动 / 重启（Docker Engine + WSL 里的 Ollama + 5 个容器）
+# WSL2 一键启动 / 重启（Docker Engine + 5 个容器：nginx / web / api / worker / redis）
+# VLM 使用 Windows 宿主机上的本地 Qwen3-VL（Code/local_vlm_server.py，端口 18080，GPU 加速）
 #
 # 用法（在 WSL Ubuntu 终端里）：
 #   cd ~/YOLOvsMODEL/Deploy && bash start_wsl.sh            # 启动/恢复（快）
-#   bash start_wsl.sh --build                               # 改了代码/镜像后重新构建
-# 然后 Windows 浏览器打开： http://localhost/  （或 http://localhost:8080/）
+#   bash start_wsl.sh --build                               # 首次或改了代码/镜像后重建
+# 前提：Windows 上开着一个终端在跑：
+#   cd C:\Users\Lenovo\Desktop\YOLOvsMODEL
+#   python Code\local_vlm_server.py --host 0.0.0.0 --port 18080
+# 然后 Windows 浏览器打开：http://localhost/  （或 http://localhost:8080/）
 # ============================================================================
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
@@ -23,6 +27,25 @@ dc() {
     $SUDO docker compose -f docker-compose.yml -f docker-compose.wsl.yml "$@"
   fi
 }
+
+# 0) Windows 主机 IP（WSL 默认网关）+ Windows 本地 VLM 连通性
+WIN_IP="$(ip route show default 2>/dev/null | awk '{print $3}' | head -1)"
+export WINDOWS_HOST_IP="${WIN_IP:-127.0.0.1}"
+echo "[info] Windows 主机 IP（WSL 网关）= $WINDOWS_HOST_IP"
+if ! curl -fsS -m 6 "http://$WINDOWS_HOST_IP:18080/health" >/dev/null 2>&1; then
+  echo ""
+  echo "[错误] 连不上 Windows 上的本地 VLM 服务（http://$WINDOWS_HOST_IP:18080/health）"
+  echo "请先做两件事（第一次需要；之后每次开机只需第 2 件）："
+  echo "  1) 【管理员 PowerShell】放行防火墙（一次即可）："
+  echo "     New-NetFirewallRule -DisplayName \"YOLOvsMODEL LocalVLM 18080\" -Direction Inbound -Protocol TCP -LocalPort 18080 -Action Allow"
+  echo "  2) 【Windows 的 Anaconda Prompt，先 conda activate desk-yolo】启动 VLM（保持窗口开着）："
+  echo "     cd C:\\Users\\Lenovo\\Desktop\\YOLOvsMODEL"
+  echo "     python Code\\local_vlm_server.py --host 0.0.0.0 --port 18080"
+  echo "  看到它打印 Ready 后再重跑本脚本；如果旧的 python Code\\local_start.py 还开着（占 18080），先 Ctrl+C 停掉"
+  echo ""
+  exit 1
+fi
+echo "[ok] Windows 本地 VLM 可达（http://$WINDOWS_HOST_IP:18080）"
 
 # 1) Docker
 if ! docker_ok; then
@@ -42,46 +65,21 @@ if ! docker_ok; then
   echo "[错误] Docker 未运行：试 sudo service docker start（或看 /tmp/dockerd.log）"
   exit 1
 fi
+if ! (docker info 2>/dev/null || $SUDO docker info 2>/dev/null) | grep -q "Registry Mirrors"; then
+  echo "[提示] 未检测到 Docker 镜像加速：先跑一次 bash setup_wsl.sh（或写 /etc/docker/daemon.json 后重启 docker），否则拉镜像会失败"
+fi
 echo "[ok] Docker 就绪"
 
-# 2) Ollama
-if ! curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
-  echo "== 启动 Ollama（本地 VLM） =="
-  if command -v systemctl >/dev/null 2>&1; then $SUDO systemctl start ollama >/dev/null 2>&1 || true; fi
-  sleep 1
-  if ! curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
-    OLLAMA_HOST=0.0.0.0:11434 OLLAMA_KEEP_ALIVE=30m OLLAMA_CONTEXT_LENGTH=8192 nohup ollama serve >/tmp/ollama.log 2>&1 &
-    sleep 3
-  fi
-fi
-for i in $(seq 1 20); do
-  if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then break; fi
-  sleep 1
-done
-if ! curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
-  echo "[错误] Ollama 未运行：先跑一次 bash setup_wsl.sh，或看 /tmp/ollama.log"
-  exit 1
-fi
-echo "[ok] Ollama 就绪"
-
-# 3) 模型
-MODEL="$(grep -E '^VLM_MODEL=' .env 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '\r' || true)"
-MODEL="${MODEL:-qwen3-vl:2b-instruct}"
-if ! ollama list 2>/dev/null | grep -q "${MODEL%%:*}"; then
-  echo "== 下载模型 $MODEL（约 1.9GB） =="
-  ollama pull "$MODEL" || { echo "[错误] 拉模型失败"; exit 1; }
-fi
-echo "[ok] 模型 $MODEL"
-
-# 4) 启动容器
-echo "== 启动 5 个容器（nginx / web / api / worker / redis） =="
+# 2) 容器
 if [ "$BUILD_FLAG" = "--build" ]; then
+  echo "== 构建镜像并启动 5 个容器（首次 5~12 分钟：拉 python/nginx/redis 镜像 + 装 torch CPU/gradio） =="
   dc up -d --build || { echo "[错误] compose 构建/启动失败（看上面的日志）"; exit 1; }
 else
-  dc up -d || { echo "[错误] compose 启动失败"; exit 1; }
+  echo "== 启动 5 个容器 =="
+  dc up -d || { echo "[错误] compose 启动失败（看上面的日志）"; exit 1; }
 fi
 
-# 5) 等健康检查
+# 3) 等健康检查
 echo "== 等后端健康检查 =="
 OK=0
 for i in $(seq 1 90); do
@@ -99,20 +97,21 @@ else
   exit 1
 fi
 
-# 6) worker 能否访问 Ollama（走 host.docker.internal）
-if dc exec -T worker python -c "import urllib.request;urllib.request.urlopen('http://host.docker.internal:11434/api/tags',timeout=8);print('  [ok] worker -> Ollama 连通')" 2>/dev/null; then
+# 4) worker 能否访问 Windows VLM（容器 → Windows 主机）
+if dc exec -T worker python -c "import urllib.request;print('  [ok] worker -> Windows VLM 连通（HTTP', urllib.request.urlopen('http://$WINDOWS_HOST_IP:18080/health',timeout=8).status, '）')" 2>/dev/null; then
   :
 else
-  echo "  [警告] worker 访问 Ollama 失败：确认 Ollama 监听 0.0.0.0:11434（OLLAMA_HOST）且 compose 有 extra_hosts"
+  echo "  [警告] worker 访问 Windows VLM 失败：确认 VLM 监听 0.0.0.0、防火墙已放行 18080；看 dc logs --tail 20 worker"
 fi
 
 echo
 echo "=================================================="
 echo " 启动完成！Windows 浏览器打开： http://localhost/  （或 http://localhost:8080/）"
 echo " 登录：demo / demo123456   示例图：000000366225.jpg / 000000465718.jpg"
+echo " 说明：VLM = Windows 上的本地 Qwen3-VL（GPU，约 3~5 秒/张）；YOLO 在 worker 容器内 CPU 跑"
+echo " 提醒：Windows 那个 VLM 终端窗口别关；重启电脑后先开 VLM，再跑本脚本"
 echo " 常用命令（在 ~/YOLOvsMODEL/Deploy）："
 echo "   docker compose -f docker-compose.yml -f docker-compose.wsl.yml ps"
 echo "   docker compose -f docker-compose.yml -f docker-compose.wsl.yml logs --tail 20 worker"
 echo "   docker compose -f docker-compose.yml -f docker-compose.wsl.yml logs --tail 20 nginx"
-echo " 如提示 docker 权限不足：前面加 sudo，或重开终端（已加入 docker 组）"
 echo "=================================================="

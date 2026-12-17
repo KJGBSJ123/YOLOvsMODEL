@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 # ============================================================================
-# WSL2 一键准备（只需跑一次）：把仓库复制到 WSL 原生目录 + 装 Docker/Compose +
-# 配 Docker Hub 镜像加速（国内直连不通）+ 装 Ollama + 拉本地 VLM 模型 + 构建启动
+# WSL2 一键准备（只需跑一次）：同步仓库到 WSL 原生目录 + 装 Docker/Compose +
+# 配 Docker Hub 镜像加速（国内直连不通）+ 构建并启动 5 个容器（VLM 用 Windows 上的本地 Qwen3-VL）
+#
+# 说明：
+#   - WSL 里 github.com 不通、Docker Hub 直连也不通 → 镜像走加速源（小镜像 python/nginx/redis 没问题）；
+#   - 大镜像 ollama/ollama 经加速源拉取会卡住 → VLM 直接复用 Windows 上已跑通的本地 Qwen3-VL（GPU），
+#     容器通过 WSL 网关 IP 访问 Windows 的 18080 端口（需防火墙放行 + Windows 上先启动 local_vlm_server.py）。
 #
 # 用法（在 WSL Ubuntu 终端里）：
+#   （先在 Windows 上启动 VLM，见下）
 #   cd /mnt/c/Users/Lenovo/Desktop/YOLOvsMODEL && bash Deploy/setup_wsl.sh
-# 之后重启只需： cd ~/YOLOvsMODEL/Deploy && bash start_wsl.sh
+# 之后重启： cd ~/YOLOvsMODEL/Deploy && bash start_wsl.sh
 # ============================================================================
 set -uo pipefail
 
@@ -18,23 +24,26 @@ MIRRORS='{"registry-mirrors": ["https://docker.m.daocloud.io", "https://docker.1
 step() { echo; echo "================ $* ================"; }
 
 # ---------------------------------------------------------------------------
-step "[1/7] 复制仓库到 WSL 原生目录：$WORK（排除 .cache 4.3GB / Report / 旧数据）"
-if [ -f "$WORK/Code/local_start.py" ] && [ -d "$WORK/Deploy" ]; then
-  echo "  已存在，跳过复制（如需同步最新代码：cp -a $SRC/Code $SRC/Deploy $WORK/ ）"
-else
+step "[1/5] 同步仓库到 WSL 原生目录：$WORK"
+if [ ! -f "$WORK/Code/local_start.py" ] || [ ! -d "$WORK/Deploy" ]; then
   mkdir -p "$WORK"
   for d in Code Dataset Model Results Compare docs Deploy env prompts; do
     if [ -d "$SRC/$d" ]; then cp -a "$SRC/$d" "$WORK/"; fi
   done
   cp -a "$SRC/.dockerignore" "$SRC/.gitignore" "$WORK/" 2>/dev/null || true
-  # 清掉从 Windows 带过来的本机运行数据（SQLite/上传/结果图），WSL 里重新生成干净的库
   rm -rf "$WORK/Deploy/data" "$WORK/Deploy/.env"
-  echo "  复制完成：$(du -sh "$WORK" 2>/dev/null | cut -f1)"
+  echo "  首次复制完成：$(du -sh "$WORK" 2>/dev/null | cut -f1)"
+else
+  echo "  已存在，同步最新 Code 与 Deploy 脚本..."
+  cp -a "$SRC/Code/." "$WORK/Code/" 2>/dev/null || true
+  for f in docker-compose.yml docker-compose.wsl.yml Dockerfile.api Dockerfile.web nginx.conf requirements-api.txt requirements-web.txt wsl.env.example setup_wsl.sh start_wsl.sh; do
+    if [ -f "$SRC/Deploy/$f" ]; then cp -a "$SRC/Deploy/$f" "$WORK/Deploy/"; fi
+  done
 fi
 cd "$WORK/Deploy" || { echo "[错误] 进不去 $WORK/Deploy"; exit 1; }
 
 # ---------------------------------------------------------------------------
-step "[2/7] 配置 apt 清华源 + 安装 Docker 与 Compose"
+step "[2/5] 配置 apt 清华源 + 安装 Docker 与 Compose"
 if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
   $SUDO sed -i 's|http://archive.ubuntu.com/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g; s|http://security.ubuntu.com/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources || true
 elif [ -f /etc/apt/sources.list ]; then
@@ -55,18 +64,18 @@ $SUDO usermod -aG docker "$USER" 2>/dev/null || true
 echo "  $(docker --version) ; $(docker compose version)"
 
 # ---------------------------------------------------------------------------
-step "[3/7] 配置 Docker Hub 镜像加速并启动 Docker"
+step "[3/5] 配置 Docker Hub 镜像加速并重启 Docker（让镜像源生效）"
 if [ ! -f /etc/docker/daemon.json ]; then
   $SUDO mkdir -p /etc/docker
   printf '%s\n' "$MIRRORS" | $SUDO tee /etc/docker/daemon.json >/dev/null
   echo "  已写入 /etc/docker/daemon.json（daocloud / 1ms / xuanyuan 三个镜像源）"
 else
-  echo "  已有 /etc/docker/daemon.json，保留原配置（若拉镜像失败请检查 registry-mirrors）"
+  echo "  已有 /etc/docker/daemon.json，保留原配置"
 fi
 if command -v systemctl >/dev/null 2>&1 && systemctl is-system-running >/dev/null 2>&1; then
-  $SUDO systemctl enable --now docker >/dev/null 2>&1 || $SUDO systemctl restart docker
+  $SUDO systemctl restart docker
 else
-  $SUDO service docker start >/dev/null 2>&1 || $SUDO nohup dockerd >/tmp/dockerd.log 2>&1 &
+  $SUDO service docker restart >/dev/null 2>&1 || { $SUDO service docker stop >/dev/null 2>&1 || true; $SUDO service docker start >/dev/null 2>&1 || $SUDO nohup dockerd >/tmp/dockerd.log 2>&1 & }
 fi
 for i in $(seq 1 40); do
   if docker info >/dev/null 2>&1 || $SUDO docker info >/dev/null 2>&1; then break; fi
@@ -76,66 +85,26 @@ if ! docker info >/dev/null 2>&1 && ! $SUDO docker info >/dev/null 2>&1; then
   echo "[错误] Docker 没起来：试 sudo service docker start 或看 /tmp/dockerd.log"
   exit 1
 fi
+if (docker info 2>/dev/null || $SUDO docker info 2>/dev/null) | grep -q "Registry Mirrors"; then
+  echo "  镜像加速已生效"
+else
+  echo "  [警告] 镜像加速未生效：sudo systemctl restart docker 后再试（否则拉镜像会失败）"
+fi
 echo "  Docker 就绪"
 
 # ---------------------------------------------------------------------------
-step "[4/7] 安装 Ollama（本地视觉大模型服务）"
-if ! command -v ollama >/dev/null 2>&1; then
-  curl -fsSL https://ollama.com/install.sh | sh || echo "  安装脚本返回非 0（可能没有 systemd），继续检查 ollama 是否可用..."
-fi
-if ! command -v ollama >/dev/null 2>&1; then
-  echo "[错误] Ollama 安装失败（检查是否可访问 ollama.com）"
-  exit 1
-fi
-# 让 Ollama 监听 0.0.0.0:11434（Docker 容器要通过 host.docker.internal 访问），并保留模型/上下文
-$SUDO mkdir -p /etc/systemd/system/ollama.service.d 2>/dev/null || true
-$SUDO tee /etc/systemd/system/ollama.service.d/override.conf >/dev/null <<'EOF' 2>/dev/null || true
-[Service]
-Environment="OLLAMA_HOST=0.0.0.0:11434"
-Environment="OLLAMA_KEEP_ALIVE=30m"
-Environment="OLLAMA_CONTEXT_LENGTH=8192"
-EOF
-$SUDO systemctl daemon-reload >/dev/null 2>&1 || true
-$SUDO systemctl restart ollama >/dev/null 2>&1 || true
-sleep 2
-if ! curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
-  echo "  systemd 没把 Ollama 拉起来，改为手动后台启动..."
-  OLLAMA_HOST=0.0.0.0:11434 OLLAMA_KEEP_ALIVE=30m OLLAMA_CONTEXT_LENGTH=8192 nohup ollama serve >/tmp/ollama.log 2>&1 &
-  sleep 3
-fi
-for i in $(seq 1 30); do
-  if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then break; fi
-  sleep 1
-done
-if ! curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
-  echo "[错误] Ollama 没起来：看 /tmp/ollama.log（手动：OLLAMA_HOST=0.0.0.0:11434 nohup ollama serve &）"
-  exit 1
-fi
-GPU="未检测到 nvidia-smi（将用 CPU，仍可运行但较慢）"
-if command -v nvidia-smi >/dev/null 2>&1; then GPU="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)"; fi
-echo "  Ollama 就绪；GPU：$GPU"
-
-# ---------------------------------------------------------------------------
-step "[5/7] 下载本地 VLM 模型 qwen3-vl:2b-instruct（约 1.9GB）"
-MODEL="qwen3-vl:2b-instruct"
-if ollama list 2>/dev/null | grep -q "qwen3-vl"; then
-  echo "  已有 qwen3-vl 模型，跳过下载"
-else
-  ollama pull "$MODEL" || { echo "[错误] 模型下载失败（检查 registry.ollama.ai 网络）"; exit 1; }
-fi
-
-# ---------------------------------------------------------------------------
-step "[6/7] 生成 Deploy/.env 与数据目录"
+step "[4/5] 生成 Deploy/.env 与数据目录"
 if [ ! -f .env ]; then
   cp wsl.env.example .env || { echo "[错误] 找不到 wsl.env.example"; exit 1; }
   SECRET="$(python3 -c 'import secrets;print(secrets.token_hex(24))' 2>/dev/null || openssl rand -hex 24)"
   sed -i "s|change-me|$SECRET|" .env
-  echo "  已生成 .env（随机 SECRET_KEY；VLM 指向 host.docker.internal:11434）"
+  echo "  已生成 .env（随机 SECRET_KEY）"
 else
   echo "  .env 已存在，保留"
 fi
 mkdir -p data/results
 
 # ---------------------------------------------------------------------------
-step "[7/7] 构建镜像并启动 5 个容器（nginx / web / api / worker / redis；首次约 5~10 分钟）"
+step "[5/5] 构建并启动（首次 5~12 分钟；会先检查 Windows 上的本地 VLM 是否可达）"
+echo "  提示：Windows 上需要已启动  python Code\\local_vlm_server.py --host 0.0.0.0 --port 18080"
 bash "$PWD/start_wsl.sh" --build
