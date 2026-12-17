@@ -5,6 +5,37 @@
 
 ---
 
+## [v0.5.1] - 2026-12-17 —— 第三阶段零申请部署：GitHub Codespaces + 本地 Ollama（Z3）
+
+不想领云服务器、也不想注册 API Key 的路线：浏览器建 Codespace（Linux + Docker，免费额度），
+本地 Ollama 跑 `qwen3-vl:2b-instruct`（约 1.9GB，CPU 推理），一条脚本启动整套服务。
+
+### 新增
+
+| 位置 | 说明 |
+|---|---|
+| `.devcontainer/devcontainer.json` | Codespaces 环境：universal 镜像 + docker-in-docker feature；4 核 16GB / 32GB；转发 80/8080/8000/11434；`postCreateCommand` 自动初始化 |
+| `.devcontainer/setup.sh` | 初始化：生成 `Deploy/.env`（自动随机 `SECRET_KEY`、VLM 指向本地 Ollama）、建 `Deploy/data/results`、`chmod +x start.sh` |
+| `.devcontainer/start.sh` | **一键启动**（幂等）：等 Docker → `docker compose -f docker-compose.yml -f docker-compose.codespace.yml up -d --build` → 等 Ollama → `ollama pull qwen3-vl:2b-instruct` → 等 `/api/health` → 尝试把 80 端口设 Public → 打印访问地址与账号 |
+| `Deploy/docker-compose.codespace.yml` | Compose 覆盖文件：新增 `ollama` 服务；api/worker 的 `VLM_BASE_URL=http://ollama:11434/v1`（无需 Key）；`OLLAMA_CONTEXT_LENGTH=8192`；`VLM_TIMEOUT=240`/`VLM_MAX_TOKENS=1024`；`POLL_TIMEOUT=300`；`PIP_INDEX` 用 PyPI 官方源；nginx 额外映射 8080 |
+| `Deploy/codespace.env.example` | Codespaces 环境模板（无任何 API Key） |
+| `docs/05-第三阶段-Codespaces零申请部署.md` | 4 步操作、架构、免费额度与注意、详细步骤、演示视频分镜、与 Z1 切换关系、排错表、交付物清单 |
+
+### 改动
+
+- `Code/inference/vlm_api.py`：兼容本地 Ollama —— 无 `VLM_API_KEY` 也算已配置、无 Key 时不带 `Authorization` 头、
+  响应 `content` 为空时回退 `reasoning_content`/`reasoning` 字段（思考型模型兜底）
+- `docs/README.md` / `docs/04`：加入 Z3 入口与目录说明
+
+### 实测（本机，无 Docker/Codespaces，只做接口级验证）
+
+- `vlm_api` 对 Ollama 风格的 mock 服务 **10/10 通过**：对象形式 `image_url`（`data:image/jpeg;base64,...`，Ollama 源码确认支持）、
+  无 Key 不带 Authorization、`reasoning` 兜底、404 返回错误字符串不抛异常、未配置时报错
+- 配置文件校验：`docker-compose.yml` / `docker-compose.codespace.yml` YAML 可解析、服务名符合预期；`devcontainer.json` 合法 JSON
+- **未验证**：Docker 构建、Codespaces 启动、Ollama 真实推理速度（本机无 Docker/WSL）——首次在 Codespaces 跑 `start.sh` 时留意日志
+
+---
+
 ## [v0.5.0] - 2026-12-17 —— 第三阶段：Web 应用（FastAPI + JWT + RQ）+ Docker 部署
 
 把第二阶段项目改造成可操作的 Web 应用并容器化部署（零成本 Z1：免费试用 Linux 服务器 + 免费 VLM API）。

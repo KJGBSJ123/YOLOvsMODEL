@@ -1,0 +1,71 @@
+# ============================================================================
+# Codespaces 专用覆盖文件（零申请方案 Z3）
+# 与主 compose 文件一起用：
+#   docker compose -f docker-compose.yml -f docker-compose.codespace.yml up -d --build
+# 作用：
+#   1) 增加 ollama 服务：本地视觉大模型（qwen3-vl:2b-instruct），不需要任何 API Key
+#   2) api / worker 的 VLM_* 指向 http://ollama:11434/v1（覆盖 .env 里的云端 API 配置）
+#   3) 构建时用 PyPI 官方源（Codespaces 在海外，比清华源快）
+#   4) nginx 额外映射 8080 端口（80 被占时备用）
+# ============================================================================
+services:
+  # 本地视觉大模型服务（Ollama，CPU 推理）
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      OLLAMA_KEEP_ALIVE: "30m"        # 模型在内存里保留 30 分钟，连续对比不用重新加载
+      OLLAMA_CONTEXT_LENGTH: "8192"   # 图像 token + 提示词 + 输出要够用（默认 4096 可能截断 JSON）
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "OLLAMA_HOST=http://127.0.0.1:11434 ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 8s
+      retries: 30
+      start_period: 10s
+
+  api:
+    build:
+      args:
+        PIP_INDEX: ${PIP_INDEX:-https://pypi.org/simple}
+    environment:
+      VLM_BASE_URL: http://ollama:11434/v1
+      VLM_MODEL: ${VLM_MODEL:-qwen3-vl:2b-instruct}
+      VLM_API_KEY: ${VLM_API_KEY:-ollama}
+      VLM_TIMEOUT: "240"
+      VLM_MAX_TOKENS: "1024"
+
+  worker:
+    build:
+      args:
+        PIP_INDEX: ${PIP_INDEX:-https://pypi.org/simple}
+    environment:
+      VLM_BASE_URL: http://ollama:11434/v1
+      VLM_MODEL: ${VLM_MODEL:-qwen3-vl:2b-instruct}
+      VLM_API_KEY: ${VLM_API_KEY:-ollama}
+      VLM_TIMEOUT: "240"
+      VLM_MAX_TOKENS: "1024"
+    depends_on:
+      redis:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+
+  web:
+    build:
+      args:
+        PIP_INDEX: ${PIP_INDEX:-https://pypi.org/simple}
+    environment:
+      API_BASE: http://api:8000
+      MEDIA_BASE: ""
+      POLL_TIMEOUT: "300"        # 本地 CPU 大模型较慢，页面轮询等待放宽到 5 分钟
+
+  nginx:
+    ports:
+      - "80:80"
+      - "8080:80"
+
+volumes:
+  ollama-data: {}

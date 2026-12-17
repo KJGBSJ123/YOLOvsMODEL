@@ -1,0 +1,27 @@
+{
+  "name": "YOLOvsMODEL · 三阶段（Codespaces 零申请方案 Z3）",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "forwardPorts": [80, 8080, 8000, 11434],
+  "portsAttributes": {
+    "80": { "label": "Web 应用（nginx 入口，打开这个）", "onAutoForward": "notify" },
+    "8080": { "label": "Web 应用（备用端口）", "onAutoForward": "ignore" },
+    "8000": { "label": "FastAPI 直连（调试用）", "onAutoForward": "ignore" },
+    "11434": { "label": "Ollama VLM（调试用）", "onAutoForward": "ignore" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

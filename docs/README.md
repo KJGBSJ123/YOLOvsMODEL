@@ -61,11 +61,14 @@ YOLOvsMODEL/
 │   └── count_items.txt         # 真实桌面版（仅桌面物品）
 ├── Deploy/                     # 第三阶段部署（Docker Compose）
 │   ├── docker-compose.yml      # nginx + web + api + worker + redis 五服务
+│   ├── docker-compose.codespace.yml  # Z3 覆盖文件：加 ollama 本地 VLM 服务（无需 API Key）
 │   ├── Dockerfile.api          # API/Worker 镜像（torch CPU + ultralytics + fastapi…）
 │   ├── Dockerfile.web          # Gradio 前端镜像
 │   ├── nginx.conf              # 反向代理 + 静态资源（/media、/samples）
 │   ├── requirements-api.txt / requirements-web.txt
-│   └── .env.example            # 复制为 .env 后填 VLM_API_KEY / SECRET_KEY
+│   ├── .env.example            # Z1 模板：复制为 .env 后填 VLM_API_KEY / SECRET_KEY
+│   └── codespace.env.example   # Z3 模板：VLM 指向本地 Ollama，无需 Key
+├── .devcontainer/              # Z3：GitHub Codespaces 一键环境（devcontainer + setup.sh + start.sh）
 ├── Report/                     # 本地提交材料（不入库）：Word 版报告/介绍、生成脚本、图表、预览
 ├── .gitignore                  # 根目录必需文件：git 忽略规则
 └── .dockerignore               # 根目录必需文件：Docker 构建上下文排除（只送 Code/ + prompts/）
@@ -242,11 +245,17 @@ cd Deploy && docker compose up -d --build     # 5 个服务：nginx / web / api 
 | `web` | Dockerfile.web | Gradio 前端：登录 / 上传 / 选示例 / 轮询 / 并排展示 / 历史 |
 | `redis` | redis:7-alpine | 消息队列（RQ 后端） |
 
+> **不想申请云服务器 / 不想注册 API Key？** 走 **Z3 零申请路线**：GitHub Codespaces（Linux + Docker，免费额度）+ 本地 Ollama 视觉大模型
+> （`qwen3-vl:2b-instruct`，约 1.9GB，CPU 推理）。操作只有：`git push` → 建 Codespace → 终端 `bash .devcontainer/start.sh` → 打开 80 端口地址。
+> 详见 [`05-第三阶段-Codespaces零申请部署.md`](05-第三阶段-Codespaces零申请部署.md)。
+
 ## 11. 参考
 
 - 考核要求解读与环境选型：[`01-考核要求解读与环境选型指南.md`](01-考核要求解读与环境选型指南.md)
 - 训练操作手册（含实测结果）：[`02-训练操作手册.md`](02-训练操作手册.md)
 - 方案二对比实验（含结论）：[`03-方案二对比实验.md`](03-方案二对比实验.md)
+- 第三阶段部署（云服务器 + 免费 API 的 Z1 零成本路线）：[`04-第三阶段方案与部署说明.md`](04-第三阶段方案与部署说明.md)
+- 第三阶段零申请部署（GitHub Codespaces + 本地 Ollama，Z3）：[`05-第三阶段-Codespaces零申请部署.md`](05-第三阶段-Codespaces零申请部署.md)
 - 更新记录：[`CHANGELOG.md`](CHANGELOG.md)
 - Ultralytics YOLOv8 文档：<https://docs.ultralytics.com/models/yolov8/>
 - COCO 数据集：<https://cocodataset.org>
