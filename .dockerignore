@@ -18,3 +18,5 @@ Deploy/.env.*
 *.avi
 *.mov
 *.md
+__pycache__
+*.pyc
