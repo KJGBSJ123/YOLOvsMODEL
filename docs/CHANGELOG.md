@@ -5,6 +5,36 @@
 
 ---
 
+## [v0.5.0] - 2026-12-17 —— 第三阶段：Web 应用（FastAPI + JWT + RQ）+ Docker 部署
+
+把第二阶段项目改造成可操作的 Web 应用并容器化部署（零成本 Z1：免费试用 Linux 服务器 + 免费 VLM API）。
+
+### 新增
+
+| 位置 | 说明 |
+|---|---|
+| `Code/inference/` | 从对比脚本抽出的推理模块：`common.py`（类别/JSON/GT/指标）、`yolo_engine.py`（YOLO 惰性加载，CPU/GPU 自动）、`vlm_api.py`（OpenAI 兼容多模态 API 客户端，失败不抛异常）、`render.py`（并排对比图，English 文案，Linux 免 CJK 字体）、`pipeline.py`（YOLO+VLM+GT+指标+存图） |
+| `Code/api/` | **FastAPI 后端**：`main.py`（9 个接口 + Swagger `/api/docs`）、`db.py`（SQLAlchemy `User`/`Task` + SQLite WAL）、`auth.py`（PBKDF2 密码哈希 + HS256 JWT + 鉴权依赖 + 演示账号）、`tasks.py`（`solve_task` / `enqueue_task`）、`worker.py`（RQ worker 入口）、`config.py`（`.env` 配置） |
+| `Code/web/app.py` | **Gradio 前端**：登录/注册 → 上传或选数据集示例 → 提交任务并轮询 → 并排对比图 + 逐类 GT/YOLO/VLM 表 + VLM 原始 JSON → 历史记录 |
+| `Deploy/` | `docker-compose.yml`（nginx/web/api/worker/redis 五服务 + `./data` 卷 + redis 卷）、`Dockerfile.api`（torch CPU + ultralytics + fastapi）、`Dockerfile.web`（Gradio）、`nginx.conf`（`/api/`→api、`/`→web、`/media/`→结果图静态、`/samples/`→示例图静态）、`requirements-*.txt`、`.env.example` |
+| `.dockerignore` | 构建上下文只送 `Code/` 与 `prompts/`；Dataset/Model/结果运行时只读挂载，不进镜像 |
+| `docs/04-第三阶段方案与部署说明.md` | 学习点→实现对照、架构图与时序、接口清单与 curl、环境变量、免费 VLM API 申请、本地开发、**云服务器部署步骤**、演示视频脚本、验收对照、排错表、成本清单 |
+
+### 实测（本机联调，mock VLM API 代替付费接口）
+
+- 后端 25 项集成测试全部通过：健康检查、注册/登录/JWT 鉴权（无 token/伪造 token/错误密码 → 401）、示例列表、示例图与上传图对比任务、GT 读取（含上传图按原 stem 找标注）、越权隔离 404、历史记录、异常输入（400/422）、Swagger、结果图静态访问
+- 前端：登录/注册、Generator 轮询、表格与 VLM 原始 JSON 渲染、历史刷新、未登录/未选图提示均正常；`http://127.0.0.1:17860` 返回 HTTP 200（32 个组件）
+- 并排对比图渲染正常（YOLO 框 + VLM 面板；示例 `000000366225.jpg`：GT 4 / YOLO 3（漏手机）/ VLM 4）
+- 本地 mock 联调脚本：`Report/_stage3_test/mock_vlm.py`、`test_api.py`（`Report/` 不入库）
+
+### 设计说明
+
+- 服务器侧 **VLM 走免费 API**（智谱 GLM-4V-Flash 等 OpenAI 兼容接口），YOLO 在 CPU 本地推理；第二阶段的本地 Qwen3-VL 版 `compare.py` / `app.py` 保留，可离线演示
+- 队列支持 `QUEUE_MODE=rq`（线上，Redis + RQ）与 `eager`（本地无 Redis 时后台线程，接口一致）
+- 待办：领免费试用云服务器、注册免费 VLM API Key → `docker compose up -d --build` → 录制第三阶段演示视频
+
+---
+
 ## [v0.4.0] - 2026-12-14 —— Word 版项目报告与项目介绍（本地提交材料）
 
 ### 新增（位于 `Report/`，已加入 `.gitignore`，不上传仓库）

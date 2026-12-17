@@ -18,8 +18,11 @@ YOLOvsMODEL/
 │   ├── model.py                # 模型定义：构建/加载 YOLOv8、路径与类别表
 │   ├── train.py                # 训练：15 轮，逐轮记录耗时/损失/准确率，画曲线，存权重
 │   ├── test.py                 # 推理：传图片路径 → 返回一张画好检测框的图片
-│   ├── compare.py              # 方案二 + 对比：Qwen3-VL 清点 vs YOLO 计数
-│   └── app.py                  # Gradio 双方案并排对比页面
+│   ├── compare.py              # 方案二 + 对比：Qwen3-VL 清点 vs YOLO 计数（本地离线版）
+│   ├── app.py                  # 第二阶段 Gradio 页面（本地直连模型）
+│   ├── inference/              # 第三阶段：Web 后端复用的推理模块（YOLO / VLM API / 并排图 / 流水线）
+│   ├── api/                    # 第三阶段：FastAPI 后端（JWT 登录、SQLAlchemy 入库、RQ 任务队列、worker）
+│   └── web/app.py              # 第三阶段：Gradio 前端（登录 / 上传 / 轮询 / 历史）
 ├── Dataset/                    # 训练数据（COCO 桌面 20 类子集，1677 图）
 │   ├── images/{train,val,test}/
 │   ├── labels/{train,val,test}/
@@ -56,8 +59,16 @@ YOLOvsMODEL/
 ├── prompts/                    # VLM 提示词
 │   ├── count_items_coco.txt    # 评测版（场景无关）
 │   └── count_items.txt         # 真实桌面版（仅桌面物品）
+├── Deploy/                     # 第三阶段部署（Docker Compose）
+│   ├── docker-compose.yml      # nginx + web + api + worker + redis 五服务
+│   ├── Dockerfile.api          # API/Worker 镜像（torch CPU + ultralytics + fastapi…）
+│   ├── Dockerfile.web          # Gradio 前端镜像
+│   ├── nginx.conf              # 反向代理 + 静态资源（/media、/samples）
+│   ├── requirements-api.txt / requirements-web.txt
+│   └── .env.example            # 复制为 .env 后填 VLM_API_KEY / SECRET_KEY
 ├── Report/                     # 本地提交材料（不入库）：Word 版报告/介绍、生成脚本、图表、预览
-└── .gitignore                  # 根目录唯一文件（git 规则必须放仓库根）
+├── .gitignore                  # 根目录必需文件：git 忽略规则
+└── .dockerignore               # 根目录必需文件：Docker 构建上下文排除（只送 Code/ + prompts/）
 ```
 
 ## 2. 环境
@@ -192,15 +203,46 @@ python Code/app.py --no-vlm           # 只跑 YOLO，不加载 VLM
 ## 9. 仓库里什么进 git（.gitignore 说明）
 
 **入库**：`Code/` 源码、`Dataset/` 数据、`Model/` 权重、`Results/` 训练产物与曲线、
-`Compare/` 对比结果、`docs/` 文档、`env/` 环境、`prompts/` 提示词。
+`Compare/` 对比结果、`docs/` 文档、`env/` 环境、`prompts/` 提示词、`Deploy/` 部署配置（`.env.example`，不含真实 `.env`）。
 
 **忽略**：`.cache/`（4.3GB 的 VLM 权重等运行时缓存）、`.tmp/`、`.idea/`、`__pycache__/`、
-`.venv/`、`*.mp4`（视频素材）、`.env`（密钥）、`Report/`（本地 Word 报告与项目介绍）。
+`.venv/`、`*.mp4`（视频素材）、`.env`（密钥）、`Report/`（本地 Word 报告与项目介绍）、`Deploy/data/`（三阶段运行数据）。
 **不屏蔽任何项目成果文件夹**：`Results/` 下权重副本、`Compare/app/` 临时对比图、`Dataset/labels/*.cache` 也一并入库。
 
-> `.gitignore` 是根目录唯一的文件——git 规则要求它必须在仓库根（不能放进子文件夹）。
+> `.gitignore` 与 `.dockerignore` 是根目录仅有的两个文件——git / Docker 规则要求必须在仓库根（不能放进子文件夹）。
+> `.dockerignore` 让 Docker 构建上下文只包含 `Code/` 与 `prompts/`，数据/权重运行时只读挂载，不进镜像。
 
-## 10. 参考
+## 10. 第三阶段：Web 应用 + Linux/Docker 部署
+
+把第二阶段项目改造成「FastAPI + SQLAlchemy + JWT + Redis/RQ + Gradio + nginx」的 Web 应用，Docker Compose 部署到 Linux 云服务器；
+YOLO 在服务器 CPU 本地推理，VLM 走免费 API（智谱 GLM-4V-Flash 等）。**完整说明见 [`04-第三阶段方案与部署说明.md`](04-第三阶段方案与部署说明.md)。**
+
+```powershell
+# 本地开发（Windows，无需 Docker；无 API Key 时可用 Report/_stage3_test/mock_vlm.py 联调）
+conda activate desk-yolo
+$env:VLM_API_KEY="你的key"; $env:QUEUE_MODE="eager"
+python -m uvicorn Code.api.main:app --host 127.0.0.1 --port 8000     # 终端 1：后端 + /api/docs
+$env:API_BASE="http://127.0.0.1:8000"; $env:PORT="7860"; python -m Code.web.app   # 终端 2：前端
+```
+
+```bash
+# 云服务器部署（Ubuntu + Docker，Z1 零成本方案）
+cd /opt && git clone https://github.com/KJGBSJ123/YOLOvsMODEL.git yolo-vs-model && cd yolo-vs-model
+cp Deploy/.env.example Deploy/.env     # 填 VLM_API_KEY / SECRET_KEY
+mkdir -p Deploy/data/results
+cd Deploy && docker compose up -d --build     # 5 个服务：nginx / web / api / worker / redis
+# 浏览器打开 http://<服务器IP>/ ，演示账号 demo / demo123456
+```
+
+| 服务 | 镜像 | 作用 |
+|---|---|---|
+| `nginx` | nginx:1.27-alpine | 80 入口：`/api/`→api、`/`→web、`/media/`→结果图（静态）、`/samples/`→示例图（静态） |
+| `api` | Dockerfile.api | FastAPI：JWT 登录、任务校验、入队、查询；`/api/docs` Swagger |
+| `worker` | Dockerfile.api | RQ 消费者：跑 YOLOv8（CPU）+ 调 VLM API → 写结果与并排图 |
+| `web` | Dockerfile.web | Gradio 前端：登录 / 上传 / 选示例 / 轮询 / 并排展示 / 历史 |
+| `redis` | redis:7-alpine | 消息队列（RQ 后端） |
+
+## 11. 参考
 
 - 考核要求解读与环境选型：[`01-考核要求解读与环境选型指南.md`](01-考核要求解读与环境选型指南.md)
 - 训练操作手册（含实测结果）：[`02-训练操作手册.md`](02-训练操作手册.md)
