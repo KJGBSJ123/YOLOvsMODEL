@@ -9,6 +9,7 @@
     "memory": "16gb",
     "storage": "32gb"
   },
+  "privileged": true,
   "forwardPorts": [80, 8080, 8000, 11434],
   "portsAttributes": {
     "80": { "label": "Web 应用（nginx 入口，打开这个）", "onAutoForward": "notify" },

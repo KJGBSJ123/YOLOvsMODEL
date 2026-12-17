@@ -12,14 +12,42 @@ echo "=================================================="
 echo " YOLOvsMODEL · 第三阶段 · Codespaces 一键启动"
 echo "=================================================="
 
-# 0) 等 Docker daemon 就绪（docker-in-docker 刚启动时需要几秒）
-for i in $(seq 1 30); do
-  if docker info >/dev/null 2>&1; then break; fi
-  echo "[0/5] 等待 Docker daemon 就绪... ($i/30)"
+# 0) 等 Docker daemon 就绪；没起来就尝试自动拉起（docker-in-docker 有时要手动启动）
+docker_ready() { docker info >/dev/null 2>&1; }
+for i in $(seq 1 20); do
+  if docker_ready; then break; fi
+  echo "[0/5] 等待 Docker daemon 就绪... ($i/20)"
   sleep 2
 done
-if ! docker info >/dev/null 2>&1; then
-  echo "[错误] Docker 未就绪。请尝试：sudo service docker start  然后重跑本脚本"
+if ! docker_ready; then
+  echo "[0/5] Docker 未就绪，尝试自动启动（sudo service docker start）..."
+  sudo service docker start >/dev/null 2>&1 || true
+  sleep 5
+fi
+if ! docker_ready; then
+  echo "[0/5] 仍无响应，尝试 docker-init / dockerd..."
+  if [ -x /usr/local/share/docker-init.sh ]; then
+    sudo nohup /usr/local/share/docker-init.sh >/tmp/docker-init.log 2>&1 &
+    sleep 6
+  fi
+  if ! docker_ready; then
+    sudo nohup dockerd >/tmp/dockerd.log 2>&1 &
+    sleep 8
+  fi
+fi
+if ! docker_ready; then
+  for i in $(seq 1 20); do
+    if docker_ready; then break; fi
+    echo "[0/5] 仍等待 Docker daemon... ($i/20)"
+    sleep 2
+  done
+fi
+if ! docker_ready; then
+  echo "[错误] Docker 未就绪。诊断信息："
+  echo "--- docker info ---";       docker info 2>&1 | tail -5 || true
+  echo "--- /tmp/dockerd.log ---";  tail -n 15 /tmp/dockerd.log 2>/dev/null || true
+  echo "--- /tmp/docker-init.log ---"; tail -n 15 /tmp/docker-init.log 2>/dev/null || true
+  echo "请手动尝试：sudo service docker start  或  sudo nohup dockerd >/tmp/dockerd.log 2>&1 &  然后重跑本脚本"
   exit 1
 fi
 
