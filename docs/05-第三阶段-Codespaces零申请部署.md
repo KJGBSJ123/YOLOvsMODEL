@@ -177,7 +177,7 @@ bash /workspaces/YOLOvsMODEL/.devcontainer/start.sh   # 一键恢复（重启 Co
 
 | 现象 | 排查 / 解决 |
 |---|---|
-| Codespaces 建不起来 / 一直转圈 | 换网络/代理；或检查 GitHub 账号 Codespaces 是否可用（有免费额度）；`hostRequirements` 要求 4 核 16GB，若账号机器不足可在创建页面选可用机型 |
+| Codespaces 建不起来 / 一直转圈 | 换网络/代理；或检查 GitHub 账号 Codespaces 是否可用（有免费额度）；`hostRequirements` 要求 4 核 16GB，若账号机器不足可在创建页面选可用机型。**反复创建失败/连不上时改用本机直跑：[`06-第三阶段-本机Windows直跑.md`](06-第三阶段-本机Windows直跑.md)**（`python Code/local_start.py`，不用 Docker/云服务器/API Key） |
 | `start.sh` 报 Docker 未就绪 | 终端执行 `sudo service docker start`，或重启 Codespace；确认 devcontainer feature 生效（`docker info` 有输出） |
 | 构建失败（pip / torch 下载慢） | 重跑 `bash .devcontainer/start.sh`（Docker 有缓存）；确认 `PIP_INDEX=https://pypi.org/simple` 在 `.env` 里；查看 `docker compose ... build api` 输出 |
 | 端口 80 打不开 | 看 PORTS 面板有没有 80；改用 **8080** 端口地址（`...-8080.app.github.dev`）；确认 `dc ps` 里 nginx 是 Up；浏览器地址要用 **https**；Public 才可免登录访问 |

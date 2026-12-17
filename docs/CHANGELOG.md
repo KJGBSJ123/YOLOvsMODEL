@@ -5,6 +5,31 @@
 
 ---
 
+## [v0.5.2] - 2026-12-17 —— 第三阶段：本机一键直跑 Web 版（无 Docker / 无云服务器 / 无 API Key）
+
+Codespaces 创建/连接不稳定时的兜底路线：一条命令在本机起「本地 Qwen3-VL-2B（GPU）+ FastAPI + Gradio」，
+完整 Web 流程（登录 → 上传/示例 → 异步对比 → 并排结果 + 对照表 + VLM JSON → 历史）都能真跑。
+
+### 新增
+
+| 位置 | 说明 |
+|---|---|
+| `Code/local_vlm_server.py` | 本地 VLM 小服务（OpenAI 兼容 `/v1/chat/completions`、`/v1/models`、`/health`）：复用第二阶段已下载的 Qwen3-VL-2B 与 `compare.VLMClient`（GPU 推理），无需 API Key；内置 `USE_HUB_KERNELS=NO` 避免 triton 报错 |
+| `Code/local_start.py` | 一键启动：自动设好环境变量 → 起本地 VLM（18080）→ FastAPI（8000）→ Gradio（7860）→ 等全部就绪 → 自动开浏览器；Ctrl+C 级联退出；端口占用检查；支持 `--no-open/--web-port/--api-port/--vlm-port/--device` |
+| `docs/06-第三阶段-本机Windows直跑.md` | 一条命令启动、实测结果、与完整版差异、演示视频分镜、后续补齐 Linux+Docker 两条路、排错 |
+
+### 实测（本机，RTX 5070，真实模型）
+
+- `python Code/local_start.py`：VLM 加载约 10~20s，三服务全部就绪；示例 `000000366225.jpg` 对比任务总耗时约 **12 秒**
+  （YOLO 首帧含初始化 3.4s；本地 Qwen3-VL 3.9s）
+- 结果：GT 4 件 / YOLO 3 件（漏手机）/ 本地 VLM 4 件全对（`mouse 1 / keyboard 1 / tv 1 / cell phone 1`，JSON 可解析）
+- 端到端测试 `Report/_stage3_test/test_local.py`：**13/13 通过**（VLM 健康、API 健康、Gradio 200、demo 登录、
+  提交任务、完成、VLM 输出可解析、GT 读取、YOLO 检测、并排图生成与下载、历史记录）
+- 修复：本地 VLM 加载曾因 transformers 5.x 默认拉 hub kernels（liger-kernels 需 triton）而失败 → 设置 `USE_HUB_KERNELS=NO`
+- 说明：本机版用 `QUEUE_MODE=eager`（后台线程）且无 nginx；「Linux + Docker 部署」一段仍需 WSL2+Docker 或云服务器补齐（docs/04、docs/05）
+
+---
+
 ## [v0.5.1] - 2026-12-17 —— 第三阶段零申请部署：GitHub Codespaces + 本地 Ollama（Z3）
 
 不想领云服务器、也不想注册 API Key 的路线：浏览器建 Codespace（Linux + Docker，免费额度），

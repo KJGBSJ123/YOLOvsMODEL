@@ -248,6 +248,11 @@ cd Deploy && docker compose up -d --build     # 5 个服务：nginx / web / api 
 > **不想申请云服务器 / 不想注册 API Key？** 走 **Z3 零申请路线**：GitHub Codespaces（Linux + Docker，免费额度）+ 本地 Ollama 视觉大模型
 > （`qwen3-vl:2b-instruct`，约 1.9GB，CPU 推理）。操作只有：`git push` → 建 Codespace → 终端 `bash .devcontainer/start.sh` → 打开 80 端口地址。
 > 详见 [`05-第三阶段-Codespaces零申请部署.md`](05-第三阶段-Codespaces零申请部署.md)。
+>
+> **Codespaces 在你的网络下创建/连接不稳定？** 用 **本机一键直跑**：`conda activate desk-yolo` 后
+> `python Code/local_start.py`，自动起「本地 Qwen3-VL-2B（GPU）+ FastAPI + Gradio」三个服务，浏览器打开 `http://127.0.0.1:7860`，
+> 登录 `demo / demo123456` 即可看完整 Web 流程（无需 Docker / 云服务器 / API Key）。详见
+> [`06-第三阶段-本机Windows直跑.md`](06-第三阶段-本机Windows直跑.md)。
 
 ## 11. 参考
 
@@ -256,6 +261,7 @@ cd Deploy && docker compose up -d --build     # 5 个服务：nginx / web / api 
 - 方案二对比实验（含结论）：[`03-方案二对比实验.md`](03-方案二对比实验.md)
 - 第三阶段部署（云服务器 + 免费 API 的 Z1 零成本路线）：[`04-第三阶段方案与部署说明.md`](04-第三阶段方案与部署说明.md)
 - 第三阶段零申请部署（GitHub Codespaces + 本地 Ollama，Z3）：[`05-第三阶段-Codespaces零申请部署.md`](05-第三阶段-Codespaces零申请部署.md)
+- 第三阶段本机直跑（无 Docker，`python Code/local_start.py`）：[`06-第三阶段-本机Windows直跑.md`](06-第三阶段-本机Windows直跑.md)
 - 更新记录：[`CHANGELOG.md`](CHANGELOG.md)
 - Ultralytics YOLOv8 文档：<https://docs.ultralytics.com/models/yolov8/>
 - COCO 数据集：<https://cocodataset.org>
