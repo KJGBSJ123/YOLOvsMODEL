@@ -5,6 +5,28 @@
 
 ---
 
+## [v0.5.4] - 2026-12-17 —— 结果图显示重做（原生 gr.Image 组件）+ 旧进程清理 + 真实浏览器验证
+
+**背景**：v0.5.3 之后用户仍看不到结果图。排查出两个原因：
+1. 机器上一直跑着 15:06 启动的**旧实例**（占着 7860/8000/18080），之后所有重启都因端口被占失败 → 浏览器看到的还是旧前端（`/media/...` 相对地址在 7860 上 404）；
+2. 新前端本身还有一个 Gradio 6 兼容错误：`gr.Image(show_download_button=...)` 参数不存在 → 新前端起不来。
+
+### 改动
+
+- **`Code/web/app.py` 重写前端结果展示**：不再用 `gr.HTML` 拼 `<img>`，改为前端 `GET {API_BASE}/media/<文件>` 取图片字节 → `PIL.Image` → 交给 **Gradio 原生 `gr.Image` 组件**（由 Gradio 自己提供文件服务，支持全屏/下载；不依赖 nginx/相对路径/浏览器差异）；
+  同时修 Gradio 6 参数（去掉 `show_download_button`/`show_fullscreen_button`，`theme` 移到 `launch()`）；历史记录改到整行全宽显示（之前挤在右栏竖排）。
+- **`Code/local_start.py`**：启动前若端口被占用，自动识别并结束**残留的 python 进程**（`netstat -ano` → `tasklist` → `taskkill /T /F`）；非 python 进程才报错提示换端口。
+- **`docs/06`**：补充结果图显示方式、旧实例/结果图不显示排错。
+
+### 实测（真实浏览器：Playwright + 系统 Edge 无头）
+
+- `Report/_stage3_test/test_browser.py` 驱动 Edge：打开 `http://127.0.0.1:7860` → 登录 `demo/demo123456` → 上传 `000000366225.jpg` → 点「开始对比」→
+  页面出现 `1824×1064` 的已加载图片（`gradio_api/file=...`，即并排对比图：左 YOLO 框 / 右 VLM 面板）→ **4/4 通过**，截图 `Report/_stage3_test/browser_result.png`
+- 页面同时显示：逐类计数对照表（cell phone 1/0/1 ⚠️、keyboard 1/1/1、mouse 1/1/1、tv 1/1/1、合计 4/3/4）、运行信息（YOLO 3216ms、VLM 3772ms、总 10391ms）、VLM 原始 JSON、历史记录 8 条
+- 已结束用户机上 15:06 残留的旧实例（PID 53708 / 38640 / 37916），端口已释放
+
+---
+
 ## [v0.5.3] - 2026-12-17 —— 修复本机直跑时结果图不显示
 
 - 原因：`Code/web/app.py` 把结果图写成相对地址 `/media/<文件>`，只有 Docker+nginx 部署时 nginx 才提供 `/media/`；

@@ -25,6 +25,12 @@ python Code/local_start.py
 登录：**`demo / demo123456`**（或点「注册新账号」）。
 示例图：`000000366225.jpg`（GT 4 / YOLO 3 漏手机 / VLM 4 全对）、`000000465718.jpg`（GT 7 / YOLO 7 / VLM 6）。
 
+**结果图怎么显示**：并排对比图用 Gradio 原生 `gr.Image` 组件显示 —— 前端从后端 `GET /media/<文件>` 取图片字节，
+转成 PIL.Image 交给组件（Gradio 自己提供文件服务，支持全屏/下载）。**不依赖 nginx、不拼 HTML**；
+翻页/重启后需要重新点一次「开始对比」，图文件本身一直保存在 `Deploy/data/results/`。
+
+> 重跑提示：新脚本检测到端口被**上次残留的 python 进程**占用时，会自动结束它再启动；若被其他程序占用则报错提示换端口。
+
 可选参数：`--no-open`（不自动开浏览器）、`--web-port 7861`、`--api-port 8001`、`--vlm-port 18081`、`--device cpu`（没 GPU 时用，很慢）。
 
 ## 2. 实测结果（2026-12-17，RTX 5070 8GB，本机真实模型）
@@ -71,7 +77,8 @@ python Code/local_start.py
 
 | 现象 | 处理 |
 |---|---|
-| 提示端口被占用 | 换端口：`python Code/local_start.py --web-port 7861`（或关掉上次残留的 python 进程） |
+| 结果图不显示 | 先确认跑的是最新代码：旧实例（旧前端）会把图片地址写成 `/media/...` 在 7860 上 404。重新运行 `python Code/local_start.py`（会自动结束占用端口的旧 python 进程），浏览器 F5 后再点一次「开始对比」；图文件在 `Deploy/data/results/` |
+| 提示端口被占用 | 脚本已自动清理残留 python；若被别的程序占用，换端口：`python Code/local_start.py --web-port 7861` |
 | 卡在「加载本地 Qwen3-VL-2B」 | 首次加载约 10~20 秒；超过 60 秒看上面是否有报错 |
 | 报 `triton` / `liger-kernels` | 已内置 `USE_HUB_KERNELS=NO`（`local_vlm_server.py` 顶部），若手动跑 compare 也需设这个环境变量 |
 | 没 GPU / 显存不足 | `python Code/local_start.py --device cpu`（会慢很多，约 30~90 秒/张） |

@@ -37,6 +37,58 @@ def _port_free(port: int) -> bool:
             return False
 
 
+def _pid_on_port(port: int) -> int | None:
+    """Windows：用 netstat -ano 找监听该端口的 PID。"""
+    try:
+        out = subprocess.run(["netstat", "-ano"], capture_output=True, text=True, timeout=15,
+                             encoding="utf-8", errors="ignore").stdout
+    except Exception:  # noqa: BLE001
+        return None
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 5 and parts[0].upper().startswith("TCP") and parts[3].upper() == "LISTENING":
+            if parts[1].endswith(f":{port}"):
+                try:
+                    return int(parts[4])
+                except ValueError:
+                    continue
+    return None
+
+
+def _proc_name(pid: int) -> str:
+    try:
+        out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+                             capture_output=True, text=True, timeout=15,
+                             encoding="utf-8", errors="ignore").stdout.strip()
+        if out.lower().startswith('"'):
+            return out.split('"')[1].lower()
+    except Exception:  # noqa: BLE001
+        pass
+    return ""
+
+
+def _free_ports(ports: list[tuple[str, int]]) -> bool:
+    """端口被占用时：如果是上次残留的 python 进程（本项目的子进程），自动结束它；否则报错。"""
+    for name, port in ports:
+        if _port_free(port):
+            continue
+        pid = _pid_on_port(port)
+        pname = _proc_name(pid) if pid else ""
+        if pid and pname.startswith("python"):
+            print(f"[清理] 端口 {port}（{name}）被上次残留的 python 进程占用（PID {pid}），正在结束它…", flush=True)
+            try:
+                subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, text=True, timeout=15)
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(1.0)
+        if not _port_free(port):
+            print(f"[错误] 端口 {port}（{name}）被占用"
+                  + (f"（PID {pid} {pname or '未知进程'}）" if pid else "")
+                  + "：请关掉占用它的程序，或用 --web-port/--api-port/--vlm-port 换端口", flush=True)
+            return False
+    return True
+
+
 def _wait_url(url: str, timeout: float, label: str) -> bool:
     t0 = time.time()
     while time.time() - t0 < timeout:
@@ -61,10 +113,8 @@ def main() -> int:
     ap.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"])
     args = ap.parse_args()
 
-    for name, port in (("VLM", args.vlm_port), ("API", args.api_port), ("Web", args.web_port)):
-        if not _port_free(port):
-            print(f"[错误] 端口 {port}（{name}）被占用：可能上次没关干净，换端口或重启终端后重试", flush=True)
-            return 1
+    if not _free_ports([("VLM", args.vlm_port), ("API", args.api_port), ("Web", args.web_port)]):
+        return 1
 
     env = os.environ.copy()
     env.update({
@@ -86,7 +136,6 @@ def main() -> int:
         "YOLO_CONFIG_DIR": str(ROOT / ".cache" / "ultralytics"),
         "MPLCONFIGDIR": str(ROOT / ".cache" / "matplotlib"),
         "API_BASE": f"http://127.0.0.1:{args.api_port}",
-        "MEDIA_BASE": f"http://127.0.0.1:{args.api_port}",   # 结果图由 FastAPI 的 /media 提供（本机无 nginx）
         "PORT": str(args.web_port),
         "HOST": "127.0.0.1",
     })
