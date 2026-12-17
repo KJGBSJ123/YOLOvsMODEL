@@ -1,0 +1,11 @@
+# API / Worker 依赖（torch/torchvision 在 Dockerfile 里单独装 CPU 版）
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+sqlalchemy>=2.0
+pyjwt>=2.8
+redis>=5.0
+rq>=1.16
+requests>=2.31
+pillow>=10.0
+ultralytics>=8.3

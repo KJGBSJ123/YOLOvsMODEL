@@ -1,0 +1,34 @@
+# API / Worker 镜像（用同一个镜像：api 跑 uvicorn，worker 跑 `python -m Code.api.worker`）
+# 依赖：FastAPI + SQLAlchemy + JWT + RQ + Ultralytics(YOLO, CPU) + Pillow/requests
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/srv
+
+# 国内构建加速：普通包走清华源；torch CPU 轮子走官方源（慢可换镜像，见 README/部署文档）
+ARG PIP_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple
+ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
+
+WORKDIR /srv
+
+# opencv-python 需要 libGL / libglib（ultralytics 会带 opencv-python）
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY Deploy/requirements-api.txt /tmp/requirements-api.txt
+
+# 顺序很重要：先装 CPU 版 torch，再装 requirements（否则 ultralytics 会把 CUDA 版 torch 一起拉进来，镜像会大很多）
+RUN pip install -i ${PIP_INDEX} --upgrade pip \
+    && pip install --index-url ${TORCH_INDEX} torch torchvision \
+    && pip install -i ${PIP_INDEX} -r /tmp/requirements-api.txt \
+    && python -c "import torch, ultralytics; print('torch', torch.__version__, 'ultralytics', ultralytics.__version__)"
+
+# 只复制运行需要的源码与提示词；Dataset / Model 在 compose 里以只读卷挂载（不烤进镜像）
+COPY Code/ /srv/Code/
+COPY prompts/ /srv/prompts/
+
+EXPOSE 8000
+CMD ["uvicorn", "Code.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

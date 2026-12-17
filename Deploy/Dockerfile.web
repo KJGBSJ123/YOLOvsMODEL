@@ -1,0 +1,20 @@
+# Web 镜像（Gradio 前端，只做页面与 HTTP 调用，不跑模型，镜像很小）
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/srv
+
+ARG PIP_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple
+
+WORKDIR /srv
+
+COPY Deploy/requirements-web.txt /tmp/requirements-web.txt
+RUN pip install -i ${PIP_INDEX} --upgrade pip \
+    && pip install -i ${PIP_INDEX} -r /tmp/requirements-web.txt
+
+COPY Code/web/ /srv/Code/web/
+
+EXPOSE 7860
+CMD ["python", "-m", "Code.web.app"]
