@@ -41,7 +41,7 @@ elif [ -f /etc/apt/sources.list ]; then
   $SUDO sed -i 's|http://archive.ubuntu.com/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g; s|http://security.ubuntu.com/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g' /etc/apt/sources.list || true
 fi
 $SUDO apt-get update -y || { echo "[错误] apt update 失败（检查网络/系统时间）"; exit 1; }
-$SUDO DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io curl ca-certificates || { echo "[错误] 安装 docker.io 失败"; exit 1; }
+$SUDO DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io curl ca-certificates zstd || { echo "[错误] 安装 docker.io 失败"; exit 1; }
 $SUDO DEBIAN_FRONTEND=noninteractive apt-get install -y docker-compose-v2 >/dev/null 2>&1 || true
 if ! docker compose version >/dev/null 2>&1; then
   echo "  用 apt 装的 Compose 不可用，改为下载 compose 插件..."
