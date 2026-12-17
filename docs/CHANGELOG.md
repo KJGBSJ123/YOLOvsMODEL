@@ -5,6 +5,33 @@
 
 ---
 
+## [v0.6.0] - 2026-12-17 —— 第三阶段方案 A：本机 WSL2 + Docker 部署（Linux + Docker + 本地 Ollama）
+
+补齐第三阶段「用 Linux + Docker 部署服务器」：WSL2 Ubuntu + Docker Engine 跑 5 个容器，VLM 用 WSL 里的 Ollama。
+
+### 新增
+
+| 位置 | 说明 |
+|---|---|
+| `Deploy/docker-compose.wsl.yml` | 方案 A 覆盖文件：api/worker 的 `VLM_BASE_URL=http://host.docker.internal:11434/v1` + `extra_hosts: host.docker.internal:host-gateway`；构建用清华 PyPI 源；nginx 加 8080；`POLL_TIMEOUT=300`；`VLM_TIMEOUT=240`/`VLM_MAX_TOKENS=1024`（不再起 ollama 容器，用 WSL 宿主机的 Ollama） |
+| `Deploy/wsl.env.example` | 方案 A 环境模板：`SECRET_KEY=change-me`（脚本替换随机值）、`VLM_BASE_URL=http://host.docker.internal:11434/v1`、`VLM_MODEL=qwen3-vl:2b-instruct`、`PIP_INDEX` 清华源 |
+| `Deploy/setup_wsl.sh` | **一键准备**（WSL 里跑一次）：① 复制仓库到 `~/YOLOvsMODEL`（排除 4.3GB `.cache`/Report/旧数据）② apt 换清华源装 `docker.io`+`docker-compose-v2` ③ 写 `/etc/docker/daemon.json` 镜像加速（daocloud/1ms/xuanyuan）并启动 Docker ④ 装 Ollama + 配 `OLLAMA_HOST/KEEP_ALIVE/CONTEXT_LENGTH`（无 systemd 时手动 `ollama serve` 兜底）⑤ 拉 `qwen3-vl:2b-instruct` ⑥ 生成 `.env` ⑦ 调 `start_wsl.sh --build` |
+| `Deploy/start_wsl.sh` | **一键启动/恢复**：确保 Docker + Ollama + 模型 → `docker compose -f docker-compose.yml -f docker-compose.wsl.yml up -d [--build]` → 等 `/api/health` → 校验 `worker -> Ollama` 连通 → 打印 `http://localhost/` 与常用命令 |
+| `docs/07-第三阶段-WSL2-Docker部署.md` | 3 步操作（管理员 PowerShell `wsl --install -d Ubuntu-24.04` → 重启 → Ubuntu 里 `bash Deploy/setup_wsl.sh` → `http://localhost/`）、架构图、日常命令、**演示视频分镜（Linux+Docker 版）**、排错表、资源与成本、验收对照 |
+
+### 前期探测（决定配置的依据）
+
+- 网络：`registry-1.docker.io` / `auth.docker.io` **不通** → 脚本配置 3 个 Docker Hub 镜像加速；`ghcr.io`、`mcr.microsoft.com`、`ollama.com`、`registry.ollama.ai`、`download.pytorch.org`、清华/阿里镜像站均可达
+- 虚拟化：AMD Ryzen 9 8945HX，`VirtualizationFirmwareEnabled=True`，系统检测到 hypervisor → WSL2 可行
+- 配置校验：三个 compose 文件 YAML 可解析（base 5 服务 / wsl 覆盖 4 服务 / codespace 覆盖 5 服务）；两个 `.sh` 为 LF 换行、无 CRLF
+
+### 未实测（需用户按 docs/07 执行）
+
+- WSL2 安装、`setup_wsl.sh` 实际运行、Docker 镜像拉取（镜像加速是否生效）、Ollama 在 WSL 里 GPU/CPU 推理速度
+- 若某步失败：按 `docs/07` 第 7 节排错表处理，或把报错发我
+
+---
+
 ## [v0.5.4] - 2026-12-17 —— 结果图显示重做（原生 gr.Image 组件）+ 旧进程清理 + 真实浏览器验证
 
 **背景**：v0.5.3 之后用户仍看不到结果图。排查出两个原因：
